@@ -3381,6 +3381,12 @@ private:
         // process in chunks of params.n_batch
         int32_t n_batch  = llama_n_batch(ctx_tgt);
         int32_t n_ubatch = llama_n_ubatch(ctx_tgt);
+        if (cognitive_scheduler && slots.size() == 2) {
+            // Check queued work between physical microbatches. A prefill must
+            // not monopolize several microbatches before the server can observe
+            // a new foreground request or an aged background progress deadline.
+            n_batch = std::min(n_batch, n_ubatch);
+        }
         if (cognitive_scheduler && slots.size() == 2 && slots[cognitive_foreground_slot()].scheduler_paused) {
             // Use measured decode and prefill costs to bound an aged work quantum.
             // Idle work keeps the full configured batch and microbatch.
