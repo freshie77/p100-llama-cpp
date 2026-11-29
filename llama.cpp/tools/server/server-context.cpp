@@ -3413,20 +3413,26 @@ private:
             const double prefill_us = cognitive_mixed_prefill_us > 0 ? cognitive_mixed_prefill_us :
                 (cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : 1000000.0/835);
             const double solo_us = cognitive_solo_us > 0 ? cognitive_solo_us : 20000;
+            const int remaining = std::max(1, work.task->n_tokens()-(int)work.prompt.n_tokens());
+            const double seconds = std::max(remaining*prefill_us,
+                (double)(work.cognitive_prefill_deadline_us-ggml_time_us()))/1000000.0;
+            const double foreground_fraction = std::min(1.0, remaining*prefill_us/(seconds*1000000.0));
             if (maintenance.state == SLOT_STATE_GENERATING) {
                 const double rate = maintenance.task->params.cognitive_maintenance_decode_tps;
                 if (rate > 0 && work.state != SLOT_STATE_GENERATING) {
-                    const int budget = (int) std::max(1.0, (1000000.0/rate-solo_us)/prefill_us);
+                    const int requested = (int) std::max(1.0, (1000000.0/rate-solo_us)/prefill_us);
+                    // An infeasible maintenance rate must not starve foreground prefill.
+                    const int deadline_budget = foreground_fraction >= 1.0 ? n_batch :
+                        (int) std::ceil(solo_us*foreground_fraction/((1.0-foreground_fraction)*prefill_us));
+                    const int budget = std::max(requested, deadline_budget);
                     n_batch = std::min(n_batch, (int) batch.size()+budget);
                 }
                 cognitive_normal_limit = n_batch;
             } else {
-                const int remaining = std::max(1, work.task->n_tokens()-(int)work.prompt.n_tokens());
-                const double seconds = std::max(remaining*prefill_us,
-                    (double)(work.cognitive_prefill_deadline_us-ggml_time_us()))/1000000.0;
-                const double normal_rate = remaining/seconds;
                 const double rate = maintenance.task->params.cognitive_maintenance_prefill_tps;
-                int reserved = (int) (n_batch*rate/std::max(1.0,rate+normal_rate));
+                const double feasible_fraction = std::min(rate*prefill_us/1000000.0,
+                    std::max(0.0, 1.0-foreground_fraction));
+                int reserved = (int) (n_batch*feasible_fraction);
                 reserved = std::max(1,std::min(n_batch-1,reserved));
                 if (work.state == SLOT_STATE_GENERATING) {
                     // Small hybrid prefills have a large fixed launch cost.
