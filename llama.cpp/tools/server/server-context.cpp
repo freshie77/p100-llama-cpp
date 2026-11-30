@@ -3416,6 +3416,8 @@ private:
             }
         }
 
+        const int foreground = cognitive_foreground_slot();
+        const int background = 1-foreground;
         int cognitive_normal_limit = n_batch;
         const bool shared_maintenance = cognitive_work_maintenance();
         if (shared_maintenance) {
