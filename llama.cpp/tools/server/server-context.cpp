@@ -2947,19 +2947,21 @@ private:
             (!slots[1].task || !slots[1].task->params.cognitive_maintenance) ? 1 : 0;
     }
 
-    bool cognitive_work_maintenance() const {
+    bool cognitive_shared_work() const {
         if (!cognitive_scheduler || slots.size() != 2) {
             return false;
         }
         const int foreground = cognitive_foreground_slot();
         const auto & work = slots[foreground];
         const auto & maintenance = slots[1-foreground];
-        return maintenance.task && maintenance.task->params.cognitive_maintenance &&
+        return maintenance.task &&
             maintenance.is_processing() && !maintenance.inference_paused &&
             work.task && !work.task->params.cognitive_maintenance &&
             work.is_processing() && !work.inference_paused &&
-            (maintenance.task->params.cognitive_maintenance_prefill_tps > 0 ||
-             maintenance.task->params.cognitive_maintenance_decode_tps > 0);
+            (maintenance.task->params.cognitive_maintenance ?
+                (maintenance.task->params.cognitive_maintenance_prefill_tps > 0 ||
+                 maintenance.task->params.cognitive_maintenance_decode_tps > 0) :
+                maintenance.state != SLOT_STATE_GENERATING);
     }
 
     void schedule_cognitive_slots() {
@@ -2979,7 +2981,7 @@ private:
              now >= cognitive_retry_at);
         // An aged prefill gets one real batch before conversation resumes.
         // This is a progress deadline, not a fixed GPU resource partition.
-        const bool shared_work = cognitive_work_maintenance();
+        const bool shared_work = cognitive_shared_work();
         conversation.scheduler_paused = !shared_work && chat_active && overdue && !both_decoding;
         const bool pause = !shared_work && chat_active && !concurrent && !overdue;
         if (operation.scheduler_paused != pause) {
@@ -3001,7 +3003,7 @@ private:
         const int64_t cognitive_step_start = ggml_time_us();
         const int foreground = cognitive_foreground_slot();
         const int background = 1-foreground;
-        const bool cognitive_shared_maintenance = cognitive_work_maintenance();
+        const bool cognitive_shared_maintenance = cognitive_shared_work();
         const bool cognitive_maintenance_decode = cognitive_shared_maintenance && slots[background].state == SLOT_STATE_GENERATING;
         const bool cognitive_chat_decode = cognitive_scheduler && slots.size() == 2 &&
             slots[foreground].state == SLOT_STATE_GENERATING && !slots[foreground].inference_paused &&
@@ -3407,7 +3409,7 @@ private:
 
         for (const auto & slot : slots) {
             if (slot.task && slot.is_processing() && !slot.inference_paused && !slot.scheduler_paused &&
-                slot.task->params.cognitive_maintenance && !cognitive_work_maintenance() &&
+                slot.task->params.cognitive_maintenance && !cognitive_shared_work() &&
                 slot.task->params.t_max_prompt_ms > 0 && slot.n_predict_max == 0) {
                 // Bound complete microbatches; never expose unevaluated queued tokens.
                 const int32_t measured = cognitive_prefill_us_per_token > 0 ?
@@ -3419,7 +3421,7 @@ private:
         const int foreground = cognitive_foreground_slot();
         const int background = 1-foreground;
         int cognitive_normal_limit = n_batch;
-        const bool shared_maintenance = cognitive_work_maintenance();
+        const bool shared_maintenance = cognitive_shared_work();
         if (shared_maintenance) {
             // Weights come from remaining work and measured deadlines, not a fixed GPU split.
             n_batch = std::min(n_batch, n_ubatch);
@@ -3444,7 +3446,13 @@ private:
                 }
                 cognitive_normal_limit = n_batch;
             } else {
-                const double rate = maintenance.task->params.cognitive_maintenance_prefill_tps;
+                const double requested_rate = maintenance.task->params.cognitive_maintenance_prefill_tps;
+                const int pending_prefill = std::max(1,
+                    maintenance.task->n_tokens()-(int)maintenance.prompt.n_tokens());
+                const double prefill_horizon = std::max(pending_prefill*prefill_us,
+                    (double)(maintenance.cognitive_prefill_deadline_us-ggml_time_us()))/1000000.0;
+                const double rate = requested_rate > 0 || maintenance.task->params.cognitive_maintenance ?
+                    requested_rate : pending_prefill/prefill_horizon;
                 const double maintenance_fraction = std::min(1.0, std::max(0.0, rate*prefill_us/1000000.0));
                 // Normalize infeasible deadlines so both tasks make progress.
                 const double feasible_fraction = maintenance_fraction /
