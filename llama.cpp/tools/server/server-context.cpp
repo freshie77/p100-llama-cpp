@@ -2948,11 +2948,18 @@ private:
     }
 
     bool cognitive_work_maintenance() const {
-        return cognitive_scheduler && slots.size() == 2 && cognitive_foreground_slot() == 1 &&
-            slots[0].task && slots[0].task->params.cognitive_maintenance &&
-            slots[1].is_processing() && !slots[1].inference_paused &&
-            (slots[0].task->params.cognitive_maintenance_prefill_tps > 0 ||
-             slots[0].task->params.cognitive_maintenance_decode_tps > 0);
+        if (!cognitive_scheduler || slots.size() != 2) {
+            return false;
+        }
+        const int foreground = cognitive_foreground_slot();
+        const auto & work = slots[foreground];
+        const auto & maintenance = slots[1-foreground];
+        return maintenance.task && maintenance.task->params.cognitive_maintenance &&
+            maintenance.is_processing() && !maintenance.inference_paused &&
+            work.task && !work.task->params.cognitive_maintenance &&
+            work.is_processing() && !work.inference_paused &&
+            (maintenance.task->params.cognitive_maintenance_prefill_tps > 0 ||
+             maintenance.task->params.cognitive_maintenance_decode_tps > 0);
     }
 
     void schedule_cognitive_slots() {
@@ -2995,7 +3002,7 @@ private:
         const int foreground = cognitive_foreground_slot();
         const int background = 1-foreground;
         const bool cognitive_shared_maintenance = cognitive_work_maintenance();
-        const bool cognitive_maintenance_decode = cognitive_shared_maintenance && slots[0].state == SLOT_STATE_GENERATING;
+        const bool cognitive_maintenance_decode = cognitive_shared_maintenance && slots[background].state == SLOT_STATE_GENERATING;
         const bool cognitive_chat_decode = cognitive_scheduler && slots.size() == 2 &&
             slots[foreground].state == SLOT_STATE_GENERATING && !slots[foreground].inference_paused &&
             !slots[foreground].scheduler_paused;
@@ -3414,8 +3421,8 @@ private:
         if (shared_maintenance) {
             // Weights come from remaining work and measured deadlines, not a fixed GPU split.
             n_batch = std::min(n_batch, n_ubatch);
-            const auto & work = slots[1];
-            const auto & maintenance = slots[0];
+            const auto & work = slots[foreground];
+            const auto & maintenance = slots[background];
             const double prefill_us = cognitive_mixed_prefill_us > 0 ? cognitive_mixed_prefill_us :
                 (cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : 1000000.0/835);
             const double solo_us = cognitive_solo_us > 0 ? cognitive_solo_us : 20000;
@@ -3436,8 +3443,10 @@ private:
                 cognitive_normal_limit = n_batch;
             } else {
                 const double rate = maintenance.task->params.cognitive_maintenance_prefill_tps;
-                const double feasible_fraction = std::min(rate*prefill_us/1000000.0,
-                    std::max(0.0, 1.0-foreground_fraction));
+                const double maintenance_fraction = std::min(1.0, std::max(0.0, rate*prefill_us/1000000.0));
+                // Normalize infeasible deadlines so both tasks make progress.
+                const double feasible_fraction = maintenance_fraction /
+                    std::max(1.0, maintenance_fraction+foreground_fraction);
                 int reserved = (int) (n_batch*feasible_fraction);
                 reserved = std::max(1,std::min(n_batch-1,reserved));
                 if (work.state == SLOT_STATE_GENERATING) {
@@ -3473,7 +3482,7 @@ private:
         }
         std::vector<server_slot *> prefill_order;
         if (shared_maintenance) {
-            prefill_order = {&slots[1], &slots[0]};
+            prefill_order = {&slots[foreground], &slots[background]};
         } else {
             for (auto & slot : slots) prefill_order.push_back(&slot);
         }
@@ -3483,7 +3492,7 @@ private:
             bool add_ok = true; // false means the batch is full, skip remaining slots
 
             iterate(prefill_order, [&](server_slot & slot) {
-                const int slot_batch_limit = shared_maintenance && slot.id == 1 ? cognitive_normal_limit : n_batch;
+                const int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
                 if (!add_ok || batch.size() >= slot_batch_limit) {
                     return; // batch is full, skip remaining slots
                 }
