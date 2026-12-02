@@ -2196,18 +2196,21 @@ const slot_info_vec_t *   sinfos_in) {
     // TODO: fix incosistent handling of `seq_id < 0` and `seq_id == -1` in the codebase [TAG_LLAMA_SEQ_ID_NEG]
     GGML_ASSERT(seq_id == -1 || (seq_id >= 0 && (size_t) seq_id < seq_to_stream.size()));
 
-    if (sinfos_out) {
-        sinfos_out->assign(n_stream, slot_info{});
-    }
-
-    if (sinfos_in && sinfos_in->size() != n_stream) {
-        throw std::runtime_error("failed to restore kv cache: mirrored slot layout has the wrong stream count");
-    }
-
     uint32_t n_stream_cur;
     io.read(&n_stream_cur, sizeof(n_stream_cur));
-    if (n_stream_cur != n_stream) {
+    // A single-sequence image contains empty entries for the source backend's
+    // other streams. Its populated stream is remapped to seq_id below; the
+    // destination need not expose the same number of unrelated sequences.
+    // Whole-context images still require the exact original stream layout.
+    if (n_stream_cur == 0 || n_stream_cur > LLAMA_MAX_SEQ ||
+            (seq_id == -1 && n_stream_cur != n_stream)) {
         throw std::runtime_error("n_stream mismatch");
+    }
+    if (sinfos_out) {
+        sinfos_out->assign(n_stream_cur, slot_info{});
+    }
+    if (sinfos_in && sinfos_in->size() != n_stream_cur) {
+        throw std::runtime_error("failed to restore kv cache: mirrored slot layout has the wrong stream count");
     }
 
     // a whole-context restore replaces every stream, so the cache is emptied once here
@@ -2216,9 +2219,17 @@ const slot_info_vec_t *   sinfos_in) {
         clear(true);
     }
 
-    for (uint32_t s = 0; s < n_stream; ++s) {
+    bool sequence_stream_seen = false;
+    for (uint32_t s = 0; s < n_stream_cur; ++s) {
         uint32_t cell_count;
         io.read(&cell_count, sizeof(cell_count));
+        if (cell_count && seq_id != -1) {
+            if (sequence_stream_seen) {
+                seq_rm(seq_id, -1, -1);
+                throw std::runtime_error("single-sequence state spans multiple streams");
+            }
+            sequence_stream_seen = true;
+        }
 
         if (cell_count == 0) {
             // a mirrored cache must be empty here as well, or the two no longer agree cell for cell
