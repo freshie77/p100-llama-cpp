@@ -2114,7 +2114,21 @@ void llama_kv_cache::state_write(llama_io_write_i & io, llama_seq_id seq_id, lla
 
     GGML_UNUSED(flags);
 
-    io.write(&n_stream, sizeof(n_stream));
+    uint32_t n_stream_file = n_stream;
+    if (seq_id != -1) {
+        // Optional empty-stream padding lets an auxiliary sequence return to
+        // a legacy backend whose reader still requires its own stream count.
+        const char * configured = getenv("LLAMA_STATE_SEQ_MIN_STREAMS");
+        if (configured) {
+            char * end = nullptr;
+            const unsigned long minimum = strtoul(configured, &end, 10);
+            if (*configured == '\0' || *end != '\0' || minimum == 0 || minimum > LLAMA_MAX_SEQ) {
+                throw std::runtime_error("invalid single-sequence serialization stream count");
+            }
+            n_stream_file = std::max(n_stream_file, uint32_t(minimum));
+        }
+    }
+    io.write(&n_stream_file, sizeof(n_stream_file));
 
     for (uint32_t s = 0; s < n_stream; ++s) {
         cell_ranges_t cr { s, {} };
@@ -2173,6 +2187,10 @@ void llama_kv_cache::state_write(llama_io_write_i & io, llama_seq_id seq_id, lla
 
         state_write_meta(io, cr, seq_id);
         state_write_data(io, cr);
+    }
+    for (uint32_t s = n_stream; s < n_stream_file; ++s) {
+        const uint32_t empty = 0;
+        io.write(&empty, sizeof(empty));
     }
 }
 
