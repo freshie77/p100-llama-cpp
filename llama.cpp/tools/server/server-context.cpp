@@ -188,8 +188,8 @@ struct server_batch {
         alora_disabled_id = 0;
         batch_rendered    = false;
         has_embd          = false;
-        if (batch.token =[REDACTED] nullptr) {
-            batch.token = [REDACTED]
+        if (batch.token == nullptr) {
+            batch.token = tokens_ptr;
             batch.embd  = nullptr;
         }
     }
@@ -212,7 +212,7 @@ struct server_batch {
             common_batch_add(batch, t.token, t.pos, { t.id_slot }, t.output);
         }
         if (has_embd) {
-            batch.token = [REDACTED] // will be restored on clear()
+            batch.token = nullptr; // will be restored on clear()
             batch.embd  = embd.data();
         }
         batch_rendered = true;
@@ -224,7 +224,7 @@ struct server_batch {
         GGML_ASSERT(off >= 0 && off < size());
         GGML_ASSERT(n_tokens > 0 && off + n_tokens <= size());
 
-        auto * token = [REDACTED] ? batch.token + off          : nullptr;
+        auto * token = batch.token ? batch.token + off          : nullptr;
         auto * embd  = batch.embd  ? batch.embd  + off * n_embd : nullptr;
 
         llama_batch view = {
@@ -314,7 +314,7 @@ struct server_slot {
 
     std::vector<completion_token_output> generated_token_probs;
 
-    bool has_next_token = [REDACTED]
+    bool has_next_token = true;
     bool has_new_line   = false;
     bool truncated      = false;
 
@@ -675,7 +675,7 @@ struct server_slot {
             auto pos0 = prompt.tokens.pos_next();
 
             add_ok &= batch.add(id, sampled, pos0++, true, false);
-            for (auto token : [REDACTED] {
+            for (auto token : spec_draft) {
                 add_ok &= batch.add(this->id, token, pos0++, true, false);
             }
         }
@@ -731,7 +731,7 @@ struct server_slot {
                 if (is_full_stop) {
                     stop           = STOP_TYPE_WORD;
                     stopping_word  = word;
-                    has_next_token = [REDACTED]
+                    has_next_token = false;
                 }
                 stop_pos = pos;
             }
@@ -1053,7 +1053,7 @@ private:
 
     common_speculative_ptr spec;
 
-    bool add_bos_token = [REDACTED]
+    bool add_bos_token = true;
 
     int32_t n_ctx; // total context for all clients / slots
 
@@ -1273,7 +1273,7 @@ private:
 
         n_ctx = llama_n_ctx(ctx_tgt);
 
-        add_bos_token = [REDACTED]
+        add_bos_token = llama_vocab_get_add_bos(vocab);
 
         if (has_spec) {
             // spec_mtp doesn't use load a model internally, so we report 0.0 and 1.0 manually
@@ -1849,7 +1849,7 @@ private:
             task.params.cache_prompt = true;
         }
         const auto common = task.params.cache_prompt ? slot.prompt.tokens.get_common_prefix(task.tokens) : 0;
-        const double prefill_cost = cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : [REDACTED]
+        const double prefill_cost = cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : 1000000.0/835;
         slot.cognitive_prefill_deadline_us = ggml_time_us() +
             (int64_t) (std::max<size_t>(1, task.tokens.size()-common) * prefill_cost * 1.5);
         // process per-request lora adapters
@@ -1986,7 +1986,7 @@ private:
         if (slot.task->params.return_tokens) {
             slot.generated_tokens.push_back(result.tok);
         }
-        slot.has_next_token = [REDACTED]
+        slot.has_next_token = true;
 
         // check if there is incomplete UTF-8 character at the end
         bool incomplete = validate_utf8(slot.generated_text) < slot.generated_text.size();
@@ -2026,14 +2026,14 @@ private:
         }
 
         if (incomplete) {
-            slot.has_next_token = [REDACTED]
+            slot.has_next_token = true;
         }
 
         // if context shifting is disabled, make sure that we don't run out of context
         if (!params_base.ctx_shift && slot.prompt.n_tokens() + 1 >= slot.n_ctx) {
             slot.truncated      = true;
             slot.stop           = STOP_TYPE_LIMIT;
-            slot.has_next_token = [REDACTED]
+            slot.has_next_token = false;
 
             SLT_DBG(slot, "stopped due to running out of context capacity, prompt.n_tokens() = %d, task.n_tokens = %d, n_gen = %d, n_ctx = %d\n",
                     slot.prompt.n_tokens(), slot.task->n_tokens(), (int) slot.stats.n_gen, slot.n_ctx);
@@ -2042,7 +2042,7 @@ private:
         // check the limits
         if (slot.stats.n_gen > 0 && slot.has_next_token && !slot.has_budget()) {
             slot.stop           = STOP_TYPE_LIMIT;
-            slot.has_next_token = [REDACTED]
+            slot.has_next_token = false;
 
             SLT_DBG(slot, "stopped by limit, n_gen = %d, n_predict = %d\n", (int) slot.stats.n_gen, slot.task->params.n_predict);
         }
@@ -2063,7 +2063,7 @@ private:
 
                     if (pos < slot.generated_text.size() && n_indent < slot.task->params.n_indent) {
                         slot.stop           = STOP_TYPE_LIMIT;
-                        slot.has_next_token = [REDACTED]
+                        slot.has_next_token = false;
 
                         // cut the last line
                         slot.generated_text.erase(pos, std::string::npos);
@@ -2090,7 +2090,7 @@ private:
             // if we have seen a new line, we stop after a certain time limit, but only upon another new line
             if (slot.task->params.t_max_predict_ms > 0 && slot.stats.t_gen_ms() > slot.task->params.t_max_predict_ms) {
                 slot.stop           = STOP_TYPE_LIMIT;
-                slot.has_next_token = [REDACTED]
+                slot.has_next_token = false;
 
                 SLT_DBG(slot, "stopped by time limit, n_gen = %d, t_max_predict_ms = %d ms\n", (int) slot.stats.n_gen, (int) slot.task->params.t_max_predict_ms);
             }
@@ -2098,12 +2098,12 @@ private:
 
         if (llama_vocab_is_eog(vocab, result.tok)) {
             slot.stop           = STOP_TYPE_EOS;
-            slot.has_next_token = [REDACTED]
+            slot.has_next_token = false;
 
             SLT_DBG(slot, "%s", "stopped by EOS\n");
         }
 
-        SLT_DBG(slot, "n_gen = %d, n_remaining = %d, next token: [REDACTED] '%s'\n", (int) slot.stats.n_gen, slot.n_remaining(), result.tok, token_str.c_str());
+        SLT_DBG(slot, "n_gen = %d, n_remaining = %d, next token: %5d '%s'\n", (int) slot.stats.n_gen, slot.n_remaining(), result.tok, token_str.c_str());
 
         return slot.has_next_token; // continue
     }
@@ -2323,7 +2323,7 @@ private:
             }
 
             if (embd == nullptr) {
-                SLT_ERR(slot, "failed to get embeddings, token = [REDACTED], seq_id = %d\n", batch.token[i], batch.seq_id[i][0]);
+                SLT_ERR(slot, "failed to get embeddings, token = %d, seq_id = %d\n", batch.token[i], batch.seq_id[i][0]);
 
                 res->embedding.push_back(std::vector<float>(n_embd_out, 0.0f));
                 continue;
@@ -2361,7 +2361,7 @@ private:
             }
 
             if (embd == NULL) {
-                SLT_ERR(slot, "failed to get embeddings, token = [REDACTED], seq_id = %d\n", batch.token[i], batch.seq_id[i][0]);
+                SLT_ERR(slot, "failed to get embeddings, token = %d, seq_id = %d\n", batch.token[i], batch.seq_id[i][0]);
 
                 res->score = -1e6;
                 continue;
@@ -2943,7 +2943,7 @@ private:
     bool cognitive_scheduler = std::getenv("LLAMA_ARG_COGNITIVE_SCHEDULER") != nullptr;
     double cognitive_solo_us = 0;
     double cognitive_parallel_us = 0;
-    double cognitive_prefill_us_per_token = [REDACTED]
+    double cognitive_prefill_us_per_token = 0;
     int64_t cognitive_retry_at = 0;
     double cognitive_mixed_prefill_us = 0;
     double cognitive_burst_prefill_us = 0;
@@ -3161,7 +3161,7 @@ private:
         }
         int operation_prompt_tokens = 0;
         int conversation_tokens = 0;
-        for (const auto & token : [REDACTED] {
+        for (const auto & token : batch.tokens) {
             if (token.id_slot == foreground) {
                 ++conversation_tokens;
             }
@@ -3170,9 +3170,9 @@ private:
             }
         }
         if (cognitive_scheduler && operation_prompt_tokens >= 128 && conversation_tokens == 0) {
-            const double elapsed_per_token = [REDACTED] (ggml_time_us() - cognitive_step_start) / operation_prompt_tokens;
-            cognitive_prefill_us_per_token = [REDACTED] == 0 ? elapsed_per_token :
-                [REDACTED] * 0.9 + elapsed_per_token * 0.1;
+            const double elapsed_per_token = (double) (ggml_time_us() - cognitive_step_start) / operation_prompt_tokens;
+            cognitive_prefill_us_per_token = cognitive_prefill_us_per_token == 0 ? elapsed_per_token :
+                cognitive_prefill_us_per_token * 0.9 + elapsed_per_token * 0.1;
         }
         if (cognitive_shared_maintenance && cognitive_solo_us > 0) {
             const int prompt_tokens = cognitive_chat_decode ? operation_prompt_tokens :
@@ -3437,7 +3437,7 @@ private:
             const auto & work = slots[foreground];
             const auto & maintenance = slots[background];
             const double prefill_us = cognitive_mixed_prefill_us > 0 ? cognitive_mixed_prefill_us :
-                (cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : [REDACTED]
+                (cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : 1000000.0/835);
             const double solo_us = cognitive_solo_us > 0 ? cognitive_solo_us : 20000;
             const int remaining = std::max(1, work.task->n_tokens()-(int)work.prompt.n_tokens());
             const double seconds = std::max(remaining*prefill_us,
@@ -3481,7 +3481,7 @@ private:
                     const int quantum = std::min(32,remaining_prompt);
                     const double burst_us = cognitive_burst_prefill_us > 0 ?
                         cognitive_burst_prefill_us :
-                        (cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : [REDACTED]
+                        (cognitive_prefill_us_per_token > 0 ? cognitive_prefill_us_per_token : 1500);
                     const double estimated_cost = quantum*burst_us;
                     cognitive_maintenance_credit_us = std::min(estimated_cost*2,
                         cognitive_maintenance_credit_us+solo_us*.5);
@@ -3729,14 +3729,14 @@ private:
                                         }
 
                                         {
-                                            const auto token = [REDACTED]
+                                            const auto token = slot.prompt.tokens[i];
                                             const auto piece = token != LLAMA_TOKEN_NULL ? common_token_to_piece(ctx_tgt, token) : "[mtmd]";
                                             ss0 << piece;
                                             st0 << std::setw(8) << token;
                                         }
 
                                         {
-                                            const auto token = [REDACTED]
+                                            const auto token = slot.task->tokens[i];
                                             const auto piece = token != LLAMA_TOKEN_NULL ? common_token_to_piece(ctx_tgt, token) : "[mtmd]";
                                             ss1 << piece;
                                             st1 << std::setw(8) << token;
@@ -4201,7 +4201,7 @@ private:
             }
         });
 
-        auto accept_special_token = [REDACTED] & slot, llama_token token) {
+        auto accept_special_token = [&](server_slot & slot, llama_token token) {
             return params_base.special ||
                 slot.task->params.sampling.preserved_tokens.find(token) != slot.task->params.sampling.preserved_tokens.end();
         };
@@ -5548,7 +5548,7 @@ void server_routes::init_routes() {
             llama_tokens tokens = tokenize_mixed(ctx_server.vocab, body.at("content"), add_special, parse_special);
 
             if (with_pieces) {
-                for (const auto& token : [REDACTED] {
+                for (const auto& token : tokens) {
                     std::string piece = common_token_to_piece(ctx_server.vocab, token);
                     json piece_json;
 
