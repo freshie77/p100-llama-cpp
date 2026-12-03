@@ -380,6 +380,21 @@ void llama_kv_cache::clear(bool data) {
     }
 }
 
+bool llama_kv_cache::sanitize_isolated_stream(llama_seq_id seq_id) {
+    if (seq_id < 0 || (size_t)seq_id >= seq_to_stream.size()) return false;
+    const uint32_t stream = seq_to_stream[seq_id];
+    for (size_t other_id = 0; other_id < seq_to_stream.size(); ++other_id) {
+        if (other_id != (size_t)seq_id && seq_to_stream[other_id] == stream) return false;
+    }
+    for (auto & layer : layers) {
+        if (auto * tensor = layer.k_stream[stream])
+            ggml_backend_tensor_memset(tensor, 0, 0, ggml_nbytes(tensor));
+        if (auto * tensor = layer.v_stream[stream])
+            ggml_backend_tensor_memset(tensor, 0, 0, ggml_nbytes(tensor));
+    }
+    return true;
+}
+
 bool llama_kv_cache::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos p1) {
     // TODO: refactor [TAG_KV_CACHE_SHARE_CELLS]
     if (other) {
@@ -2099,7 +2114,21 @@ void llama_kv_cache::state_write(llama_io_write_i & io, llama_seq_id seq_id, lla
 
     GGML_UNUSED(flags);
 
-    io.write(&n_stream, sizeof(n_stream));
+    uint32_t n_stream_file = n_stream;
+    if (seq_id != -1) {
+        // Optional empty-stream padding lets an auxiliary sequence return to
+        // a legacy backend whose reader still requires its own stream count.
+        const char * configured = getenv("LLAMA_STATE_SEQ_MIN_STREAMS");
+        if (configured) {
+            char * end = nullptr;
+            const unsigned long minimum = strtoul(configured, &end, 10);
+            if (*configured == '\0' || *end != '\0' || minimum == 0 || minimum > LLAMA_MAX_SEQ) {
+                throw std::runtime_error("invalid single-sequence serialization stream count");
+            }
+            n_stream_file = std::max(n_stream_file, uint32_t(minimum));
+        }
+    }
+    io.write(&n_stream_file, sizeof(n_stream_file));
 
     for (uint32_t s = 0; s < n_stream; ++s) {
         cell_ranges_t cr { s, {} };
@@ -2159,6 +2188,10 @@ void llama_kv_cache::state_write(llama_io_write_i & io, llama_seq_id seq_id, lla
         state_write_meta(io, cr, seq_id);
         state_write_data(io, cr);
     }
+    for (uint32_t s = n_stream; s < n_stream_file; ++s) {
+        const uint32_t empty = 0;
+        io.write(&empty, sizeof(empty));
+    }
 }
 
 void llama_kv_cache::state_read(llama_io_read_i & io, llama_seq_id seq_id, llama_state_seq_flags flags) {
@@ -2181,18 +2214,21 @@ const slot_info_vec_t *   sinfos_in) {
     // TODO: fix incosistent handling of `seq_id < 0` and `seq_id == -1` in the codebase [TAG_LLAMA_SEQ_ID_NEG]
     GGML_ASSERT(seq_id == -1 || (seq_id >= 0 && (size_t) seq_id < seq_to_stream.size()));
 
-    if (sinfos_out) {
-        sinfos_out->assign(n_stream, slot_info{});
-    }
-
-    if (sinfos_in && sinfos_in->size() != n_stream) {
-        throw std::runtime_error("failed to restore kv cache: mirrored slot layout has the wrong stream count");
-    }
-
     uint32_t n_stream_cur;
     io.read(&n_stream_cur, sizeof(n_stream_cur));
-    if (n_stream_cur != n_stream) {
+    // A single-sequence image contains empty entries for the source backend's
+    // other streams. Its populated stream is remapped to seq_id below; the
+    // destination need not expose the same number of unrelated sequences.
+    // Whole-context images still require the exact original stream layout.
+    if (n_stream_cur == 0 || n_stream_cur > LLAMA_MAX_SEQ ||
+            (seq_id == -1 && n_stream_cur != n_stream)) {
         throw std::runtime_error("n_stream mismatch");
+    }
+    if (sinfos_out) {
+        sinfos_out->assign(n_stream_cur, slot_info{});
+    }
+    if (sinfos_in && sinfos_in->size() != n_stream_cur) {
+        throw std::runtime_error("failed to restore kv cache: mirrored slot layout has the wrong stream count");
     }
 
     // a whole-context restore replaces every stream, so the cache is emptied once here
@@ -2201,9 +2237,17 @@ const slot_info_vec_t *   sinfos_in) {
         clear(true);
     }
 
-    for (uint32_t s = 0; s < n_stream; ++s) {
+    bool sequence_stream_seen = false;
+    for (uint32_t s = 0; s < n_stream_cur; ++s) {
         uint32_t cell_count;
         io.read(&cell_count, sizeof(cell_count));
+        if (cell_count && seq_id != -1) {
+            if (sequence_stream_seen) {
+                seq_rm(seq_id, -1, -1);
+                throw std::runtime_error("single-sequence state spans multiple streams");
+            }
+            sequence_stream_seen = true;
+        }
 
         if (cell_count == 0) {
             // a mirrored cache must be empty here as well, or the two no longer agree cell for cell
