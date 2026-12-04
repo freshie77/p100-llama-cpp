@@ -2049,6 +2049,13 @@ private:
             SLT_DBG(slot, "stopped by limit, n_gen = %d, n_predict = %d\n", (int) slot.stats.n_gen, slot.task->params.n_predict);
         }
 
+        // Keep the sampled token and its exact continuation when maintenance yields.
+        if (slot.task->params.cognitive_maintenance && slot.maintenance_yield && slot.stats.n_gen > 0 && slot.has_next_token) {
+            slot.stop = STOP_TYPE_LIMIT;
+            slot.has_next_token = false;
+            SLT_DBG(slot, "maintenance yielded after token, n_gen = %d\n", (int) slot.stats.n_gen);
+        }
+
         if (slot.has_new_line) {
             // require that each new line has a whitespace prefix (i.e. indentation) of at least slot.params.n_indent
             if (slot.task->params.n_indent > 0) {
@@ -2619,12 +2626,13 @@ private:
                     }
 
                     if (task.params.control_action == "yield_prefill") {
-                        if (slot->task && slot->task->params.cognitive_maintenance && slot->n_predict_max == 0) {
+                        // The existing cooperative-yield command also covers summary decode.
+                        if (slot->task && slot->task->params.cognitive_maintenance) {
                             slot->maintenance_yield = true;
                             res->success = true;
                         } else {
                             res->success = false;
-                            res->message = "not prefill-only maintenance";
+                            res->message = "not cognitive maintenance";
                         }
                     } else if (task.params.control_action == "pause_slot" || task.params.control_action == "resume_slot") {
                         slot->external_paused = task.params.control_action == "pause_slot";
