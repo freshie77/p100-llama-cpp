@@ -101,6 +101,7 @@ int main(int argc, char ** argv) {
         std::cout << json({{"exact_token_cases",cases},{"rejected_invalid_cases",rejected},
                            {"retained_tokens_total",retained},{"append_tokenized_bytes",suffix_bytes},
                            {"incremental_prepare_ms",incremental_ms},{"complete_prepare_ms",complete_ms},
+                           {"backend_revision",LLAMA_COGNITIVE_BACKEND_REVISION},
                            {"weights_loaded",false},{"passed",true}}).dump() << std::endl;
     } catch (const std::exception & error) {
         std::cerr << error.what() << std::endl;

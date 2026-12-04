@@ -33,6 +33,14 @@ target_include_directories(${TARGET} PRIVATE ../mtmd)
 target_include_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries(${TARGET} PUBLIC llama-common mtmd ${CMAKE_THREAD_LIBS_INIT})
 
+# State compatibility and deployment checks bind the actual server source.
+# Reconfigure on source changes so incremental builds cannot retain a stale tag.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/server-context.cpp")
+file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/server-context.cpp" LLAMA_COGNITIVE_BACKEND_REVISION)
+target_compile_definitions(${TARGET} PUBLIC
+    LLAMA_COGNITIVE_BACKEND_REVISION="${LLAMA_COGNITIVE_BACKEND_REVISION}")
+
 # llama-server-impl: server logic, reusable by app
 
 set(TARGET llama-server-impl)
