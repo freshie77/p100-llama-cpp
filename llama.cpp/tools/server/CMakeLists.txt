@@ -63,3 +63,9 @@ install(TARGETS ${TARGET} RUNTIME)
 
 target_link_libraries(${TARGET} PRIVATE llama-server-impl)
 target_compile_features(${TARGET} PRIVATE cxx_std_17)
+
+# Explicit vocabulary-only qualification; not part of the installed server.
+add_executable(llama-resident-prompt-check EXCLUDE_FROM_ALL resident-prompt-check.cpp)
+target_include_directories(llama-resident-prompt-check PRIVATE ../mtmd ${CMAKE_SOURCE_DIR})
+target_link_libraries(llama-resident-prompt-check PRIVATE server-context)
+target_compile_features(llama-resident-prompt-check PRIVATE cxx_std_17)

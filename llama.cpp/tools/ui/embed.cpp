@@ -192,13 +192,13 @@ int main(int argc, char ** argv) {
             { "build.json",           exact("build.json"),           false },
             { "version.json",         exact("version.json"),         false },
             { "bundle[hash].js",      [](const std::string & b) {
-                return str_starts_with(b, "bundle")  && str_ends_with(b, ".js");
+                return (str_starts_with(b, "bundle") || str_starts_with(b, "app.")) && str_ends_with(b, ".js");
             }, false },
             { "bundle[hash].css",     [](const std::string & b) {
-                return str_starts_with(b, "bundle")  && str_ends_with(b, ".css");
+                return (str_starts_with(b, "bundle") || str_starts_with(b, "app.")) && str_ends_with(b, ".css");
             }, false },
             { "workbox[hash].js",     [](const std::string & b) {
-                return str_starts_with(b, "workbox") && str_ends_with(b, ".js");
+                return (str_starts_with(b, "workbox") && str_ends_with(b, ".js")) || b == "service-worker.js";
             }, false },
         };
 

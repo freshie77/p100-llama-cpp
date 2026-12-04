@@ -1,4 +1,5 @@
 #include "server-context.h"
+#include "resident-prompt.h"
 #include "server-chat.h"
 #include "server-common.h"
 #include "server-http.h"
@@ -2457,6 +2458,7 @@ private:
 
     // n_tokens_cur: the number of tokens added to the batch for the current slot
     void create_checkpoint(server_slot & slot, const int64_t n_tokens_cur, llama_pos pos_min, llama_pos pos_max) {
+        const int64_t measured_start = ggml_time_us();
         const int id_task = slot.task->id;
 
         // evict checkpoints within min-step of a previous checkpoint, unless they were
@@ -2498,6 +2500,8 @@ private:
         cur.update_dft(ctx_dft, slot.id, LLAMA_STATE_SEQ_FLAGS_PARTIAL_ONLY);
         // stash the draft's speculative state with the checkpoint
         common_speculative_get_state(spec.get(), slot.id, cur.data_spec);
+        slot.stats.prompt_checkpoint_us += ggml_time_us()-measured_start;
+        ++slot.stats.prompt_checkpoints;
 
         SLT_TRC(slot,
                 "created context checkpoint %d of %d (pos_min = %d, pos_max = %d, n_tokens = %" PRId64 ", size = %.3f MiB)\n",
@@ -4004,7 +4008,9 @@ private:
                         slot.stats.n_gen = 0;
                         slot.i_batch     = batch.size() - 1;
 
+                        const int64_t sampler_started = ggml_time_us();
                         slot.init_sampler();
+                        slot.stats.prompt_sampler_us += ggml_time_us()-sampler_started;
                     } else {
                         // skip ordinary mid-prompt checkpoints, unless the batch starts a user
                         // message or we are near the end of the prompt
@@ -4075,19 +4081,37 @@ private:
         }
 
         bool has_output = false;
+        std::set<int> prompt_slots;
         for (int i = off; i < off + batch_view.n_tokens; ++i) {
             has_output |= batch.tokens[i].output;
+            if (batch.tokens[i].is_prompt) prompt_slots.insert(batch.tokens[i].id_slot);
         }
 
         // yield to the queue, so we can still handle metrics tasks while decoding
         // note: the sync is done here too, so that the wait is also covered by the yield
         int ret = 0;
+        int64_t decode_us = 0, sync_us = 0;
+        const int64_t dispatch_start = ggml_time_us();
         queue_tasks.yield_to_queue([&]() {
+            const int64_t decode_start = ggml_time_us();
             ret = llama_decode(ctx_tgt, batch_view);
+            decode_us = ggml_time_us() - decode_start;
             if (ret == 0 && has_output) {
+                const int64_t sync_start = ggml_time_us();
                 llama_synchronize(ctx_tgt);
+                sync_us = ggml_time_us() - sync_start;
             }
         });
+        const int64_t queue_us = std::max<int64_t>(0, ggml_time_us() - dispatch_start - decode_us - sync_us);
+        for (int id : prompt_slots) {
+            auto & stats = slots[id].stats;
+            if (!stats.is_set()) continue;
+            stats.prompt_decode_host_us += decode_us;
+            stats.prompt_sync_us += sync_us;
+            stats.prompt_queue_us += queue_us;
+            stats.prompt_batches++;
+            stats.prompt_shared_batches += prompt_slots.size() > 1;
+        }
 
         if (ret != 0) {
             {
@@ -4690,7 +4714,8 @@ std::unique_ptr<server_res_generator> server_routes::handle_completions_impl(
             server_task_type type,
             const json & data,
             const std::vector<raw_buffer> & files,
-            task_response_type res_type) {
+            task_response_type res_type,
+            std::shared_ptr<const std::vector<llama_token>> prepared_prompt) {
     GGML_ASSERT(type == SERVER_TASK_TYPE_COMPLETION || type == SERVER_TASK_TYPE_INFILL);
 
     auto res = create_response();
@@ -4722,7 +4747,10 @@ std::unique_ptr<server_res_generator> server_routes::handle_completions_impl(
         // process prompt
         std::vector<server_tokens> inputs;
 
-        if (res_type == TASK_RESPONSE_TYPE_NONE && json_value(data, "cognitive_append", false) &&
+        if (prepared_prompt) {
+            GGML_ASSERT(files.empty() && res_type == TASK_RESPONSE_TYPE_OAI_CHAT);
+            inputs.emplace_back(*prepared_prompt, false);
+        } else if (res_type == TASK_RESPONSE_TYPE_NONE && json_value(data, "cognitive_append", false) &&
             prompt.is_array() && prompt.empty()) {
             inputs.emplace_back(); // a validated cached prefix is supplied at slot admission
         } else if (res_type != TASK_RESPONSE_TYPE_NONE && ctx_server.mctx != nullptr) {
@@ -4965,6 +4993,7 @@ server_routes::server_routes(const common_params & params, server_context & ctx_
           ctx_server(*ctx_server.impl),
           queue_tasks(ctx_server.impl->queue_tasks),
           queue_results(ctx_server.impl->queue_results) {
+    resident_prompts = std::make_shared<resident_prompt_cache>();
     init_routes();
 
     // note: this must be registered before load_model()
@@ -5050,7 +5079,7 @@ static json get_res_props(const server_context_meta & meta, const common_params 
         { "inference_state_features", json {
             {"bounded_maintenance", 1}, {"exact_cached_append", 1},
             {"full_hybrid_rewind_state", 1}, {"numerical_readiness_validation", 1}, {"numerically_safe_recurrent_reset", 1}, {"isolated_numeric_sanitize", 1}, {"sanitized_state_restore", 1},
-            {"deadline_weighted_batching", 1},
+            {"deadline_weighted_batching", 1}, {"resident_prompt_protocol", 1},
         } },
         { "inference_state_configuration", json {
             {"context_per_slot", meta.slot_n_ctx}, {"parallel", params.n_parallel},
@@ -5384,16 +5413,18 @@ void server_routes::init_routes() {
         auto res = create_response();
         std::vector<raw_buffer> files;
         json body = json::parse(req.body);
-        json body_parsed = oaicompat_chat_params_parse(
-            body,
-            meta->chat_params,
-            files);
-        return handle_completions_impl(
-            req,
-            SERVER_TASK_TYPE_COMPLETION,
-            body_parsed,
-            files,
-            TASK_RESPONSE_TYPE_OAI_CHAT);
+        std::shared_ptr<const std::vector<llama_token>> prepared;
+        if (body.contains("andrew_resident_prompt")) {
+            prepared = resident_prompts->acquire(ctx_server.vocab, meta->chat_params, resident_prompt_epoch, body);
+            // Parsing still supplies the complete ordinary sampler/grammar,
+            // output parser and message delimiters. Only retained prompt work
+            // is replaced by the exact tokens already prepared for this call.
+            body["messages"] = json::array({{{"role","user"},{"content","resident-prefix"}}});
+            body.erase("andrew_resident_prompt");
+        }
+        json body_parsed = oaicompat_chat_params_parse(body, meta->chat_params, files);
+        return handle_completions_impl(req, SERVER_TASK_TYPE_COMPLETION,
+            body_parsed, files, TASK_RESPONSE_TYPE_OAI_CHAT, prepared);
     };
 
     this->post_chat_completions_tok = [this](const server_http_req & req) {
@@ -5945,6 +5976,10 @@ std::unique_ptr<server_res_generator> server_routes::handle_count_tokens(const l
     std::vector<raw_buffer> files;
     json body = json::parse(req.body);
     bool is_oai = false;
+    if (res_type == TASK_RESPONSE_TYPE_OAI_CHAT && body.contains("andrew_resident_prompt")) {
+        res->ok(resident_prompts->prepare(vocab, meta->chat_params, resident_prompt_epoch, body));
+        return res;
+    }
 
     switch (res_type) {
         case TASK_RESPONSE_TYPE_OAI_CHAT:

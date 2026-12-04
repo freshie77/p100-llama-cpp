@@ -353,6 +353,9 @@ struct server_slot_stats {
     uint64_t n_prompt_cached    = 0;
     uint64_t n_prompt_processed = 0;
     uint64_t n_gen              = 0;
+    uint64_t prompt_checkpoints = 0, prompt_batches = 0, prompt_shared_batches = 0;
+    int64_t prompt_checkpoint_us = 0, prompt_decode_host_us = 0, prompt_sampler_us = 0;
+    int64_t prompt_sync_us = 0, prompt_queue_us = 0;
 
     // speculative decoding stats
     // note: the per-position breakdown lives in server_slot, it is not needed in a task result

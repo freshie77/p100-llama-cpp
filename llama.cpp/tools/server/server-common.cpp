@@ -70,6 +70,14 @@ json server_slot_stats::to_json() const {
 
         {"prompt_n",               n_prompt_processed},
         {"prompt_ms",              t_prompt_ms()},
+        {"prompt_checkpoint_ms",   prompt_checkpoint_us / 1000.0},
+        {"prompt_checkpoints",     prompt_checkpoints},
+        {"prompt_decode_host_ms",  prompt_decode_host_us / 1000.0},
+        {"prompt_decode_batches",  prompt_batches},
+        {"prompt_shared_batches",  prompt_shared_batches},
+        {"prompt_sync_ms",         prompt_sync_us / 1000.0},
+        {"prompt_queue_ms",        prompt_queue_us / 1000.0},
+        {"prompt_sampler_ms",      prompt_sampler_us / 1000.0},
         {"prompt_per_token_ms",    t_prompt_per_token_ms()},
         {"prompt_per_second",      n_prompt_tps()},
 
