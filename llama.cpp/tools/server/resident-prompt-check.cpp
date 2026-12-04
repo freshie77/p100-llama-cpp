@@ -1,4 +1,5 @@
 #include "resident-prompt.h"
+#include "prompt-checkpoint.h"
 #include "llama.h"
 #include <chrono>
 #include <iostream>
@@ -21,6 +22,13 @@ int main(int argc, char ** argv) {
     llama_model * model = llama_model_load_from_file(argv[1], params);
     if (!model) return 3;
     try {
+        require(!server_prompt_checkpoint_boundary(18027,18423,4096,2048,false,false), "short cached append creates an arbitrary checkpoint");
+        require(server_prompt_checkpoint_boundary(18027,18423,4096,2048,false,true), "first available recurrent boundary was lost");
+        require(server_prompt_checkpoint_boundary(18400,18423,4096,2048,true,false), "user edit boundary was lost");
+        require(server_prompt_checkpoint_boundary(18419,18423,4096,2048,false,false), "final rewind boundary was lost");
+        require(server_prompt_checkpoint_boundary(1948,4000,4096,2048,false,false), "microbatch rewind boundary was lost");
+        require(server_prompt_checkpoint_boundary(3488,4000,512,2048,false,false), "batch-limited rewind boundary was lost");
+        require(!server_prompt_checkpoint_boundary(18420,18423,4096,2048,false,false), "adjacent redundant boundary was retained");
         const llama_vocab * vocab = llama_model_get_vocab(model);
         server_chat_params options{};
         options.use_jinja = true;
@@ -101,6 +109,7 @@ int main(int argc, char ** argv) {
         std::cout << json({{"exact_token_cases",cases},{"rejected_invalid_cases",rejected},
                            {"retained_tokens_total",retained},{"append_tokenized_bytes",suffix_bytes},
                            {"incremental_prepare_ms",incremental_ms},{"complete_prepare_ms",complete_ms},
+                           {"checkpoint_boundary_cases",7},
                            {"backend_revision",LLAMA_COGNITIVE_BACKEND_REVISION},
                            {"weights_loaded",false},{"passed",true}}).dump() << std::endl;
     } catch (const std::exception & error) {

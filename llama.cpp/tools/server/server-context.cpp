@@ -1,4 +1,5 @@
 #include "server-context.h"
+#include "prompt-checkpoint.h"
 #include "resident-prompt.h"
 #include "server-chat.h"
 #include "server-common.h"
@@ -4030,6 +4031,11 @@ private:
 
                     // do not checkpoint after mtmd chunks
                     do_checkpoint = do_checkpoint && !has_mtmd;
+
+                    if (do_checkpoint && near_prompt_end) {
+                        do_checkpoint = server_prompt_checkpoint_boundary(n_tokens_start, slot.task->n_tokens(),
+                                n_batch, n_ubatch, is_user_start, slot.prompt.checkpoints.empty());
+                    }
 
                     // no need to create checkpoints that are too close together, unless it's the last user message
                     do_checkpoint = do_checkpoint && (
