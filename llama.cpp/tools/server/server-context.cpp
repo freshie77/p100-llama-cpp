@@ -2970,20 +2970,7 @@ private:
     }
 
     bool cognitive_shared_work() const {
-        if (!cognitive_scheduler || slots.size() != 2) {
-            return false;
-        }
-        const int foreground = cognitive_foreground_slot();
-        const auto & work = slots[foreground];
-        const auto & maintenance = slots[1-foreground];
-        return maintenance.task &&
-            maintenance.is_processing() && !maintenance.execution_paused() &&
-            work.task && !work.task->params.cognitive_maintenance &&
-            work.is_processing() && !work.execution_paused() &&
-            (maintenance.task->params.cognitive_maintenance ?
-                (maintenance.task->params.cognitive_maintenance_prefill_tps > 0 ||
-                 maintenance.task->params.cognitive_maintenance_decode_tps > 0) :
-                maintenance.state != SLOT_STATE_GENERATING);
+        return false; // Foreground priority: no mixed maintenance prefill.
     }
 
     void schedule_cognitive_slots() {
@@ -2996,16 +2983,11 @@ private:
         const bool chat_active = conversation.is_processing() && !conversation.execution_paused();
         const bool both_decoding = chat_active && conversation.state == SLOT_STATE_GENERATING &&
                                    operation.state == SLOT_STATE_GENERATING;
-        const bool overdue = operation.is_processing() && !operation.execution_paused() &&
-            now - operation.scheduler_last_progress >= 5 * 1000 * 1000;
-        bool concurrent = both_decoding &&
+        const bool concurrent = both_decoding &&
             (cognitive_solo_us == 0 || cognitive_parallel_us <= cognitive_solo_us * 1.5 ||
              now >= cognitive_retry_at);
-        // An aged prefill gets one real batch before conversation resumes.
-        // This is a progress deadline, not a fixed GPU resource partition.
-        const bool shared_work = cognitive_shared_work();
-        conversation.scheduler_paused = !shared_work && chat_active && overdue && !both_decoding;
-        const bool pause = !shared_work && chat_active && !concurrent && !overdue;
+        conversation.scheduler_paused = false;
+        const bool pause = chat_active && !concurrent;
         if (operation.scheduler_paused != pause) {
             if (pause) {
                 ++operation.scheduler_suspensions;
