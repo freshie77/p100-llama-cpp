@@ -1,0 +1,26 @@
+{
+  "evidence_scope": "Final read-only production identity/protected-process/recovery audit",
+  "files": {
+    "final-host-audit-20261213.json": {
+      "bytes": 2685,
+      "sha256": "84055801cb7ed638e290340bbbab0e0be8d1fe0f4f6b22b53b449975115075e2",
+      "source": "final-host-audit-20261213.json",
+      "source_sha256": "84055801cb7ed638e290340bbbab0e0be8d1fe0f4f6b22b53b449975115075e2",
+      "transformation": "Exact reviewed status/fingerprint receipt; no conversation or opaque state"
+    }
+  },
+  "note": "Captured under the shared lock without stopping services or issuing new inference.",
+  "parent_packages": [
+    {
+      "manifest_sha256": "49cede8972a2fc25e9e33178a4210b37fe3be59429a8cae1b2e438ab5cf5ccb8",
+      "path": "completed/20261213T204202Z-kernel-01"
+    },
+    {
+      "manifest_sha256": "68074a63c48b0615afdacab0966e72442454cc2fa10a97ca91bd447593841d27",
+      "path": "partial/20261213T222435Z-state-components-final"
+    }
+  ],
+  "schema": "pro.evidence-supplement.v1",
+  "service_recovery_verified": true,
+  "supplement_id": "final-host-audit-20261213"
+}

@@ -1,0 +1,490 @@
+{
+  "comparisons": {
+    "large": {
+      "predicted_per_second": {
+        "baseline_median": 44.62802540822247,
+        "candidate_change_percent": -0.42692912219489676,
+        "candidate_median": 44.43749537109423
+      },
+      "prompt_per_second": {
+        "baseline_median": 789.0989632426504,
+        "candidate_change_percent": -0.08032102034137845,
+        "candidate_median": 788.4651509038706
+      },
+      "total_ms": {
+        "baseline_median": 44951.140424,
+        "candidate_change_percent": 0.08658693335223955,
+        "candidate_median": 44990.062238
+      },
+      "ttft_ms": {
+        "baseline_median": 44345.162432,
+        "candidate_change_percent": 0.08144203340192391,
+        "candidate_median": 44381.278034
+      }
+    },
+    "long-decode": {
+      "predicted_per_second": {
+        "baseline_median": 52.000164446704005,
+        "candidate_change_percent": 1.237361416510363,
+        "candidate_median": 52.64359441808946
+      },
+      "prompt_per_second": {
+        "baseline_median": 63.65271080982161,
+        "candidate_change_percent": -0.1683956344226134,
+        "candidate_median": 63.545522423626224
+      },
+      "total_ms": {
+        "baseline_median": 10017.98989,
+        "candidate_change_percent": -1.1983834713173214,
+        "candidate_median": 9897.935955
+      },
+      "ttft_ms": {
+        "baseline_median": 190.468662,
+        "candidate_change_percent": 0.3172117626363269,
+        "candidate_median": 191.072851
+      }
+    }
+  },
+  "distributions": {
+    "baseline": {
+      "large": {
+        "cache_n": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "p95": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "predicted_ms": {
+          "max": 605.001,
+          "mean": 605.001,
+          "median": 605.001,
+          "min": 605.001,
+          "n": 1,
+          "p95": 605.001,
+          "values": [
+            605.001
+          ]
+        },
+        "predicted_n": {
+          "max": 28.0,
+          "mean": 28.0,
+          "median": 28.0,
+          "min": 28.0,
+          "n": 1,
+          "p95": 28.0,
+          "values": [
+            28.0
+          ]
+        },
+        "predicted_per_second": {
+          "max": 44.62802540822247,
+          "mean": 44.62802540822247,
+          "median": 44.62802540822247,
+          "min": 44.62802540822247,
+          "n": 1,
+          "p95": 44.62802540822247,
+          "values": [
+            44.62802540822247
+          ]
+        },
+        "prompt_ms": {
+          "max": 44250.47,
+          "mean": 44250.47,
+          "median": 44250.47,
+          "min": 44250.47,
+          "n": 1,
+          "p95": 44250.47,
+          "values": [
+            44250.47
+          ]
+        },
+        "prompt_n": {
+          "max": 34918.0,
+          "mean": 34918.0,
+          "median": 34918.0,
+          "min": 34918.0,
+          "n": 1,
+          "p95": 34918.0,
+          "values": [
+            34918.0
+          ]
+        },
+        "prompt_per_second": {
+          "max": 789.0989632426504,
+          "mean": 789.0989632426504,
+          "median": 789.0989632426504,
+          "min": 789.0989632426504,
+          "n": 1,
+          "p95": 789.0989632426504,
+          "values": [
+            789.0989632426504
+          ]
+        },
+        "total_ms": {
+          "max": 44951.140424,
+          "mean": 44951.140424,
+          "median": 44951.140424,
+          "min": 44951.140424,
+          "n": 1,
+          "p95": 44951.140424,
+          "values": [
+            44951.140424
+          ]
+        },
+        "ttft_ms": {
+          "max": 44345.162432,
+          "mean": 44345.162432,
+          "median": 44345.162432,
+          "min": 44345.162432,
+          "n": 1,
+          "p95": 44345.162432,
+          "values": [
+            44345.162432
+          ]
+        }
+      },
+      "long-decode": {
+        "cache_n": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "p95": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "predicted_ms": {
+          "max": 9826.892,
+          "mean": 9826.892,
+          "median": 9826.892,
+          "min": 9826.892,
+          "n": 1,
+          "p95": 9826.892,
+          "values": [
+            9826.892
+          ]
+        },
+        "predicted_n": {
+          "max": 512.0,
+          "mean": 512.0,
+          "median": 512.0,
+          "min": 512.0,
+          "n": 1,
+          "p95": 512.0,
+          "values": [
+            512.0
+          ]
+        },
+        "predicted_per_second": {
+          "max": 52.000164446704005,
+          "mean": 52.000164446704005,
+          "median": 52.000164446704005,
+          "min": 52.000164446704005,
+          "n": 1,
+          "p95": 52.000164446704005,
+          "values": [
+            52.000164446704005
+          ]
+        },
+        "prompt_ms": {
+          "max": 188.523,
+          "mean": 188.523,
+          "median": 188.523,
+          "min": 188.523,
+          "n": 1,
+          "p95": 188.523,
+          "values": [
+            188.523
+          ]
+        },
+        "prompt_n": {
+          "max": 12.0,
+          "mean": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 1,
+          "p95": 12.0,
+          "values": [
+            12.0
+          ]
+        },
+        "prompt_per_second": {
+          "max": 63.65271080982161,
+          "mean": 63.65271080982161,
+          "median": 63.65271080982161,
+          "min": 63.65271080982161,
+          "n": 1,
+          "p95": 63.65271080982161,
+          "values": [
+            63.65271080982161
+          ]
+        },
+        "total_ms": {
+          "max": 10017.98989,
+          "mean": 10017.98989,
+          "median": 10017.98989,
+          "min": 10017.98989,
+          "n": 1,
+          "p95": 10017.98989,
+          "values": [
+            10017.98989
+          ]
+        },
+        "ttft_ms": {
+          "max": 190.468662,
+          "mean": 190.468662,
+          "median": 190.468662,
+          "min": 190.468662,
+          "n": 1,
+          "p95": 190.468662,
+          "values": [
+            190.468662
+          ]
+        }
+      }
+    },
+    "candidate": {
+      "large": {
+        "cache_n": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "p95": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "predicted_ms": {
+          "max": 607.595,
+          "mean": 607.595,
+          "median": 607.595,
+          "min": 607.595,
+          "n": 1,
+          "p95": 607.595,
+          "values": [
+            607.595
+          ]
+        },
+        "predicted_n": {
+          "max": 28.0,
+          "mean": 28.0,
+          "median": 28.0,
+          "min": 28.0,
+          "n": 1,
+          "p95": 28.0,
+          "values": [
+            28.0
+          ]
+        },
+        "predicted_per_second": {
+          "max": 44.43749537109423,
+          "mean": 44.43749537109423,
+          "median": 44.43749537109423,
+          "min": 44.43749537109423,
+          "n": 1,
+          "p95": 44.43749537109423,
+          "values": [
+            44.43749537109423
+          ]
+        },
+        "prompt_ms": {
+          "max": 44286.041,
+          "mean": 44286.041,
+          "median": 44286.041,
+          "min": 44286.041,
+          "n": 1,
+          "p95": 44286.041,
+          "values": [
+            44286.041
+          ]
+        },
+        "prompt_n": {
+          "max": 34918.0,
+          "mean": 34918.0,
+          "median": 34918.0,
+          "min": 34918.0,
+          "n": 1,
+          "p95": 34918.0,
+          "values": [
+            34918.0
+          ]
+        },
+        "prompt_per_second": {
+          "max": 788.4651509038706,
+          "mean": 788.4651509038706,
+          "median": 788.4651509038706,
+          "min": 788.4651509038706,
+          "n": 1,
+          "p95": 788.4651509038706,
+          "values": [
+            788.4651509038706
+          ]
+        },
+        "total_ms": {
+          "max": 44990.062238,
+          "mean": 44990.062238,
+          "median": 44990.062238,
+          "min": 44990.062238,
+          "n": 1,
+          "p95": 44990.062238,
+          "values": [
+            44990.062238
+          ]
+        },
+        "ttft_ms": {
+          "max": 44381.278034,
+          "mean": 44381.278034,
+          "median": 44381.278034,
+          "min": 44381.278034,
+          "n": 1,
+          "p95": 44381.278034,
+          "values": [
+            44381.278034
+          ]
+        }
+      },
+      "long-decode": {
+        "cache_n": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "p95": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "predicted_ms": {
+          "max": 9706.784,
+          "mean": 9706.784,
+          "median": 9706.784,
+          "min": 9706.784,
+          "n": 1,
+          "p95": 9706.784,
+          "values": [
+            9706.784
+          ]
+        },
+        "predicted_n": {
+          "max": 512.0,
+          "mean": 512.0,
+          "median": 512.0,
+          "min": 512.0,
+          "n": 1,
+          "p95": 512.0,
+          "values": [
+            512.0
+          ]
+        },
+        "predicted_per_second": {
+          "max": 52.64359441808946,
+          "mean": 52.64359441808946,
+          "median": 52.64359441808946,
+          "min": 52.64359441808946,
+          "n": 1,
+          "p95": 52.64359441808946,
+          "values": [
+            52.64359441808946
+          ]
+        },
+        "prompt_ms": {
+          "max": 188.841,
+          "mean": 188.841,
+          "median": 188.841,
+          "min": 188.841,
+          "n": 1,
+          "p95": 188.841,
+          "values": [
+            188.841
+          ]
+        },
+        "prompt_n": {
+          "max": 12.0,
+          "mean": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 1,
+          "p95": 12.0,
+          "values": [
+            12.0
+          ]
+        },
+        "prompt_per_second": {
+          "max": 63.545522423626224,
+          "mean": 63.545522423626224,
+          "median": 63.545522423626224,
+          "min": 63.545522423626224,
+          "n": 1,
+          "p95": 63.545522423626224,
+          "values": [
+            63.545522423626224
+          ]
+        },
+        "total_ms": {
+          "max": 9897.935955,
+          "mean": 9897.935955,
+          "median": 9897.935955,
+          "min": 9897.935955,
+          "n": 1,
+          "p95": 9897.935955,
+          "values": [
+            9897.935955
+          ]
+        },
+        "ttft_ms": {
+          "max": 191.072851,
+          "mean": 191.072851,
+          "median": 191.072851,
+          "min": 191.072851,
+          "n": 1,
+          "p95": 191.072851,
+          "values": [
+            191.072851
+          ]
+        }
+      }
+    }
+  },
+  "incomplete_runs": [],
+  "input": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T222248Z-final-large-confirmation/results",
+  "matched_request_text_checks": [
+    {
+      "baseline_digest": "85354f14d983ad9a8d7851c00597a9756ce0fab7eb6e799ffe49f192f7ee57f5",
+      "block": 0,
+      "candidate_digest": "85354f14d983ad9a8d7851c00597a9756ce0fab7eb6e799ffe49f192f7ee57f5",
+      "case": "large",
+      "rep": 0,
+      "request": "c1c5aaeddf560d73aff5712bc4da2885b167ae73c9309961c1366bff533022a6",
+      "same_finish": true,
+      "same_text": true
+    },
+    {
+      "baseline_digest": "0ff6a6780228fca113a8af0f045250c8d7e962c8c7064cd367c6980a129f3e8e",
+      "block": 0,
+      "candidate_digest": "0ff6a6780228fca113a8af0f045250c8d7e962c8c7064cd367c6980a129f3e8e",
+      "case": "long-decode",
+      "rep": 0,
+      "request": "f2aaee0b27baff8e08898d300e120aa0a7b906457cd07a2a74bfb48b656a3e2e",
+      "same_finish": true,
+      "same_text": true
+    }
+  ],
+  "notes": [
+    "Cold server startup is in startup.json, separate from per-request TTFT.",
+    "Same text is a numerical/output check, not proof of autobiographical factual accuracy.",
+    "The shared native corpus does not inject Andrew's Runtime memory foundation.",
+    "p95 is an interpolated sample statistic; small sample counts limit generalization."
+  ],
+  "overlap": [],
+  "schema": "pro.benchmark-summary.v1"
+}

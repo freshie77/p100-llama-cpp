@@ -1,0 +1,35 @@
+{
+  "benchmark_exit": 0,
+  "cache_restoration": "Opaque snapshots preserved. No automatic production SLOT_RESTORE: API has no atomic admission/restore guard. Existing Runtime/native-instance recovery remains responsible.",
+  "needs_recovery": false,
+  "recovered_at_unix": 1797200341.9324975,
+  "recovery_errors": [],
+  "recovery_verified": true,
+  "service_restored": true,
+  "snapshots_metadata_only": [
+    {
+      "bytes": 652,
+      "n_saved": 0,
+      "n_written": 652,
+      "save_timings": {
+        "save_ms": 0.529
+      },
+      "sha256": "3bdb4e0dc076cad940a9b899086c5e4764bdf53bc2549c95b3cd1e9a01186944",
+      "slot": 0,
+      "source_removed_after_verified_copy": true
+    },
+    {
+      "bytes": 55348280,
+      "n_saved": 81,
+      "n_written": 55348280,
+      "save_timings": {
+        "save_ms": 71.294
+      },
+      "sha256": "2f3032bb8925588133bd9148608994f686227be51bcca931cc690baac9ee08a7",
+      "slot": 1,
+      "source_removed_after_verified_copy": true
+    }
+  ],
+  "started_at_unix": 1797200066.9590526,
+  "stop_requested_at_unix": 1797200071.2693594
+}

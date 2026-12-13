@@ -1,0 +1,55 @@
+{
+  "branch": "experiment/qwen35-9b-pro-20261213",
+  "build_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build",
+  "built_files_sha256": {
+    "bin/libggml-base.so.0.22.0": "7ca903db102b87fc7aeba37ef68632244fe1e2abaae6134203467c1fdecab95e",
+    "bin/libggml-cpu.so.0.22.0": "af660afa6189f6ca94226ffeca40f0c86d0a754ec5c6e508a809d7e3ee8fab33",
+    "bin/libggml-cuda.so.0.22.0": "320e4efd8bed86699ff74a2517b8c1599189cd6e687235e3d91abf1d2cc9bfd9",
+    "bin/libggml.so.0.22.0": "e7948d2a3042871d885850d441c8baa3375e9a9ecb0b2428ad82c429e154dc29",
+    "bin/libllama-bench-impl.so": "b71955f297bd342ecf8da6786518ff8a7b8edcccacce47a8abcefe1edb876a90",
+    "bin/libllama-common.so.0.3.0": "cc3bc242ff7e5cf6f72665f2872f3dbf19e6e02742804202994c2c707b80df77",
+    "bin/libllama-server-impl.so": "dcbf6abff8ddc0c3b170c34e6b9b9fc1cee063e7c5d37e01e24a64954635bf44",
+    "bin/libllama.so.0.3.0": "5d1dbce2d0237ce0bf68254a3020dba7af31bda2e686478d20663a1f1ef922cf",
+    "bin/libmtmd.so.0.3.0": "12fdc49ea123587fa26e41865e9d878991382b4536f1da822123fd5b7d9f4c38",
+    "bin/llama-bench": "34c262ddce1692929b5f4354cee4f3d7151a3891012186302a0c05f34170dcfb",
+    "bin/llama-resident-prompt-check": "8718c60a81c275367becd304c94dd19a2d6c9b9a3229dbfdeebb83ca79fb1601",
+    "bin/llama-server": "f221267585ac4ddc17264903a5230b6183853be2ff332821c6c0ed1653a125e2",
+    "bin/llama-tokenize": "c1df802fd509c2c0936460a48ec214fa428420ba3804427ad1093ba7cdc86970"
+  },
+  "changed_source_sha256": {
+    "pro/build.sh": "e17dbc2b9a9088a2b14fc88bc3ba71a6a6fe2e0f6aea1dd2ca12527f1c96b940",
+    "pro/capture_build.py": "9befd2391f66a46cc6472e32e7e1c0cdff358ed5c93d0be50449917a51592c3f"
+  },
+  "cmake_cache_sha256": "03a1c17cb8d967c79c0c869c65348d4a7343e12294c89b892ffd4771c19f79d4",
+  "compiler": "g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "cuda_compiler": [
+    "nvcc: NVIDIA (R) Cuda compiler driver",
+    "Copyright (c) 2005-2025 NVIDIA Corporation",
+    "Built on Tue_May_27_02:21:03_PDT_2025",
+    "Cuda compilation tools, release 12.9, V12.9.86",
+    "Build cuda_12.9.r12.9/compiler.36037853_0"
+  ],
+  "git_head": "67becc5183402f8465ca5b5b0dfa8726f73a401d",
+  "note": "A dirty source state is explicit; the executable and mapped shared-library digests identify the measured build.",
+  "schema": 1,
+  "status": [
+    "?? pro/.gitignore",
+    "?? pro/ARCHITECTURE.md",
+    "?? pro/EXPERIMENT_STATE.md",
+    "?? pro/SCHEDULER_RESULTS.md",
+    "?? pro/SCHEDULING.md",
+    "?? pro/analyze_resources.py",
+    "?? pro/benchmark.py",
+    "?? pro/build.sh",
+    "?? pro/capture_build.py",
+    "?? pro/config_controls.py",
+    "?? pro/initial-observation.json",
+    "?? pro/kernel/",
+    "?? pro/model_audit/",
+    "?? pro/run_session.py",
+    "?? pro/scheduler_controls.py",
+    "?? pro/session_guard.py",
+    "?? pro/summarize.py"
+  ],
+  "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

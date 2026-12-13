@@ -1,0 +1,2 @@
+0.04.215.902 I cmn          init: llama threadpool init, n_threads = 8
+operator() : full logits mismatch at position 6, token 0 (5.36613 != 6.0533)

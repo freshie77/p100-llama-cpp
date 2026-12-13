@@ -1,0 +1,170 @@
+{
+  "benchmark_complete": false,
+  "benchmark_exit": null,
+  "evidence_scope": "public/synthetic controlled workload",
+  "exclusions": [
+    "Opaque snapshots, all state binaries, unlisted files, symlinks and bytecode"
+  ],
+  "files": {
+    "INCIDENT.md": {
+      "bytes": 1971,
+      "sha256": "8352275cbd3229a68d36394134ef83a4a343e7994e13a97f754eb96ebbc4b7be",
+      "source": "INCIDENT.md",
+      "source_sha256": "8352275cbd3229a68d36394134ef83a4a343e7994e13a97f754eb96ebbc4b7be"
+    },
+    "benchmark.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "benchmark.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "functional-check.json": {
+      "bytes": 2107,
+      "sha256": "68e09f55be5c82c8249d4e717e20358f5a1c988ea5f1b5283426982d1b6333ef",
+      "source": "functional-check.json",
+      "source_sha256": "fa3722d2242eeecfc7e2d43e3f4a73a0b1a6e82f760983846a02b85638de67ca",
+      "transformation": "Synthetic expected fixture plus hashes/counts; generated content replaced by fingerprint"
+    },
+    "host-after.json": {
+      "bytes": 7657,
+      "sha256": "16971919ad4cb5167a0a553488128fb67941158204cc3ae87c874c1b01807534",
+      "source": "after.json",
+      "source_sha256": "9f7b7e03570b0715315ce4ebf437aa4b820f7e9d3ba67cd89ba4ccd99ce6f6fd",
+      "transformation": "Host identity/configuration/resources only; argv fingerprinted and slot fields restricted"
+    },
+    "host-before.json": {
+      "bytes": 7779,
+      "sha256": "3af43284e62dbb3a0d4b67e5b7ee1b7fc190c072b1c36c979342561c1beaafcc",
+      "source": "before.json",
+      "source_sha256": "a9f9f15032553ee7af27bc3888065e16019d1ee62a7591aa211a203ff7a033db",
+      "transformation": "Host identity/configuration/resources only; argv fingerprinted and slot fields restricted"
+    },
+    "incident-journal.txt": {
+      "bytes": 10256,
+      "sha256": "f0678af9649c13236fd9b10f1e4d678347a01c6a800760d74dd231c0d7599672",
+      "source": "incident-journal.txt",
+      "source_sha256": "f0678af9649c13236fd9b10f1e4d678347a01c6a800760d74dd231c0d7599672"
+    },
+    "recovery.json": {
+      "bytes": 265,
+      "sha256": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93",
+      "source": "recovery.json",
+      "source_sha256": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93"
+    },
+    "resources-summary.json": {
+      "bytes": 11297,
+      "sha256": "98091165b8b15172d889471b31020fa096932e0d1d87a4563a23ea335ed4f700",
+      "source": "resources-summary.json",
+      "source_sha256": "98091165b8b15172d889471b31020fa096932e0d1d87a4563a23ea335ed4f700"
+    },
+    "results/00-baseline-qualify/launch.json": {
+      "bytes": 2059,
+      "sha256": "97901134da27ccd8f5abae61f37d891f3181fc4c4c0676b07a9108cf543ba605",
+      "source": "results/00-baseline-qualify/launch.json",
+      "source_sha256": "97901134da27ccd8f5abae61f37d891f3181fc4c4c0676b07a9108cf543ba605"
+    },
+    "results/00-baseline-qualify/mapped-libraries.json": {
+      "bytes": 1421,
+      "sha256": "4ccb6957905c2cbc1a91923d1d1de7f930d89f0a61ab1ff40e727726a90f2d2c",
+      "source": "results/00-baseline-qualify/mapped-libraries.json",
+      "source_sha256": "4ccb6957905c2cbc1a91923d1d1de7f930d89f0a61ab1ff40e727726a90f2d2c"
+    },
+    "results/00-baseline-qualify/measurements.jsonl": {
+      "bytes": 10313,
+      "sha256": "6f717a1ecfa8daea56bfa72fdd3df606cf5950b00bc108e718008c7706fd65c3",
+      "source": "results/00-baseline-qualify/measurements.jsonl",
+      "source_sha256": "6f717a1ecfa8daea56bfa72fdd3df606cf5950b00bc108e718008c7706fd65c3"
+    },
+    "results/00-baseline-qualify/props.json": {
+      "bytes": 11830,
+      "sha256": "f4105d7c5ede841176c280f56c4d5a16ef534acbe1c3aae640489f10d3de1e4b",
+      "source": "results/00-baseline-qualify/props.json",
+      "source_sha256": "f4105d7c5ede841176c280f56c4d5a16ef534acbe1c3aae640489f10d3de1e4b"
+    },
+    "results/00-baseline-qualify/resources.jsonl": {
+      "bytes": 54586,
+      "sha256": "5ddc060570fb978828025c73b3930c0050c2cf7e05f22903d4abec02baf66269",
+      "source": "results/00-baseline-qualify/resources.jsonl",
+      "source_sha256": "5ddc060570fb978828025c73b3930c0050c2cf7e05f22903d4abec02baf66269"
+    },
+    "results/00-baseline-qualify/server.log": {
+      "bytes": 11283,
+      "sha256": "71b24d8d35efc3a0a7a86c968eece7f83dfaefd5158a2f3bb562597bd62c7003",
+      "source": "results/00-baseline-qualify/server.log",
+      "source_sha256": "71b24d8d35efc3a0a7a86c968eece7f83dfaefd5158a2f3bb562597bd62c7003"
+    },
+    "results/00-baseline-qualify/slots-before.json": {
+      "bytes": 829,
+      "sha256": "cf2036cd093421159616f8cad5167c0d807a73ce79a75edfeaa81687b1392b68",
+      "source": "results/00-baseline-qualify/slots-before.json",
+      "source_sha256": "cf2036cd093421159616f8cad5167c0d807a73ce79a75edfeaa81687b1392b68"
+    },
+    "results/00-baseline-qualify/startup.json": {
+      "bytes": 143,
+      "sha256": "06408eb63cb50045d9779fb2cafd952807bb9bf4a0ba2686b6a44a2c55f21d4a",
+      "source": "results/00-baseline-qualify/startup.json",
+      "source_sha256": "06408eb63cb50045d9779fb2cafd952807bb9bf4a0ba2686b6a44a2c55f21d4a"
+    },
+    "results/benchmark-harness.py": {
+      "bytes": 15787,
+      "sha256": "63b1bec4a0a06c6e31e014cca69b39c259dc68473d447c396179c213157f9f10",
+      "source": "results/benchmark-harness.py",
+      "source_sha256": "63b1bec4a0a06c6e31e014cca69b39c259dc68473d447c396179c213157f9f10"
+    },
+    "results/candidate-build-manifest.json": {
+      "bytes": 2957,
+      "sha256": "adb9f828c6dc41783ed2cd1c05812bdf72b3ebaa671079553abb93b511a640f4",
+      "source": "results/candidate-build-manifest.json",
+      "source_sha256": "adb9f828c6dc41783ed2cd1c05812bdf72b3ebaa671079553abb93b511a640f4"
+    },
+    "results/common.py": {
+      "bytes": 5267,
+      "sha256": "5dffbac97f3cb17f3d8bb1fc4092d7b0a6dabec906f64a5d6ab22a648bd36742",
+      "source": "results/common.py",
+      "source_sha256": "5dffbac97f3cb17f3d8bb1fc4092d7b0a6dabec906f64a5d6ab22a648bd36742"
+    },
+    "results/protocol-manifest.json": {
+      "bytes": 745,
+      "sha256": "2aea878cc67fe43e5f72b07e30061ef7f3ee63a04fa87f79c97133da3502b8b4",
+      "source": "results/protocol-manifest.json",
+      "source_sha256": "2aea878cc67fe43e5f72b07e30061ef7f3ee63a04fa87f79c97133da3502b8b4"
+    },
+    "results/qualification-manifest.json": {
+      "bytes": 274,
+      "sha256": "19b4d3527feb91d3292fef53dd5639b492c02ed7c26938be4200c52f6ead9e9b",
+      "source": "results/qualification-manifest.json",
+      "source_sha256": "19b4d3527feb91d3292fef53dd5639b492c02ed7c26938be4200c52f6ead9e9b"
+    },
+    "results/qualification-v1.py": {
+      "bytes": 4853,
+      "sha256": "29dd544c33a2dc02636620413b3924686af6a32eb190f72c8b4079c900e5d28a",
+      "source": "results/qualification-v1.py",
+      "source_sha256": "29dd544c33a2dc02636620413b3924686af6a32eb190f72c8b4079c900e5d28a"
+    },
+    "results/session-guard.py": {
+      "bytes": 24680,
+      "sha256": "06a61e817e7077613580be3c486930d57ad4bb550c53aaeebdf34a154faeade0",
+      "source": "results/session-guard.py",
+      "source_sha256": "06a61e817e7077613580be3c486930d57ad4bb550c53aaeebdf34a154faeade0"
+    },
+    "results/used-prompts.json": {
+      "bytes": 920,
+      "sha256": "62082cfa8a4d82a7bcca4b0ef16273533e0a5f81971d8708009202067dca5016",
+      "source": "results/fixed-conversation-v1.json",
+      "source_sha256": "0c296399a238c2ef778d55ddcf08ed134f07749deec7752ac7b3b3e5028c0a4b",
+      "transformation": "Only exact consumed prompt strings and source/list hashes; unused metadata omitted"
+    },
+    "session-receipt.json": {
+      "bytes": 1140,
+      "sha256": "b1ef49707afafd659d5e3a9593a3d494eb512905fa56ab056cf80a32f459a65a",
+      "source": "state.json",
+      "source_sha256": "baa6299a1d14ed4ccee3747f991d9bc0d41d28499d014e2ab231e6a41ebbb013",
+      "transformation": "Terminal/recovery metadata and opaque snapshot fingerprints only"
+    }
+  },
+  "note": "A completed benchmark or verified recovery is not a general acceptance verdict.",
+  "recovery_mode": "manual_after_supervision_failure",
+  "schema": "pro.shareable-evidence.v1",
+  "service_recovery_verified": true,
+  "session": "20261213T215834Z-state-capacity-qualification"
+}

@@ -1,0 +1,4 @@
+{
+  "kind": "exact-weight BF16 head kernel comparison",
+  "ok": true
+}

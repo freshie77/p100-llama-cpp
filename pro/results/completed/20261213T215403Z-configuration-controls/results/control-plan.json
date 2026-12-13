@@ -1,0 +1,113 @@
+{
+  "context": 131072,
+  "controls": [
+    [
+      "production-default",
+      [],
+      {}
+    ],
+    [
+      "batch2048-ubatch1024",
+      [
+        "--batch-size",
+        "2048",
+        "--ubatch-size",
+        "1024"
+      ],
+      {}
+    ],
+    [
+      "batch1024-ubatch512",
+      [
+        "--batch-size",
+        "1024",
+        "--ubatch-size",
+        "512"
+      ],
+      {}
+    ],
+    [
+      "threads16",
+      [
+        "--threads",
+        "16",
+        "--threads-batch",
+        "16"
+      ],
+      {}
+    ],
+    [
+      "threads8",
+      [
+        "--threads",
+        "8",
+        "--threads-batch",
+        "8"
+      ],
+      {}
+    ],
+    [
+      "one-block-on-cpu",
+      [
+        "--n-gpu-layers",
+        "32"
+      ],
+      {}
+    ],
+    [
+      "attention-large-default",
+      [],
+      {}
+    ],
+    [
+      "flash-upstream",
+      [],
+      {
+        "GGML_CUDA_FA_GEMM": "0"
+      }
+    ],
+    [
+      "flash-off-ubatch128",
+      [
+        "--flash-attn",
+        "off",
+        "--ubatch-size",
+        "128"
+      ],
+      {}
+    ],
+    [
+      "q8-cache-control",
+      [
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0"
+      ],
+      {}
+    ],
+    [
+      "gdn-cpw1",
+      [],
+      {
+        "GP100_GDN_CPW": "1"
+      }
+    ],
+    [
+      "gp100-state-disabled",
+      [],
+      {
+        "GGML_CUDA_GP100_STATE_DISABLE": "1"
+      }
+    ],
+    [
+      "production-default-repeat",
+      [],
+      {}
+    ]
+  ],
+  "model": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+  "parallel": 2,
+  "reps": 2,
+  "scope": "Original production binary only; lower-precision cache is a nonpromoted control, not an accepted replacement."
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "completed": true,
+    "control": "production-default",
+    "environment": {},
+    "index": 0,
+    "mode": "tune",
+    "options": []
+  },
+  {
+    "completed": true,
+    "control": "batch2048-ubatch1024",
+    "environment": {},
+    "index": 1,
+    "mode": "tune",
+    "options": [
+      "--batch-size",
+      "2048",
+      "--ubatch-size",
+      "1024"
+    ]
+  },
+  {
+    "completed": true,
+    "control": "batch1024-ubatch512",
+    "environment": {},
+    "index": 2,
+    "mode": "tune",
+    "options": [
+      "--batch-size",
+      "1024",
+      "--ubatch-size",
+      "512"
+    ]
+  },
+  {
+    "completed": true,
+    "control": "threads16",
+    "environment": {},
+    "index": 3,
+    "mode": "tune",
+    "options": [
+      "--threads",
+      "16",
+      "--threads-batch",
+      "16"
+    ]
+  },
+  {
+    "completed": true,
+    "control": "threads8",
+    "environment": {},
+    "index": 4,
+    "mode": "tune",
+    "options": [
+      "--threads",
+      "8",
+      "--threads-batch",
+      "8"
+    ]
+  },
+  {
+    "completed": false,
+    "control": "one-block-on-cpu",
+    "environment": {},
+    "error": "RuntimeError(('tune', 'incomplete SSE', True, False, None, {}))",
+    "index": 5,
+    "mode": "tune",
+    "options": [
+      "--n-gpu-layers",
+      "32"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/config_controls.py\", line 53, in main\n    bench.run_one(a, protocol, 'baseline', index, mode, 0, options, env)\n  File \"/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/benchmark.py\", line 171, in run_one\n    protocol.run(args.port, mode=mode, reps=args.reps)\n  File \"/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T215403Z-configuration-controls/results/common.py\", line 93, in run\n    chat(port,'tune', [user(notes(96,i))],80,i,cache=False)\n  File \"/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T215403Z-configuration-controls/results/common.py\", line 56, in chat\n    raise RuntimeError((case,'incomplete SSE',bool(first),done,finish,timings))\nRuntimeError: ('tune', 'incomplete SSE', True, False, None, {})\n"
+  },
+  {
+    "completed": true,
+    "control": "attention-large-default",
+    "environment": {},
+    "index": 6,
+    "mode": "large",
+    "options": []
+  },
+  {
+    "completed": true,
+    "control": "flash-upstream",
+    "environment": {
+      "GGML_CUDA_FA_GEMM": "0"
+    },
+    "index": 7,
+    "mode": "large",
+    "options": []
+  },
+  {
+    "completed": true,
+    "control": "flash-off-ubatch128",
+    "environment": {},
+    "index": 8,
+    "mode": "tune",
+    "options": [
+      "--flash-attn",
+      "off",
+      "--ubatch-size",
+      "128"
+    ]
+  },
+  {
+    "completed": true,
+    "control": "q8-cache-control",
+    "environment": {},
+    "index": 9,
+    "mode": "tune",
+    "options": [
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0"
+    ]
+  },
+  {
+    "completed": true,
+    "control": "gdn-cpw1",
+    "environment": {
+      "GP100_GDN_CPW": "1"
+    },
+    "index": 10,
+    "mode": "tune",
+    "options": []
+  },
+  {
+    "completed": true,
+    "control": "gp100-state-disabled",
+    "environment": {
+      "GGML_CUDA_GP100_STATE_DISABLE": "1"
+    },
+    "index": 11,
+    "mode": "tune",
+    "options": []
+  },
+  {
+    "completed": true,
+    "control": "production-default-repeat",
+    "environment": {},
+    "index": 12,
+    "mode": "tune",
+    "options": []
+  }
+]

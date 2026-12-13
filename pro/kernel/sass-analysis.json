@@ -1,0 +1,29 @@
+{
+  "method": "CUDA12.9 cuobjdump --dump-sass on standalone executable; static code counts, not dynamically executed instructions",
+  "binary_sha256": "f730b380c85c685f2bc1282f7142048d00cec6ac37e2ee3abff13cfe90803901",
+  "baseline": {
+    "kernel": "mul_mat_vec_f<__nv_bfloat16,float,1,256,false,false>",
+    "static_instruction_lines": 504,
+    "static_bar_sync_instructions": 3,
+    "static_ffma_instructions": 58,
+    "static_global_load_instructions": 59,
+    "static_shuffle_instructions": 10,
+    "registers": 31,
+    "spill_loads_bytes": 0,
+    "spill_stores_bytes": 0,
+    "dynamic_shared_bytes": 128
+  },
+  "candidate": {
+    "kernel": "ggml_cuda_gp100_bf16_head_kernel",
+    "static_instruction_lines": 120,
+    "static_bar_sync_instructions": 1,
+    "static_ffma_instructions": 16,
+    "static_global_load_instructions": 16,
+    "static_shuffle_instructions": 10,
+    "registers": 31,
+    "spill_loads_bytes": 0,
+    "spill_stores_bytes": 0,
+    "static_shared_bytes": 32
+  },
+  "interpretation": "The generic kernel includes runtime loop/remainder paths that do not all execute for K=4096. Do not claim a 504/120 dynamic instruction or performance ratio. Both kernels perform 16 FP32 FMAs per thread for the target shape."
+}

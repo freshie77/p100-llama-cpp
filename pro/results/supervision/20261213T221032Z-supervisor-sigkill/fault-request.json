@@ -1,0 +1,24 @@
+{
+  "direct_main_pid": 4138198,
+  "guard_identity": {
+    "exe": "/usr/bin/python3.10",
+    "pgrp": 4138198,
+    "pid": 4138198,
+    "start_ticks": 53389047,
+    "state": "R"
+  },
+  "guard_sha256": "88f0b90428d1869a2a08b7084255709e2c5155248803dce93605c11c778e5331",
+  "launcher_sha256": "97ab951666e33c0d4e5942807864b878c977d9cf4e779d5d708882d78999ad59",
+  "probe": {
+    "bounded_hold_seconds": 120,
+    "child_pid": 4138443,
+    "gpu_work": false,
+    "guard_pid": 4138198,
+    "process_group": 4138413,
+    "purpose": "Supervisor fault injection, not a performance benchmark",
+    "ready_unix": 1797199837.9470491
+  },
+  "requested_unix": 1797199859.718968,
+  "signal": "SIGKILL",
+  "unit": "andrew-pro-bench-supervisor-sigkill-20261213t221032z.service"
+}

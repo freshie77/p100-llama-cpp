@@ -1,0 +1,8 @@
+2026-12-13T17:10:36-0500 rescue2 sudo[4138319]:        j : PWD=/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src ; USER=root ; COMMAND=/usr/bin/systemctl stop andrew-qwen35-9b-only.service
+2026-12-13T17:10:59-0500 rescue2 systemd[1]: andrew-pro-bench-supervisor-sigkill-20261213t221032z.service: Sent signal SIGKILL to main process 4138198 (python3) on client request.
+2026-12-13T17:10:59-0500 rescue2 systemd[1]: andrew-pro-bench-supervisor-sigkill-20261213t221032z.service: Main process exited, code=killed, status=9/KILL
+2026-12-13T17:10:59-0500 rescue2 systemd[1]: andrew-pro-bench-supervisor-sigkill-20261213t221032z.service: Killing process 4138413 (python3) with signal SIGKILL.
+2026-12-13T17:10:59-0500 rescue2 systemd[1]: andrew-pro-bench-supervisor-sigkill-20261213t221032z.service: Killing process 4138443 (python3) with signal SIGKILL.
+2026-12-13T17:11:00-0500 rescue2 sudo[4139506]:        j : PWD=/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src ; USER=root ; COMMAND=/usr/bin/systemctl start andrew-qwen35-9b-only.service
+2026-12-13T17:11:08-0500 rescue2 python3[4139461]: {"service_restored": true, "verified": true}
+2026-12-13T17:11:08-0500 rescue2 systemd[1]: andrew-pro-bench-supervisor-sigkill-20261213t221032z.service: Failed with result 'signal'.

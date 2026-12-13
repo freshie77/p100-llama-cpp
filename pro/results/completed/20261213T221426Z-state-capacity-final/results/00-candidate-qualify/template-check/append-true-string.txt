@@ -1,0 +1,40 @@
+<|im_start|>system
+This is a synthetic template fixture. Use only facts given in this conversation.<|im_end|>
+<|im_start|>user
+Remember the phrase copper lantern.<|im_end|>
+<|im_start|>assistant
+<think>
+Retain the supplied phrase for this fixture.
+</think>
+
+Stored.<|im_end|>
+<|im_start|>system
+This later system row must remain present in the rendered prompt.<|im_end|>
+<|im_start|>user
+Add 17 and 25 using the fixture tool.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+<function=fixture_add>
+<parameter=a>
+17
+</parameter>
+<parameter=b>
+25
+</parameter>
+</function>
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+{"sum":42}
+</tool_response><|im_end|>
+<|im_start|>user
+Return the remembered phrase and the sum.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

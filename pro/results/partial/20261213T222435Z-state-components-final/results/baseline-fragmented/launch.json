@@ -1,0 +1,62 @@
+{
+  "binary_sha256": "1f92eaac954c649eec8ac78a65ac6f77f086a47ae56a607e502ca16a49bd53ac",
+  "command": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/test-state-restore-fragmented",
+    "-m",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+    "-ngl",
+    "all",
+    "--device",
+    "CUDA0",
+    "--split-mode",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "--seed",
+    "42",
+    "-t",
+    "8",
+    "-tb",
+    "8",
+    "-lv",
+    "4",
+    "-c",
+    "256",
+    "-np",
+    "3",
+    "-b",
+    "256",
+    "-ub",
+    "256",
+    "-n",
+    "1"
+  ],
+  "cwd": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T222435Z-state-components-final/results/baseline-fragmented",
+  "environment": {
+    "CUDA_CACHE_DISABLE": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab",
+    "GGML_CUDA_ALLREDUCE": "internal",
+    "LD_LIBRARY_PATH": "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin:/home/j/.local/lib/foundry-p100/nccl-2.26.2:/usr/local/cuda-12.9/targets/x86_64-linux/lib"
+  },
+  "library_variant": "baseline",
+  "model_prior_audit_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+  "model_stat": {
+    "mtime_ns": 1788227967867661161,
+    "size": 6828993824
+  },
+  "same_test_executable_for_both_library_variants": true,
+  "scope": "Preserves original 3-sequence c256 fragmented-allocation fixture. Checks restored bytes and subsequent decode, not expected logits or production slot count.",
+  "source": {
+    "baseline_commit": "e9fcc42115953704eefab56485ca46c520660604",
+    "baseline_source_identical": true,
+    "sha256": "623ac05b4ea99556d741f0c4c8016967e3260e057ce073d1080830237cf5a9bd",
+    "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/llama.cpp/tests/test-state-restore-fragmented.cpp"
+  },
+  "timeout_seconds": 180
+}

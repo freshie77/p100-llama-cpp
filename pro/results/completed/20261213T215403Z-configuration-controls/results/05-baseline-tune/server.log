@@ -1,0 +1,41 @@
+0.02.056.434 W DEPRECATED: argument '--n-gpu-layers' specified multiple times, use comma-separated values instead (only last value will be used)
+0.02.074.780 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.075.221 I srv          init: The UI is disabled
+0.02.075.227 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.02.075.418 W srv  llama_server: -----------------
+0.02.075.423 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.02.075.424 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.02.075.425 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.02.075.426 W srv  llama_server: -----------------
+0.02.077.139 I srv    load_model: loading model '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf'
+0.04.302.785 W resolve_fused_ops: layer 0 is assigned to device CPU but fused Gated Delta Net (chunked) is assigned to device CUDA0 (usually due to missing support)
+0.04.302.790 W resolve_fused_ops: fused Gated Delta Net (chunked) not supported, set to disabled
+0.04.507.107 I cmn          init: llama threadpool init, n_threads = 32
+0.05.176.567 I srv    load_model: loaded multimodal model, '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf'
+0.05.244.252 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 65536, kv_unified = 'false'
+0.05.250.636 I srv  llama_server: model loaded
+0.05.250.644 I srv  llama_server: listening on http://127.0.0.1:18994
+0.05.811.306 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.05.811.410 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.05.811.414 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/native-priority-production-20261212/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:108: CUDA error
+0.08.023.865 E CUDA error: an illegal memory access was encountered
+0.08.023.873 E   current device: 0, in function ggml_backend_cuda_synchronize at /mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/native-priority-production-20261212/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:2718
+0.08.023.873 E   cudaStreamSynchronize(cuda_ctx->stream())
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-base.so.0(+0x1c85b)[0x7f81c746285b]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-base.so.0(ggml_print_backtrace+0x21f)[0x7f81c7462cdf]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-base.so.0(ggml_abort+0x152)[0x7f81c7462eb2]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-cuda.so.0(+0x2bcb76)[0x7f81c3db4b76]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-cuda.so.0(+0x2c1b89)[0x7f81c3db9b89]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-base.so.0(ggml_backend_sched_synchronize+0x2e)[0x7f81c747df1e]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama.so.0(_ZN13llama_context11synchronizeEv+0x19)[0x7f81c761bef9]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_ZNSt17_Function_handlerIFvvEZN19server_context_impl6decodeERiiR11llama_batchEUlvE_E9_M_invokeERKSt9_Any_data+0x88)[0x7f81c84fed18]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_ZN12server_queue14yield_to_queueEOSt8functionIFvvEE+0xab)[0x7f81c84b9b6b]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_ZN19server_context_impl6decodeERiiR11llama_batch+0x20c)[0x7f81c851838c]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_ZN19server_context_impl12update_slotsEv+0x6e6)[0x7f81c852a366]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_ZN12server_queue10start_loopEl+0x128)[0x7f81c84ba5f8]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_Z12llama_serverR13common_paramsiPPc+0x4984)[0x7f81c846a294]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so(_Z12llama_serveriPPc+0xdf)[0x7f81c846b3df]
+/lib/x86_64-linux-gnu/libc.so.6(+0x29d90)[0x7f81c7f3fd90]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x80)[0x7f81c7f3fe40]
+/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/llama-server(+0x1295)[0x555f60667295]

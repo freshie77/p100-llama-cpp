@@ -1,0 +1,194 @@
+{
+  "schema": "pro.evidence-index.v1",
+  "sessions": {
+    "20261213T204202Z-kernel-01": {
+      "benchmark_complete": true,
+      "bytes": 41477,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 16,
+      "manifest_sha256": "49cede8972a2fc25e9e33178a4210b37fe3be59429a8cae1b2e438ab5cf5ccb8",
+      "path": "completed/20261213T204202Z-kernel-01",
+      "service_recovery_verified": true,
+      "session": "20261213T204202Z-kernel-01"
+    },
+    "20261213T205143Z-sched100-core-03": {
+      "benchmark_complete": false,
+      "bytes": 199507,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 22,
+      "manifest_sha256": "86ff49af4d3b7168b93b83bf852ab1265ef5bb2884e3d06cc831e9f04db89392",
+      "path": "partial/20261213T205143Z-sched100-core-03",
+      "service_recovery_verified": true,
+      "session": "20261213T205143Z-sched100-core-03"
+    },
+    "20261213T205543Z-sched100-core-04": {
+      "benchmark_complete": true,
+      "bytes": 1606017,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 58,
+      "manifest_sha256": "6d2236ca8db30f61705c43798d3fb4f481b6a684acda6c1f2796f240ae2172db",
+      "path": "completed/20261213T205543Z-sched100-core-04",
+      "service_recovery_verified": true,
+      "session": "20261213T205543Z-sched100-core-04"
+    },
+    "20261213T210137Z-scheduler-target-controls": {
+      "benchmark_complete": true,
+      "bytes": 551094,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 68,
+      "manifest_sha256": "898eb75426421811e79e78f75375aaf3ab6b96c0b1b7409b7a2522cfab8861c1",
+      "path": "completed/20261213T210137Z-scheduler-target-controls",
+      "service_recovery_verified": true,
+      "session": "20261213T210137Z-scheduler-target-controls"
+    },
+    "20261213T214619Z-scheduler-tail-controls": {
+      "benchmark_complete": true,
+      "bytes": 526189,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 68,
+      "manifest_sha256": "0e6193be0226969c702bcced2ece8242c8332a6d0f01636d88f0737f01ba7226",
+      "path": "completed/20261213T214619Z-scheduler-tail-controls",
+      "service_recovery_verified": true,
+      "session": "20261213T214619Z-scheduler-tail-controls"
+    },
+    "20261213T214700Z-bf16-isolation-large": {
+      "benchmark_complete": true,
+      "bytes": 681321,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 58,
+      "manifest_sha256": "9e537974e5775b4a6943c4af48a5add91107c9ebac5140639c7648d84d899b4e",
+      "path": "completed/20261213T214700Z-bf16-isolation-large",
+      "service_recovery_verified": true,
+      "session": "20261213T214700Z-bf16-isolation-large"
+    },
+    "20261213T215015Z-combined-core": {
+      "benchmark_complete": true,
+      "bytes": 1365252,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 58,
+      "manifest_sha256": "84fd736f3644f9fcb38af0bdb37cc94c55b2c8ffe54bbe7d79e2144648207868",
+      "path": "completed/20261213T215015Z-combined-core",
+      "service_recovery_verified": true,
+      "session": "20261213T215015Z-combined-core"
+    },
+    "20261213T215403Z-configuration-controls": {
+      "benchmark_complete": true,
+      "bytes": 888470,
+      "control_outcomes": {
+        "completed": 12,
+        "failed": [
+          "one-block-on-cpu"
+        ],
+        "total": 13
+      },
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 148,
+      "manifest_sha256": "b0b8f831d35cdda91a4bd1680ad7644a6d56e0493d973fa56bba7beb60a6df33",
+      "path": "completed/20261213T215403Z-configuration-controls",
+      "service_recovery_verified": true,
+      "session": "20261213T215403Z-configuration-controls"
+    },
+    "20261213T215834Z-state-capacity-qualification": {
+      "benchmark_complete": false,
+      "bytes": 190419,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 25,
+      "manifest_sha256": "4fb82d92d2dcf91ef20066495b869e86c0a88b03d0a7d52540ecf338b817c832",
+      "path": "partial/20261213T215834Z-state-capacity-qualification",
+      "recovery_mode": "manual_after_supervision_failure",
+      "service_recovery_verified": true,
+      "session": "20261213T215834Z-state-capacity-qualification"
+    },
+    "20261213T221426Z-state-capacity-final": {
+      "benchmark_complete": true,
+      "bytes": 668788,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 64,
+      "manifest_sha256": "3a39124d366dae3ebb417db62ea8b07141f88b4811965d7829acc8f6a19224cf",
+      "path": "completed/20261213T221426Z-state-capacity-final",
+      "service_recovery_verified": true,
+      "session": "20261213T221426Z-state-capacity-final"
+    },
+    "20261213T221815Z-state-components": {
+      "benchmark_complete": false,
+      "bytes": 37044,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 13,
+      "manifest_sha256": "cf326a1c0b28ca4dcb6f724cfc67f2edf5e8ec83f2eec11a4b3b7ca5f984a017",
+      "path": "partial/20261213T221815Z-state-components",
+      "service_recovery_verified": true,
+      "session": "20261213T221815Z-state-components"
+    },
+    "20261213T221949Z-private-replay": {
+      "benchmark_complete": true,
+      "bytes": 14085,
+      "evidence_scope": "private-replay metadata only",
+      "files": 3,
+      "manifest_sha256": "02e3bc3455b4cdf505cc73a82dbc9058c881c7a977f72b148d58fa7c8f2f87a0",
+      "path": "completed/20261213T221949Z-private-replay",
+      "service_recovery_verified": true,
+      "session": "20261213T221949Z-private-replay"
+    },
+    "20261213T222117Z-final-core-confirmation": {
+      "benchmark_complete": true,
+      "bytes": 864014,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 40,
+      "manifest_sha256": "e69d1d9be658d1bce3a6948f816068d3b53fb440637a5efdfb026e82e666e863",
+      "path": "completed/20261213T222117Z-final-core-confirmation",
+      "service_recovery_verified": true,
+      "session": "20261213T222117Z-final-core-confirmation"
+    },
+    "20261213T222248Z-final-large-confirmation": {
+      "benchmark_complete": true,
+      "bytes": 417582,
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 40,
+      "manifest_sha256": "61a91ebdefdc712b4c297e2da0208fd372873dc081c966324714b8108ca2c322",
+      "path": "completed/20261213T222248Z-final-large-confirmation",
+      "service_recovery_verified": true,
+      "session": "20261213T222248Z-final-large-confirmation"
+    },
+    "20261213T222435Z-state-components-final": {
+      "benchmark_complete": false,
+      "bytes": 217181,
+      "component_outcomes": {
+        "acceptance_passed": false,
+        "all_full_model_offload_observed": true,
+        "execution_complete": true,
+        "failed": [
+          "baseline:rollback",
+          "candidate:rollback"
+        ],
+        "passed": 4,
+        "total": 6
+      },
+      "evidence_scope": "public/synthetic controlled workload",
+      "files": 44,
+      "manifest_sha256": "68074a63c48b0615afdacab0966e72442454cc2fa10a97ca91bd447593841d27",
+      "path": "partial/20261213T222435Z-state-components-final",
+      "service_recovery_verified": true,
+      "session": "20261213T222435Z-state-components-final"
+    }
+  },
+  "supplements": {
+    "20261213T221426Z-state-capacity-final-runtime-properties": {
+      "bytes": 18868,
+      "evidence_scope": "Posthoc native property/source/qualification metadata only",
+      "files": 1,
+      "manifest_sha256": "9c6ab3b02c78edc28d4a1e16c2d9925de70276a70cc224546ab65eb439c8aa9a",
+      "parent_manifest_sha256": "3a39124d366dae3ebb417db62ea8b07141f88b4811965d7829acc8f6a19224cf",
+      "path": "supplemental/20261213T221426Z-state-capacity-final-runtime-properties",
+      "session": "20261213T221426Z-state-capacity-final"
+    },
+    "final-host-audit-20261213": {
+      "bytes": 2685,
+      "evidence_scope": "Final read-only production identity/protected-process/recovery audit",
+      "files": 1,
+      "manifest_sha256": "09bdffd784a4f4dae4378a126d729b59ae2cb3adee75bc297959c28b2785a5ec",
+      "path": "supplemental/final-host-audit-20261213",
+      "session": "20261213T222435Z-state-components-final",
+      "supplement_id": "final-host-audit-20261213"
+    }
+  }
+}

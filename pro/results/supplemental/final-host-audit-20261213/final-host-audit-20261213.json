@@ -1,0 +1,92 @@
+{
+  "active_experiment_units": [],
+  "current_slots": [
+    {
+      "external_paused": false,
+      "id": 0,
+      "inference_paused": false,
+      "is_processing": false,
+      "n_ctx": 65536,
+      "scheduler_paused": false
+    },
+    {
+      "external_paused": false,
+      "id": 1,
+      "id_task": 13,
+      "inference_paused": false,
+      "is_processing": false,
+      "n_ctx": 65536,
+      "n_prompt_tokens": 81,
+      "n_prompt_tokens_cache": 0,
+      "n_prompt_tokens_processed": 0,
+      "scheduler_paused": false
+    }
+  ],
+  "file_validation_errors": [],
+  "gpu_clients": [
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "590",
+      "pid": 2401
+    },
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "2376",
+      "pid": 3645519
+    },
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "422",
+      "pid": 555640
+    },
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "1110",
+      "pid": 3458307
+    },
+    {
+      "gpu": "GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab",
+      "memory_mib": "12288",
+      "pid": 1253
+    }
+  ],
+  "initial_session": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T204202Z-kernel-01",
+  "last_functional_receipt_sha256": "5a64d4569434d867acb8df6535b82d33795a1ee59c450986f841a7a7cb6a3a56",
+  "last_recovery_errors": [],
+  "last_recovery_verified": true,
+  "last_session": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T222435Z-state-components-final",
+  "lock_observation": "Exclusively held for this read-only audit and released on exit",
+  "ok": true,
+  "original_executable_sha256": "df6e4cf169a64f13b5bcc3ef5f61d379182d6382bfa5220418a8e3debf80cd82",
+  "production_process": {
+    "exe": "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/llama-server",
+    "pgrp": 1253,
+    "pid": 1253,
+    "start_ticks": 53489630,
+    "state": "S"
+  },
+  "production_service": {
+    "ActiveState": "active",
+    "MainPID": "1253",
+    "SubState": "running"
+  },
+  "protected_process_errors": [],
+  "protected_process_ids": [
+    "2401",
+    "3458307",
+    "3472",
+    "3645519",
+    "3646462",
+    "555640"
+  ],
+  "same_as_initial": {
+    "command": true,
+    "config_sha256": true,
+    "environment": true,
+    "exe_sha256": true,
+    "mapped_engine_libraries_sha256": true
+  },
+  "scope": "Read-only final audit under shared lock; no service stop or new inference",
+  "time_utc": "2026-12-13T22:29:01.802200+00:00",
+  "unverified_sessions": []
+}

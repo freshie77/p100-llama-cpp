@@ -1,0 +1,22 @@
+{
+  "no_session_state_after_lock_release": true,
+  "ok": true,
+  "production_service_after": {
+    "ActiveState": "active",
+    "MainPID": "4139510",
+    "SubState": "running"
+  },
+  "production_service_before": {
+    "ActiveState": "active",
+    "MainPID": "4139510",
+    "SubState": "running"
+  },
+  "unit": "andrew-pro-bench-supervisor-queued-cancel-20261213t221300z.service",
+  "unit_status": {
+    "ActiveState": "failed",
+    "MainPID": "0",
+    "Result": "exit-code",
+    "SubState": "failed"
+  },
+  "verified_unix": 1797200056.0145957
+}

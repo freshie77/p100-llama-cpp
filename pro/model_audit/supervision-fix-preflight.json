@@ -1,0 +1,23 @@
+{
+  "actual_systemd_fault_injection": "parent to perform",
+  "files": {
+    "pro/model_audit/test_session_supervision.py": {
+      "bytes": 15681,
+      "sha256": "8737d975577b8d568b037f7c5f2ea533fd5fd68454d568c5ac99a29ba834e96c"
+    },
+    "pro/run_session.py": {
+      "bytes": 3408,
+      "sha256": "97ab951666e33c0d4e5942807864b878c977d9cf4e779d5d708882d78999ad59"
+    },
+    "pro/session_guard.py": {
+      "bytes": 25434,
+      "sha256": "88f0b90428d1869a2a08b7084255709e2c5155248803dce93605c11c778e5331"
+    }
+  },
+  "new_supervision_tests_passed": 11,
+  "old_guard_tests_passed": 12,
+  "production_or_gpu_actions": false,
+  "schema": "pro.supervision-fix-preflight.v1",
+  "time_utc": "2026-12-13T22:10:49.466214+00:00",
+  "workload_wrapper_sha256": "0fd7efebe6a93285f5d4972313afaf4e2ff8bcd71844624d5ba2ceafc3ca51ba"
+}

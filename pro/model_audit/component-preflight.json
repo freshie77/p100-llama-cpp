@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-12-13T21:07:23.183358+00:00",
+  "artifact_sha256": {
+    "component_tests.py": "44d6f6bfcbbf9b889e76105400d3e82849a0a0a596170c62fb3e481404e8289e",
+    "replay_qualification.py": "bc0bc0fd884b73f63f07458932f7df47cdc123232e621bc0f52b3795aca8f13f",
+    "extract_production_corpus.py": "0b52fa234d492540d71788a6b984cdd12bf5b71b7c41e3095c3bac8a9c858da7",
+    "template-fixture.json": "38df5e4c3591759ca681dad15368d9c9b7779072cfd99b05c56feadf6dcaa8cd",
+    "COMPONENT_TESTS.md": "dccf8d6faa428b71dda05636f29012cf56cca35eed7b57a7d92b92e6569df15a"
+  },
+  "frozen_private_input_hashes": {
+    "inputs.json": "2222df557986e825b955556b99feccf54a85efda815279761153ed0a91c98b06",
+    "manifest.json": "772d3d756ecaa1948170ea1b8b0b4306f47910d61722336a507cc8ec8e3c7afc"
+  },
+  "shared_private_payload_absent": true,
+  "private_directory_mode": "0700",
+  "private_file_modes": "0600",
+  "python_syntax": "passed",
+  "synthetic_template_fixture_json": "valid",
+  "replay_without_lease_rejected_before_output_creation": true,
+  "component_without_lease_previously_rejected_before_output_creation": true,
+  "component_sources_equal_pinned_baseline": true,
+  "replay_mock_success_and_failure_cleanup": "passed",
+  "gpu_or_http_inference_executed": false
+}

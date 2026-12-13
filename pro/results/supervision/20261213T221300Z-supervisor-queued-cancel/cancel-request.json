@@ -1,0 +1,10 @@
+{
+  "direct_main_script": "session_guard.py",
+  "guard_command_sha256": "5bbadb591fb5fd3489cfcef19050d05cda3625b1858725df001b90258e493ffe",
+  "lock_holder": 4145502,
+  "main_pid": 4145980,
+  "no_session_state": true,
+  "request_unix": 1797199989.9858708,
+  "session": "20261213T221300Z-supervisor-queued-cancel",
+  "unit": "andrew-pro-bench-supervisor-queued-cancel-20261213t221300z.service"
+}

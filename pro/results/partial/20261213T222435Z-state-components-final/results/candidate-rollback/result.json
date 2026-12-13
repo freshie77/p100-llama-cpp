@@ -1,0 +1,17 @@
+{
+  "case": "rollback",
+  "cuda_library_mapped": true,
+  "full_model_offload_observed": true,
+  "missing_markers": [
+    "recurrent rollback checkpoint restored successfully",
+    "multi-seq split replay matched",
+    "seq-1-only decode independent of seq 0"
+  ],
+  "ok": false,
+  "recognized_native_failure": true,
+  "required_markers_present": false,
+  "returncode": 1,
+  "scope": "Bounded hybrid rollback/full+partial checkpoint and multi-sequence replay logits. Several simultaneous contexts make 131072 unsafe; internal multi-seq fixture uses c256/np2/ub16.",
+  "skipped": false,
+  "variant": "candidate"
+}

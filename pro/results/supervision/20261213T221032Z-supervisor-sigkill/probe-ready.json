@@ -1,0 +1,9 @@
+{
+  "bounded_hold_seconds": 120,
+  "child_pid": 4138443,
+  "gpu_work": false,
+  "guard_pid": 4138198,
+  "process_group": 4138413,
+  "purpose": "Supervisor fault injection, not a performance benchmark",
+  "ready_unix": 1797199837.9470491
+}

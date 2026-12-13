@@ -1,0 +1,16 @@
+{
+  "session": "20261213T204202Z-kernel-01",
+  "baseline_commit": "e9fcc42115953704eefab56485ca46c520660604",
+  "candidate_header": "llama.cpp/ggml/src/ggml-cuda/mmvf-gp100-bf16-head.cuh",
+  "candidate_header_sha256": "3d52787f1b165de4b694eb686cf233e34ba0a7d89e017193bf44e6d825b79635",
+  "benchmark_binary_sha256": "f730b380c85c685f2bc1282f7142048d00cec6ac37e2ee3abff13cfe90803901",
+  "raw_results_sha256": "63989ad96386d8e99837b97868cde102d3841b094021d3bcd13e4f8228d389be",
+  "candidate_kernel_name": "_Z32ggml_cuda_gp100_bf16_head_kernelPK13__nv_bfloat16PKfPf",
+  "candidate_normalized_sass_instruction_sha256": "6ead7ee9f355c92add439849d85a55e45cc08da3d1d9b08fb1a929e42fd9b1c1",
+  "benchmark_and_server_object_sass_match": true,
+  "instruction_count": 120,
+  "comparison": "Compared candidate kernel's 120 mnemonic/operand instruction lines from cuobjdump --dump-sass in build/kernel/bf16-head-bench and build/ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmvf.cu.o. Removed address and encoded-hex comments; retained mnemonics and operands. No GPU execution for this comparison.",
+  "header_last_modified": "2026-12-13T15:36:49.206364216-05:00",
+  "harness_binary_last_modified": "2026-12-13T15:39:38.437727071-05:00",
+  "scope": "Header unchanged since its original write. Harness and server object compile the same candidate header; compiled candidate instructions match. Server dispatch qualification is separate from the direct kernel test."
+}

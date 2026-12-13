@@ -1,0 +1,10 @@
+{
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libggml-base.so.0.22.0": "2a33405f029fce91bca9c2644526ae4d635a09bb2759f0dc81ce801e556c529c",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libggml-cpu.so.0.22.0": "af660afa6189f6ca94226ffeca40f0c86d0a754ec5c6e508a809d7e3ee8fab33",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libggml-cuda.so.0.22.0": "320e4efd8bed86699ff74a2517b8c1599189cd6e687235e3d91abf1d2cc9bfd9",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libggml.so.0.22.0": "e7948d2a3042871d885850d441c8baa3375e9a9ecb0b2428ad82c429e154dc29",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libllama-common.so.0.3.0": "507ec248852145114e02b2a878d1348085b0fb42f4676a98a1613a3c60462feb",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libllama-server-impl.so": "27df3b0f2e3f25e79ff5f05027b287be9509ecf933bac1fb71c929025241f643",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libllama.so.0.3.0": "5d1dbce2d0237ce0bf68254a3020dba7af31bda2e686478d20663a1f1ef922cf",
+  "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/libmtmd.so.0.3.0": "12fdc49ea123587fa26e41865e9d878991382b4536f1da822123fd5b7d9f4c38"
+}

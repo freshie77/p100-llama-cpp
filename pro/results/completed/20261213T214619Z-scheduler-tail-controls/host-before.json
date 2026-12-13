@@ -1,0 +1,148 @@
+{
+  "command_sha256": "f09f88f4ab32934bd7f6b86d65f9ade528b1003728f113d5c66f2a6149046490",
+  "config_sha256": {
+    "/etc/systemd/system/andrew-qwen35-9b-only.service": "654ebeb22cc85386d61092ea42dda6a052dca37939d2aabd2179aa20a2e80a58",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/70-context-checkpoints.conf": "ce88508765bc8d518c09408070d2f0b8a15ba7f23e20a06e737998923fa60247",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/90-prefill-tuning.conf": "727bcfb5069416d05f30a152be8191ed8451754c4ca4191a12ea1f5db1134558",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/95-native-vision.conf": "ba4e7ae6c46cabc7230282a720f33cd4b72d69fd74ff39d71c84441e817e2655",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/96-unified-capacity.conf": "8f49b1f0cdbdaf608618bf9b0e827b813eb73933870fe5ba61fe16fb06388cd8",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/97-unified-backend-candidate.conf": "21d626cbae110c5f51ac706bf18e16d66e5289a42d8f3350346c3c2c18862a46",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/storage-mount.conf": "f7e1bf3a70280f39dc8a740dbe2f30f6e718fb6899a5282f0b117f1a05b2d8d4",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/zzzz-resident-idle-cache-policy.conf": "c7842b8703b0ad54ff334cba9d817f805db4dded789ef4ffd77ec22d6eab5c59",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/zzzzz-resident-native-source.conf": "cf8edfea71b21881e28a5cf78ca6f82de9798a3f6e3aead3989ad81b13bd2b59",
+    "/etc/systemd/system/andrew-qwen35-9b-only.service.d/~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.conf": "7cd2b767037b4d529c230d02cb44d0e5cb2f557dbeb35c5b3ef5258ce94836c5"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab",
+    "GGML_CUDA_ALLREDUCE": "internal",
+    "LD_LIBRARY_PATH": "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin:/home/j/.local/lib/foundry-p100/nccl-2.26.2:/usr/local/cuda/targets/x86_64-linux/lib",
+    "LLAMA_ARG_CACHE_IDLE_SLOTS": "0",
+    "LLAMA_ARG_CACHE_RAM": "0",
+    "LLAMA_ARG_COGNITIVE_SCHEDULER": "1",
+    "LLAMA_ARG_CTX_CHECKPOINTS": "0",
+    "LLAMA_ARG_IMAGE_MAX_TOKENS": "2048",
+    "LLAMA_ARG_IMAGE_MIN_TOKENS": "1024",
+    "LLAMA_ARG_MMPROJ": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf",
+    "LLAMA_ARG_MMPROJ_OFFLOAD": "1"
+  },
+  "exe_sha256": "df6e4cf169a64f13b5bcc3ef5f61d379182d6382bfa5220418a8e3debf80cd82",
+  "gpu_clients": [
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "590",
+      "pid": 2401
+    },
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "2376",
+      "pid": 3645519
+    },
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "422",
+      "pid": 555640
+    },
+    {
+      "gpu": "GPU-192facb3-3497-9f1d-177d-f31b1360d48e",
+      "memory_mib": "1110",
+      "pid": 3458307
+    },
+    {
+      "gpu": "GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab",
+      "memory_mib": "12288",
+      "pid": 3933642
+    }
+  ],
+  "mapped_engine_libraries_sha256": {
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-base.so.0.22.0": "1fed46e9408bdb533f6282da06d865063e82fd3e9e206c2dd91b8cfdf7256796",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-cpu.so.0.22.0": "29bc74df2c88bea3ad42b6b24bae6c84deb3b7b52c7cac25a3ec39b7e3e86dc6",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml-cuda.so.0.22.0": "0b49385dd9304c5ded8c0bb1f287cc1283aa21d3dfe2703b699bdc66558c5e03",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libggml.so.0.22.0": "3a21f51d388f47dbed9a010c7d962a026fc5510925412ea8c3cac2c8b8d5050c",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-common.so.0.3.0": "568b84304758d152e81b113da3cbc6c37e853a5da3b37c485124f61af8a44a85",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama-server-impl.so": "1db3936dd1d32f7b1160a74f910ac6351c81974cb28f55cf1cdd6721068a9f40",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libllama.so.0.3.0": "4532e27a68f260ca2531a7e41a638096d1dfce26a39a202f069154be9e2afe6b",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/libmtmd.so.0.3.0": "a7b3931fe0be38731ddb41b18e5f2597747c15c106d90039a5ebba136b4f6687"
+  },
+  "process": {
+    "exe": "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/llama-server",
+    "pgrp": 3933642,
+    "pid": 3933642,
+    "start_ticks": 52993400,
+    "state": "S"
+  },
+  "protected_processes": {
+    "2401": {
+      "exe": "/home/j/llama.cpp/build-p100/bin/llama-server",
+      "pgrp": 1831,
+      "pid": 2401,
+      "start_ticks": 2149,
+      "state": "S"
+    },
+    "3458307": {
+      "exe": "/home/j/whisper.cpp/build/bin/whisper-server",
+      "pgrp": 3458307,
+      "pid": 3458307,
+      "start_ticks": 52052146,
+      "state": "S"
+    },
+    "3472": {
+      "exe": "/usr/bin/python3.11",
+      "pgrp": 3472,
+      "pid": 3472,
+      "start_ticks": 2289,
+      "state": "S"
+    },
+    "3645519": {
+      "exe": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/builds/aux-p100-audio-priority-01/bin/llama-server",
+      "pgrp": 3645519,
+      "pid": 3645519,
+      "start_ticks": 25346870,
+      "state": "S"
+    },
+    "3646462": {
+      "exe": "/usr/bin/python3.11",
+      "pgrp": 3646462,
+      "pid": 3646462,
+      "start_ticks": 25348663,
+      "state": "S"
+    },
+    "555640": {
+      "exe": "/usr/bin/python3.10",
+      "pgrp": 555640,
+      "pid": 555640,
+      "start_ticks": 27925634,
+      "state": "S"
+    }
+  },
+  "service": {
+    "ActiveState": "active",
+    "DropInPaths": "/etc/systemd/system/andrew-qwen35-9b-only.service.d/70-context-checkpoints.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/90-prefill-tuning.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/95-native-vision.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/96-unified-capacity.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/97-unified-backend-candidate.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/storage-mount.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/zzzz-resident-idle-cache-policy.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/zzzzz-resident-native-source.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.conf",
+    "FragmentPath": "/etc/systemd/system/andrew-qwen35-9b-only.service",
+    "MainPID": "3933642",
+    "SubState": "running",
+    "User": "j",
+    "WorkingDirectory": "/home/j/andrew-qwen38-deploy/runtime"
+  },
+  "slots": [
+    {
+      "external_paused": false,
+      "id": 0,
+      "inference_paused": false,
+      "is_processing": false,
+      "n_ctx": 65536,
+      "scheduler_paused": false
+    },
+    {
+      "external_paused": false,
+      "id": 1,
+      "id_task": 13,
+      "inference_paused": false,
+      "is_processing": false,
+      "n_ctx": 65536,
+      "n_prompt_tokens": 81,
+      "n_prompt_tokens_cache": 0,
+      "n_prompt_tokens_processed": 0,
+      "scheduler_paused": false
+    }
+  ]
+}

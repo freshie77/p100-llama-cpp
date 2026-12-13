@@ -1,0 +1,23 @@
+{
+  "proofs": {
+    "20261213T221032Z-supervisor-sigkill": {
+      "bytes": 21395,
+      "files": 9,
+      "kind": "direct-guard-sigkill",
+      "manifest_sha256": "bc95c9cc8e60f65aa1e805599350a36edbdef9b536da57879591decc60af52f3",
+      "path": "20261213T221032Z-supervisor-sigkill",
+      "performance_benchmark": false,
+      "test_passed": true
+    },
+    "20261213T221300Z-supervisor-queued-cancel": {
+      "bytes": 1198,
+      "files": 4,
+      "kind": "cancel-while-waiting-for-shared-lock",
+      "manifest_sha256": "7355c0e20d5ab03a328d058a2abdaf572249da23efea678f3289ef171cb89380",
+      "path": "20261213T221300Z-supervisor-queued-cancel",
+      "performance_benchmark": false,
+      "test_passed": true
+    }
+  },
+  "schema": "pro.supervision-index.v1"
+}

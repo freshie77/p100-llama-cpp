@@ -1,0 +1,88 @@
+{
+  "files_sha256": {
+    "bin/libggml-base.so.0.22.0": "2a33405f029fce91bca9c2644526ae4d635a09bb2759f0dc81ce801e556c529c",
+    "bin/libggml-cpu.so.0.22.0": "af660afa6189f6ca94226ffeca40f0c86d0a754ec5c6e508a809d7e3ee8fab33",
+    "bin/libggml-cuda.so.0.22.0": "320e4efd8bed86699ff74a2517b8c1599189cd6e687235e3d91abf1d2cc9bfd9",
+    "bin/libggml.so.0.22.0": "e7948d2a3042871d885850d441c8baa3375e9a9ecb0b2428ad82c429e154dc29",
+    "bin/libllama-common.so.0.3.0": "507ec248852145114e02b2a878d1348085b0fb42f4676a98a1613a3c60462feb",
+    "bin/libllama-server-impl.so": "27df3b0f2e3f25e79ff5f05027b287be9509ecf933bac1fb71c929025241f643",
+    "bin/libllama.so.0.3.0": "5d1dbce2d0237ce0bf68254a3020dba7af31bda2e686478d20663a1f1ef922cf",
+    "bin/libmtmd.so.0.3.0": "12fdc49ea123587fa26e41865e9d878991382b4536f1da822123fd5b7d9f4c38",
+    "bin/llama-resident-prompt-check": "d17efece7503b6d032b1d0b7f0be49ad6be0bff807ce80472e3f731076847d3c",
+    "bin/llama-server": "754b0ad5772e5eca3a482f22ff135506fc2d1894b06028e8d55483da21325564",
+    "bin/llama-tokenize": "c1df802fd509c2c0936460a48ec214fa428420ba3804427ad1093ba7cdc86970"
+  },
+  "kind": "andrew-native-backend-candidate",
+  "provenance": {
+    "additional_build_artifacts_sha256": {
+      "bin/libllama-bench-impl.so": "b71955f297bd342ecf8da6786518ff8a7b8edcccacce47a8abcefe1edb876a90",
+      "bin/llama-bench": "34c262ddce1692929b5f4354cee4f3d7151a3891012186302a0c05f34170dcfb"
+    },
+    "build_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build",
+    "build_engine_tree": "a9a51d80d1be3739f9c286c3a09e03846f8bc3cf",
+    "build_receipt": {
+      "changed_source_sha256": {
+        "pro/build.sh": "e17dbc2b9a9088a2b14fc88bc3ba71a6a6fe2e0f6aea1dd2ca12527f1c96b940",
+        "pro/capture_build.py": "9befd2391f66a46cc6472e32e7e1c0cdff358ed5c93d0be50449917a51592c3f"
+      },
+      "git_head": "73d14323540f425d84cc4fecbc9673212c985a79",
+      "path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/build-manifest-pro.json",
+      "sha256": "8d6f542ae86c2090e6c2c6bd1915c08eb95846363d7c38ce89a050bca89dc256",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cmake_cache_sha256": "03a1c17cb8d967c79c0c869c65348d4a7343e12294c89b892ffd4771c19f79d4",
+    "engine_matches_source_commit": true,
+    "engine_tree": "a9a51d80d1be3739f9c286c3a09e03846f8bc3cf",
+    "generator_sha256": "de425dbaba583cede89f656ab3e78a4b24b7a0d396a736dff6a3c8e4cc051d1c",
+    "native_aliases": {
+      "bin/libggml-base.so": "bin/libggml-base.so.0.22.0",
+      "bin/libggml-cpu.so": "bin/libggml-cpu.so.0.22.0",
+      "bin/libggml-cuda.so": "bin/libggml-cuda.so.0.22.0",
+      "bin/libggml.so": "bin/libggml.so.0.22.0",
+      "bin/libllama-common.so": "bin/libllama-common.so.0.3.0",
+      "bin/libllama.so": "bin/libllama.so.0.3.0",
+      "bin/libmtmd.so": "bin/libmtmd.so.0.3.0"
+    },
+    "qualified_engine_commit": "73d14323540f425d84cc4fecbc9673212c985a79",
+    "server_binary_receipt_sha256": "3946fad6c6fe39f5d4888af24238ce425d61db71fc08b63553acb6776284b357",
+    "server_context_compile_flags_sha256": "08f1689d0a6b119a38485f0469a897c6a96105d7e08dfdde0512a0566eeb5d39",
+    "source_branch_at_build": "experiment/qwen35-9b-pro-20261213",
+    "source_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src",
+    "source_head_receipt_sha256": "84970e50445d1c1e10f908a370671d361e70305a37f6547e3515baab67c53ef5",
+    "verification": "Completed build receipts, clean committed engine tree, CMake source revision, embedded server revision, and actual artifact digests agree. No server or GPU was started by this generator. Private live /props equality remains a separate qualification check. Incrementally retained helper artifacts are identified by their actual digest; this manifest does not claim each helper was recompiled.",
+    "working_tree_head_at_manifest": "73d14323540f425d84cc4fecbc9673212c985a79"
+  },
+  "schema": 1,
+  "server_context_sha256": "1b474faeb5810a7f5ee082b49bf802c7b4a94452357735c2095b8b7dfd9e4145",
+  "source_commit": "73d14323540f425d84cc4fecbc9673212c985a79",
+  "toolchain": {
+    "cmake": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_CUDA_ARCHITECTURES": "60",
+      "CMAKE_CUDA_COMPILER": "/usr/local/cuda-12.9/bin/nvcc",
+      "CMAKE_CUDA_HOST_COMPILER": "/usr/bin/g++-11",
+      "CMAKE_CXX_COMPILER": "/usr/bin/g++-11",
+      "CMAKE_C_COMPILER": "/usr/bin/gcc-11",
+      "CMAKE_HOME_DIRECTORY": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/llama.cpp",
+      "CUDAToolkit_ROOT": "/usr/local/cuda-12.9",
+      "GGML_CCACHE": "OFF",
+      "GGML_CUDA": "ON",
+      "GGML_CUDA_FA": "ON",
+      "GGML_CUDA_FORCE_CUBLAS": "OFF",
+      "GGML_CUDA_FORCE_MMQ": "OFF",
+      "GGML_CUDA_GRAPHS": "ON",
+      "GGML_CUDA_NCCL": "ON",
+      "GGML_NATIVE": "ON",
+      "GGML_OPENMP": "ON",
+      "NCCL_LIBRARY": "/home/j/.local/lib/foundry-p100/nccl-2.26.2/libnccl.so.2"
+    },
+    "compiler": "g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+    "cuda_compiler": [
+      "nvcc: NVIDIA (R) Cuda compiler driver",
+      "Copyright (c) 2005-2025 NVIDIA Corporation",
+      "Built on Tue_May_27_02:21:03_PDT_2025",
+      "Cuda compilation tools, release 12.9, V12.9.86",
+      "Build cuda_12.9.r12.9/compiler.36037853_0"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "binary_sha256": "f730b380c85c685f2bc1282f7142048d00cec6ac37e2ee3abff13cfe90803901",
+  "command": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/kernel/bf16-head-bench",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+    "10970400",
+    "21"
+  ],
+  "environment": {
+    "CUDA_CACHE_DISABLE": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab"
+  },
+  "source_head": "e9fcc42115953704eefab56485ca46c520660604"
+}

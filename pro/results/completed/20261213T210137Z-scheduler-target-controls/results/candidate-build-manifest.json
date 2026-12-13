@@ -1,0 +1,49 @@
+{
+  "branch": "experiment/qwen35-9b-pro-20261213",
+  "build_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build",
+  "built_files_sha256": {
+    "bin/libggml-base.so.0.22.0": "d0e4da0fae121bbb7f5152ab1906c51dcb1998f83af4bfb6a1ffe9e300ec3367",
+    "bin/libggml-cpu.so.0.22.0": "af660afa6189f6ca94226ffeca40f0c86d0a754ec5c6e508a809d7e3ee8fab33",
+    "bin/libggml-cuda.so.0.22.0": "320e4efd8bed86699ff74a2517b8c1599189cd6e687235e3d91abf1d2cc9bfd9",
+    "bin/libggml.so.0.22.0": "e7948d2a3042871d885850d441c8baa3375e9a9ecb0b2428ad82c429e154dc29",
+    "bin/libllama-bench-impl.so": "b71955f297bd342ecf8da6786518ff8a7b8edcccacce47a8abcefe1edb876a90",
+    "bin/libllama-common.so.0.3.0": "fcc565dee2532a8780d9bf9c5a964b1949f7660ce644243077cb62682e65c7a4",
+    "bin/libllama-server-impl.so": "30c5b7186413f889e3d686770de565a2badc2a3b2bb3d0c0a0e417652827a014",
+    "bin/libllama.so.0.3.0": "5d1dbce2d0237ce0bf68254a3020dba7af31bda2e686478d20663a1f1ef922cf",
+    "bin/libmtmd.so.0.3.0": "12fdc49ea123587fa26e41865e9d878991382b4536f1da822123fd5b7d9f4c38",
+    "bin/llama-bench": "34c262ddce1692929b5f4354cee4f3d7151a3891012186302a0c05f34170dcfb",
+    "bin/llama-resident-prompt-check": "52e29d3c0d68ed98dae7dccb34b166bd459064f3fe38d0b728e2d68e21f84e50",
+    "bin/llama-server": "77592c602c97b725603653e9e1fc2d62b13c8bcc6e16807fbbe2688d5241771f",
+    "bin/llama-tokenize": "c1df802fd509c2c0936460a48ec214fa428420ba3804427ad1093ba7cdc86970"
+  },
+  "changed_source_sha256": {
+    "llama.cpp/ggml/src/ggml-cuda/mmvf-gp100-bf16-head.cuh": "3d52787f1b165de4b694eb686cf233e34ba0a7d89e017193bf44e6d825b79635",
+    "llama.cpp/ggml/src/ggml-cuda/mmvf.cu": "603d5665f7ca738451deb5e643749d229bc9e3cfebd5e4afb20362c6474cbcd9",
+    "llama.cpp/tools/server/cognitive-prefill-budget.h": "aca33c01ab2582c4db0f8c79cf0ccab1683a8e383a75ed89a9993b3938e91b57",
+    "llama.cpp/tools/server/server-common.h": "a678c8b1ce549015ca8ca4d3560fe7d14e4124056108be758f803481f2ab54f2",
+    "llama.cpp/tools/server/server-context.cpp": "5663a94991157976c25bef011245d530f8a134807e226703e6f5fbf09bf33c74",
+    "pro/build.sh": "e17dbc2b9a9088a2b14fc88bc3ba71a6a6fe2e0f6aea1dd2ca12527f1c96b940",
+    "pro/capture_build.py": "9befd2391f66a46cc6472e32e7e1c0cdff358ed5c93d0be50449917a51592c3f"
+  },
+  "cmake_cache_sha256": "03a1c17cb8d967c79c0c869c65348d4a7343e12294c89b892ffd4771c19f79d4",
+  "compiler": "g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "cuda_compiler": [
+    "nvcc: NVIDIA (R) Cuda compiler driver",
+    "Copyright (c) 2005-2025 NVIDIA Corporation",
+    "Built on Tue_May_27_02:21:03_PDT_2025",
+    "Cuda compilation tools, release 12.9, V12.9.86",
+    "Build cuda_12.9.r12.9/compiler.36037853_0"
+  ],
+  "git_head": "e9fcc42115953704eefab56485ca46c520660604",
+  "note": "A dirty source state is explicit; the executable and mapped shared-library digests identify the measured build.",
+  "schema": 1,
+  "status": [
+    " M llama.cpp/ggml/src/ggml-cuda/mmvf.cu",
+    " M llama.cpp/tools/server/server-common.h",
+    " M llama.cpp/tools/server/server-context.cpp",
+    "?? llama.cpp/ggml/src/ggml-cuda/mmvf-gp100-bf16-head.cuh",
+    "?? llama.cpp/tools/server/cognitive-prefill-budget.h",
+    "?? pro/"
+  ],
+  "tracked_diff_sha256": "e6690c0b411749a277e7d297d39f038f62a3a51625dd6ffe5a71795f2dcb1209"
+}

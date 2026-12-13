@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {"role": "system", "content": "This is a synthetic template fixture. Use only facts given in this conversation."},
+    {"role": "user", "content": "Remember the phrase copper lantern."},
+    {"role": "assistant", "content": "<think>Retain the supplied phrase for this fixture.</think>Stored."},
+    {"role": "system", "content": "This later system row must remain present in the rendered prompt."},
+    {"role": "user", "content": "Add 17 and 25 using the fixture tool."},
+    {"role": "assistant", "content": "", "tool_calls": [{"id": "fixture_add_1", "type": "function", "function": {"name": "fixture_add", "arguments": {"a": 17, "b": 25}}}]},
+    {"role": "tool", "tool_call_id": "fixture_add_1", "content": "{\"sum\":42}"},
+    {"role": "user", "content": "Return the remembered phrase and the sum."}
+  ],
+  "tools": [{"type": "function", "function": {"name": "fixture_add", "description": "Synthetic addition fixture; never execute a real action.", "parameters": {"type": "object", "properties": {"a": {"type": "integer"}, "b": {"type": "integer"}}, "required": ["a", "b"]}}}],
+  "bos_token": "",
+  "eos_token": "<|im_end|>",
+  "add_generation_prompt": true,
+  "enable_thinking": false,
+  "andrew_append_tools": true
+}

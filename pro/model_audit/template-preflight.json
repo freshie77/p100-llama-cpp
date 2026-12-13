@@ -1,0 +1,21 @@
+{
+  "binary_execution": false,
+  "files": {
+    "compare_native_templates.py": {
+      "bytes": 2566,
+      "sha256": "64272626e73746b7a8759c25358665761b39763bc0b9a7f4dc669bcb1b3cad49"
+    },
+    "template_checks.py": {
+      "bytes": 7971,
+      "sha256": "a4449ff4bb29fc323648c5dffd8da315fa6e0f2cd47ec674b498379fd8f0ea9e"
+    },
+    "template_qualification.py": {
+      "bytes": 8174,
+      "sha256": "ff6b38877cdef2ebfb30628e916e9a822ffc1d4a891b9be1eb21d0ddaf5baf98"
+    }
+  },
+  "gpu_or_http_actions": false,
+  "schema": "pro.template-preflight.v1",
+  "syntax_only": true,
+  "time_utc": "2026-12-13T21:53:38.764682+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "benchmark_complete": true,
+  "benchmark_exit": 0,
+  "evidence_scope": "private-replay metadata only",
+  "exclusions": [
+    "All private input files, generated content, raw measurements, server logs and state material"
+  ],
+  "files": {
+    "private-replay-method.json": {
+      "bytes": 1558,
+      "sha256": "f48abb49c84d33b11e88a6a08579431451c15beb7fa8095d2aa9dd1cdf8e8292",
+      "source": "results/replay-manifest.json",
+      "source_sha256": "43414c8191b32e0008f1b5c46652145b1e98add5475515304934c47b53728c1f",
+      "transformation": "Method/hash metadata only; request envelopes and payloads excluded"
+    },
+    "public-structural-review.json": {
+      "bytes": 5466,
+      "sha256": "5077342b444dcb064d2d14df2cc4b3d7d3c59b4cc28f0df5706673fd97e93bec",
+      "source": "results/public-structural-review.json",
+      "source_sha256": "5077342b444dcb064d2d14df2cc4b3d7d3c59b4cc28f0df5706673fd97e93bec",
+      "transformation": "Exact explicitly approved metadata-only structural review; no private payloads"
+    },
+    "public-summary.json": {
+      "bytes": 7061,
+      "sha256": "88a0d4cecbcbae97d0d94e96259504fa4094f437cbc02c9c1014c6490dc63def",
+      "source": "results/public-summary.json",
+      "source_sha256": "88a0d4cecbcbae97d0d94e96259504fa4094f437cbc02c9c1014c6490dc63def",
+      "transformation": "Explicit metadata field validation; no payload fields allowed"
+    }
+  },
+  "note": "A completed benchmark or verified recovery is not a general acceptance verdict.",
+  "schema": "pro.shareable-evidence.v1",
+  "service_recovery_verified": true,
+  "session": "20261213T221949Z-private-replay"
+}

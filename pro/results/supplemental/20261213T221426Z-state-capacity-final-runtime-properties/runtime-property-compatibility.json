@@ -1,0 +1,344 @@
+{
+  "created_at_utc": "2026-12-13T22:23:24.693766+00:00",
+  "inputs_sha256": {
+    "functional-check.json": "bb881de340697a2eefdd7f26fe10c17825c1ec882214ccf0789235619fb39342",
+    "native-template-comparison.json": "7b4a8c75d0fd00f85ff8d3792d910072bb9cceb8627cf758b18e1cb89ea3c1a9",
+    "recovery.json": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93",
+    "results/00-baseline-qualify/complete.json": "3783b96b90740072f18cd74f3fe453c74c799cca25c75dbdff610876e6a3cb04",
+    "results/00-baseline-qualify/launch.json": "456480b14c1094cea36847586ec70283420570920c6b6d366961a50073ce28b4",
+    "results/00-baseline-qualify/mapped-libraries.json": "4ccb6957905c2cbc1a91923d1d1de7f930d89f0a61ab1ff40e727726a90f2d2c",
+    "results/00-baseline-qualify/measurements.jsonl": "2c5b560b1f30d057b45b3ec4ae5306ee5e7353ec262690f67ac1fcb7a7f86798",
+    "results/00-baseline-qualify/props.json": "8cbc043c267a9147a6acd10acee524ce94ac1ed6befb1b21f6640ffd1ab28cd4",
+    "results/00-baseline-qualify/slots-after.json": "ad3807eaeae5ee8fd43d7444d0f638ee620aa8443afe5903e0f4fdf743f91911",
+    "results/00-baseline-qualify/slots-before.json": "cf2036cd093421159616f8cad5167c0d807a73ce79a75edfeaa81687b1392b68",
+    "results/00-baseline-qualify/template-check/append-false-object-ids.json": "a301d6e3445bee2c410468d32eb35598179f38c5959322ac201f576183a04284",
+    "results/00-baseline-qualify/template-check/append-false-object.txt": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+    "results/00-baseline-qualify/template-check/append-false-string-ids.json": "a301d6e3445bee2c410468d32eb35598179f38c5959322ac201f576183a04284",
+    "results/00-baseline-qualify/template-check/append-false-string.txt": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+    "results/00-baseline-qualify/template-check/append-true-object-ids.json": "d7dfaac7e6eaeb5ec9296e2d9cb3a0af2043d419a4878453604932748ac692e0",
+    "results/00-baseline-qualify/template-check/append-true-object.txt": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+    "results/00-baseline-qualify/template-check/append-true-string-ids.json": "d7dfaac7e6eaeb5ec9296e2d9cb3a0af2043d419a4878453604932748ac692e0",
+    "results/00-baseline-qualify/template-check/append-true-string.txt": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+    "results/00-baseline-qualify/template-check/result.json": "e6f0674b51215ae5cc571f7e890e5273b3eeb384d028fe018ea929355c1dcf4c",
+    "results/00-candidate-qualify/complete.json": "2bcc2df67c2e9b4d90a8f6de397dbb03617f3529a7468fb804d77c7a78479a16",
+    "results/00-candidate-qualify/launch.json": "8c236b26bc92b3d06d67239f15d542cee40299e122ec5abf18088a31021d98cc",
+    "results/00-candidate-qualify/mapped-libraries.json": "4f83e17d18b92fe33f4f139f809dac8a5034715591508d9502e97af1eedaf627",
+    "results/00-candidate-qualify/measurements.jsonl": "5c6a805f8223e6ff0816823ed85cbaf31a2ac2f26649c9eef41a2cd6eaf8ad68",
+    "results/00-candidate-qualify/native-build-identity.json": "82e1b2dab4f96d113b2225e539c38eb756b74b347351dec32d2e31c67054be4f",
+    "results/00-candidate-qualify/props.json": "02078248d48feae4c7fbf2c9da17f06d4ceb9fdac5baa9ce9c9768793a90fde7",
+    "results/00-candidate-qualify/slots-after.json": "333cb30096fc55833f2ef1b90bc7c324c8d6d4efdd153d40e0a026d150973f01",
+    "results/00-candidate-qualify/slots-before.json": "cf2036cd093421159616f8cad5167c0d807a73ce79a75edfeaa81687b1392b68",
+    "results/00-candidate-qualify/template-check/append-false-object-ids.json": "a301d6e3445bee2c410468d32eb35598179f38c5959322ac201f576183a04284",
+    "results/00-candidate-qualify/template-check/append-false-object.txt": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+    "results/00-candidate-qualify/template-check/append-false-string-ids.json": "a301d6e3445bee2c410468d32eb35598179f38c5959322ac201f576183a04284",
+    "results/00-candidate-qualify/template-check/append-false-string.txt": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+    "results/00-candidate-qualify/template-check/append-true-object-ids.json": "d7dfaac7e6eaeb5ec9296e2d9cb3a0af2043d419a4878453604932748ac692e0",
+    "results/00-candidate-qualify/template-check/append-true-object.txt": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+    "results/00-candidate-qualify/template-check/append-true-string-ids.json": "d7dfaac7e6eaeb5ec9296e2d9cb3a0af2043d419a4878453604932748ac692e0",
+    "results/00-candidate-qualify/template-check/append-true-string.txt": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+    "results/00-candidate-qualify/template-check/result.json": "e6f0674b51215ae5cc571f7e890e5273b3eeb384d028fe018ea929355c1dcf4c",
+    "results/candidate-build-manifest.json": "8d6f542ae86c2090e6c2c6bd1915c08eb95846363d7c38ce89a050bca89dc256",
+    "results/candidate-native-build-manifest.json": "cc2c94c251f26cd9d7fc12abccac8d224a43bdb19a86b37e21050b46e65ded6f",
+    "results/complete.json": "1922918d1e6e9b06727ddfb4f61f931f410ce8804887e3e4fab69c0933cce2d1",
+    "state.json": "eed7ff7ea9c286252fa88a245c3b9ddba0137db8669144f94a5e810393ed5784"
+  },
+  "kind": "posthoc-recorded-native-runtime-property-compatibility",
+  "limitations": [
+    "This is an observed private native-server property and qualification comparison, not an active broker request, logical-slot adoption, publication, or permanent integration.",
+    "The recorded reversed-physical-slot qualification tests native priority; it does not exercise a live broker primary_slot flip.",
+    "Vision support and projector configuration are exposed and equal; these text/template checks do not qualify image or audio inference.",
+    "The 18 rows per arm include ordinary requests and six explicit acceptance checks; they are not 18 independent randomized trials.",
+    "Source and property consistency do not establish an additional performance result or relabel the earlier 67becc5 measurements.",
+    "Separate component and private replay investigations are outside this receipt."
+  ],
+  "native_build_identity": {
+    "actual": "1b474faeb5810a7f5ee082b49bf802c7b4a94452357735c2095b8b7dfd9e4145",
+    "build_receipt_source_commit": "73d14323540f425d84cc4fecbc9673212c985a79",
+    "candidate_context_sha256": "1b474faeb5810a7f5ee082b49bf802c7b4a94452357735c2095b8b7dfd9e4145",
+    "candidate_executable_sha256": "754b0ad5772e5eca3a482f22ff135506fc2d1894b06028e8d55483da21325564",
+    "expected": "1b474faeb5810a7f5ee082b49bf802c7b4a94452357735c2095b8b7dfd9e4145",
+    "manifest_sha256": "cc2c94c251f26cd9d7fc12abccac8d224a43bdb19a86b37e21050b46e65ded6f",
+    "manifest_source_commit": "73d14323540f425d84cc4fecbc9673212c985a79",
+    "mapped_candidate_libraries_match_manifest": {
+      "bin/libggml-base.so.0.22.0": true,
+      "bin/libggml-cpu.so.0.22.0": true,
+      "bin/libggml-cuda.so.0.22.0": true,
+      "bin/libggml.so.0.22.0": true,
+      "bin/libllama-common.so.0.3.0": true,
+      "bin/libllama-server-impl.so": true,
+      "bin/libllama.so.0.3.0": true,
+      "bin/libmtmd.so.0.3.0": true
+    },
+    "ok": true,
+    "reference_context_sha256": "c8a8ce8b4f2a3d76a7f43021a594e16114bca2c0e0520ed0bddf3cdb65e4d709"
+  },
+  "native_template_comparison": {
+    "case_count": 4,
+    "cases": {
+      "append-false-object": {
+        "rendered_bytes_equal": true,
+        "rendered_prompt_sha256": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+        "token_id_arrays_equal": true
+      },
+      "append-false-string": {
+        "rendered_bytes_equal": true,
+        "rendered_prompt_sha256": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+        "token_id_arrays_equal": true
+      },
+      "append-true-object": {
+        "rendered_bytes_equal": true,
+        "rendered_prompt_sha256": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+        "token_id_arrays_equal": true
+      },
+      "append-true-string": {
+        "rendered_bytes_equal": true,
+        "rendered_prompt_sha256": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+        "token_id_arrays_equal": true
+      }
+    },
+    "ok": true
+  },
+  "ok": true,
+  "property_comparison": {
+    "all_property_differences": [
+      {
+        "candidate": "b50-73d1432",
+        "candidate_present": true,
+        "path": "/build_info",
+        "reference": "b48-e9fcc42",
+        "reference_present": true
+      },
+      {
+        "candidate": "1b474faeb5810a7f5ee082b49bf802c7b4a94452357735c2095b8b7dfd9e4145",
+        "candidate_present": true,
+        "path": "/inference_backend_revision",
+        "reference": "c8a8ce8b4f2a3d76a7f43021a594e16114bca2c0e0520ed0bddf3cdb65e4d709",
+        "reference_present": true
+      },
+      {
+        "candidate": 1000,
+        "candidate_present": true,
+        "path": "/inference_state_configuration/background_prefill_slice_ms",
+        "reference": null,
+        "reference_present": false
+      },
+      {
+        "candidate": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221426Z-state-capacity-final/results/00-candidate-qualify/states/",
+        "candidate_present": true,
+        "path": "/inference_state_configuration/slot_save_path",
+        "reference": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221426Z-state-capacity-final/results/00-baseline-qualify/states/",
+        "reference_present": true
+      },
+      {
+        "candidate": "534260536806",
+        "candidate_present": true,
+        "path": "/inference_state_instance",
+        "reference": "534135594699",
+        "reference_present": true
+      },
+      {
+        "candidate": "<__media_H8zuEnTOS0lZEDAHgwLsfEYRra7PzmD8__>",
+        "candidate_present": true,
+        "path": "/media_marker",
+        "reference": "<__media_rbHiCAxvTTU3k0P6vwFTa1T6EhjtPFqY__>",
+        "reference_present": true
+      }
+    ],
+    "all_remaining_static_properties_equal": true,
+    "chat_template_sha256": "d7e7061f8bf3c5bbf234a04488fb99b95980fc7165ef2bc9c906110132148c0b",
+    "common_state_configuration": {
+      "batch": 4096,
+      "cache_type_k": "f16",
+      "cache_type_v": "f16",
+      "checkpoint_min_step": 8192,
+      "checkpoints": 0,
+      "cognitive_scheduler": true,
+      "context_per_slot": 65536,
+      "kv_unified": false,
+      "microbatch": 2048,
+      "parallel": 2,
+      "vision_projector": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf",
+      "vision_projector_on_gpu": true
+    },
+    "declared_configuration_differences": [
+      {
+        "candidate": 1000,
+        "candidate_present": true,
+        "path": "/background_prefill_slice_ms",
+        "reference": null,
+        "reference_present": false
+      },
+      {
+        "candidate": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221426Z-state-capacity-final/results/00-candidate-qualify/states/",
+        "candidate_present": true,
+        "path": "/slot_save_path",
+        "reference": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221426Z-state-capacity-final/results/00-baseline-qualify/states/",
+        "reference_present": true
+      }
+    ],
+    "default_generation_settings_equal": true,
+    "exact_feature_map": {
+      "bounded_maintenance": 1,
+      "deadline_weighted_batching": 1,
+      "exact_cached_append": 1,
+      "full_hybrid_rewind_state": 1,
+      "isolated_numeric_sanitize": 1,
+      "numerical_readiness_validation": 1,
+      "numerically_safe_recurrent_reset": 1,
+      "resident_prompt_protocol": 1,
+      "sanitized_state_restore": 1
+    },
+    "feature_count": 9,
+    "initial_slots_exactly_equal": true,
+    "modalities": {
+      "audio": false,
+      "video": true,
+      "vision": true
+    },
+    "model_alias": "andrew-pro-benchmark",
+    "model_ftype": "Q4_K - Medium",
+    "model_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+    "optional_scheduler_feature_absent": true,
+    "process_metadata_explanation": {
+      "build_info": "Actual source build identifier differs between original and candidate.",
+      "inference_backend_revision": "Each value equals its own committed server-context source hash; candidate also matches its native manifest.",
+      "inference_state_instance": "Both sources construct a process instance string from ggml_time_us().",
+      "media_marker": "The unchanged server-common.cpp generates a startup-local random marker unless LLAMA_MEDIA_MARKER is explicitly set. Both observed values have its generated form."
+    },
+    "required_rolling_features_present": true,
+    "slot_configuration_before_and_after": [
+      {
+        "id": 0,
+        "n_ctx": 65536,
+        "retained_recurrent_checkpoints": 0
+      },
+      {
+        "id": 1,
+        "n_ctx": 65536,
+        "retained_recurrent_checkpoints": 0
+      }
+    ],
+    "unexpected_differences": []
+  },
+  "qualification": {
+    "baseline": {
+      "acceptance_checks": {
+        "capacity-recovery": true,
+        "capacity-rejection": true,
+        "explicit-pause-resume": true,
+        "hybrid-state-roundtrip": true,
+        "qualification-complete": true,
+        "reverse-slot-priority": true
+      },
+      "cases": [
+        "qualification-config",
+        "state-seed",
+        "state-followup",
+        "state-distractor",
+        "state-replayed",
+        "hybrid-state-roundtrip",
+        "while-paused",
+        "pause-background",
+        "pause-reference",
+        "explicit-pause-resume",
+        "capacity-rejection",
+        "after-capacity-rejection",
+        "capacity-recovery",
+        "near-capacity",
+        "qualification-complete",
+        "reverse-foreground",
+        "reverse-compaction",
+        "reverse-slot-priority"
+      ],
+      "explicit_acceptance_check_count": 6,
+      "phase_complete": true,
+      "row_count": 18
+    },
+    "candidate": {
+      "acceptance_checks": {
+        "capacity-recovery": true,
+        "capacity-rejection": true,
+        "explicit-pause-resume": true,
+        "hybrid-state-roundtrip": true,
+        "qualification-complete": true,
+        "reverse-slot-priority": true
+      },
+      "cases": [
+        "qualification-config",
+        "state-seed",
+        "state-followup",
+        "state-distractor",
+        "state-replayed",
+        "hybrid-state-roundtrip",
+        "while-paused",
+        "pause-background",
+        "pause-reference",
+        "explicit-pause-resume",
+        "capacity-rejection",
+        "after-capacity-rejection",
+        "capacity-recovery",
+        "near-capacity",
+        "qualification-complete",
+        "reverse-foreground",
+        "reverse-compaction",
+        "reverse-slot-priority"
+      ],
+      "explicit_acceptance_check_count": 6,
+      "phase_complete": true,
+      "row_count": 18
+    }
+  },
+  "recovery": {
+    "benchmark_exit": 0,
+    "errors": [],
+    "native_two_turn_functional_check": true,
+    "needs_recovery": false,
+    "recovery_verified": true,
+    "service_restored": true
+  },
+  "schema": 1,
+  "scope": "Read-only comparison of previously captured private original/candidate native server receipts. No server, GPU, service, or active Runtime request was made by this analysis.",
+  "session": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221426Z-state-capacity-final",
+  "source_audit": {
+    "checkout_head_at_audit": "73d14323540f425d84cc4fecbc9673212c985a79",
+    "committed_delta_matches_expected_paths": true,
+    "current_engine_delta_files_sha256": {
+      "llama.cpp/ggml/src/ggml-cuda/mmvf-gp100-bf16-head.cuh": "3d52787f1b165de4b694eb686cf233e34ba0a7d89e017193bf44e6d825b79635",
+      "llama.cpp/ggml/src/ggml-cuda/mmvf.cu": "603d5665f7ca738451deb5e643749d229bc9e3cfebd5e4afb20362c6474cbcd9",
+      "llama.cpp/tools/server/cognitive-prefill-budget.h": "5464052cc835d02abb02fecfa2b27c445572a85236c2068da1512210a65f349e",
+      "llama.cpp/tools/server/server-common.h": "a678c8b1ce549015ca8ca4d3560fe7d14e4124056108be758f803481f2ab54f2",
+      "llama.cpp/tools/server/server-context.cpp": "1b474faeb5810a7f5ee082b49bf802c7b4a94452357735c2095b8b7dfd9e4145"
+    },
+    "deployed_runtime_sources_sha256": {
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/andrew-deploy/cognitive-broker/andrew-a4966b9191bf-32c07ea9d13d24dc/roles/runtime/andrew_runtime/cognitive_inference_service.py": "12240241d83d08ed98014c9daca1485d8f1c8912ea3ef165769243a808f4cfae",
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/andrew-deploy/cognitive-broker/andrew-a4966b9191bf-32c07ea9d13d24dc/roles/runtime/andrew_runtime/inference_backend_topology.py": "10884be86641a5460eadbb348f644514429c4363da8b2cdb9bfecace1607d0ee",
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/andrew-deploy/cognitive-broker/andrew-a4966b9191bf-32c07ea9d13d24dc/roles/runtime/andrew_runtime/inference_native_transport.py": "17d1986c89e973fc078c66ec6e2ad9c9b34169b35395a862ce53499bd86f1cc4",
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/andrew-deploy/cognitive-broker/andrew-a4966b9191bf-32c07ea9d13d24dc/roles/runtime/andrew_runtime/inference_rolling.py": "a57fa27a082a22ac92a6cc268cc75e5e5a340a311160538ab5174f70e041c714"
+    },
+    "engine_tree": "a9a51d80d1be3739f9c286c3a09e03846f8bc3cf",
+    "expected_engine_delta_paths": [
+      "llama.cpp/ggml/src/ggml-cuda/mmvf-gp100-bf16-head.cuh",
+      "llama.cpp/ggml/src/ggml-cuda/mmvf.cu",
+      "llama.cpp/tools/server/cognitive-prefill-budget.h",
+      "llama.cpp/tools/server/server-common.h",
+      "llama.cpp/tools/server/server-context.cpp"
+    ],
+    "expected_test_delta_paths": [
+      "pro/tests/scheduler-media-test.cpp",
+      "pro/tests/scheduler-prefill-test.cpp"
+    ],
+    "head_engine_tree_equals_qualified": true,
+    "measured_to_final_change": "Only bounded_background_prefill is removed from the shared feature map; inference arithmetic and scheduling are unchanged.",
+    "measured_to_final_diff_sha256": "7c809fc4a10269081cc7231e72bb1ce12c060b78a94991d63f918e35eefc2891",
+    "performance_commit": "67becc5183402f8465ca5b5b0dfa8726f73a401d",
+    "qualified_engine_commit": "73d14323540f425d84cc4fecbc9673212c985a79",
+    "reference_commit": "e9fcc42115953704eefab56485ca46c520660604",
+    "unchanged_random_marker_source": {
+      "path": "llama.cpp/tools/server/server-common.cpp",
+      "same_bytes_at_reference_and_candidate": true,
+      "sha256": "621ca31367cad8571fb99449eed95e33812a1d78f6554b1e4fd76bc79d01e8d7"
+    },
+    "untracked_engine_files": [],
+    "working_engine_tree_clean": true
+  }
+}

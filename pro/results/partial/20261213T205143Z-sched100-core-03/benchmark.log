@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/benchmark.py", line 262, in <module>
+    main()
+  File "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/benchmark.py", line 255, in main
+    run_one(args, protocol, label, block, args.mode, args.slice_ms, extra)
+  File "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/benchmark.py", line 99, in run_one
+    probe.bind(("127.0.0.1", args.port))
+OSError: [Errno 98] Address already in use

@@ -1,0 +1,48 @@
+{
+  "exclusions": [
+    "Raw generated conversation text, opaque snapshots and native state",
+    "All unlisted source files and private conversational payloads"
+  ],
+  "files": {
+    "cancel-request.json": {
+      "bytes": 394,
+      "sha256": "050dfa6b996d4b34eb76902f9b354a7034a8951e487b5c68151f8ab16f0f2870",
+      "source": "cancel-request.json",
+      "source_sha256": "8c50f2db50c83f400e26661bca18c1992c392f7189b9ac189fabb84ab1ed48a8",
+      "transformation": "Cancellation/process metadata; original command represented by hash"
+    },
+    "lock-ready.json": {
+      "bytes": 217,
+      "sha256": "c095b00ede3ed4f3e3b0c62e4847d44fef190b8f8497f0842e3daa007ff4ed15",
+      "source": "ready.json",
+      "source_sha256": "256a24ee87aa1df3d44ac55632bac118068599e4f8af461220538729e1f06912",
+      "transformation": "Bounded lock-holder timing/process metadata"
+    },
+    "lock-released.json": {
+      "bytes": 42,
+      "sha256": "51ba972f3af5d9a871d7d3946da6d2f1218e58cd1c14f0dfce17ee6cfb1f97fa",
+      "source": "released.json",
+      "source_sha256": "eff3d93b62cfa833be456bc39d09f0de792a4d99cb106c23236f0ae525facb31",
+      "transformation": "Lock-release timestamp only"
+    },
+    "verification.json": {
+      "bytes": 545,
+      "sha256": "58ac6c3fb6b68af2a44ed489e2110a0b71349f1c043a99ec848002ef8b3b33a9",
+      "source": "verified.json",
+      "source_sha256": "17060460c261466c48ec1f00ae856fc80fae5d09e48e1cea831c90620c1f1729",
+      "transformation": "Status/process/timing metadata only"
+    }
+  },
+  "kind": "cancel-while-waiting-for-shared-lock",
+  "name": "20261213T221300Z-supervisor-queued-cancel",
+  "outcome": {
+    "no_session_state_after_lock_release": true,
+    "note": "No production stop or inference was needed for this queued-lock test.",
+    "original_production_pid_preserved": 4139510,
+    "original_production_service_active": true,
+    "queued_guard_cancelled_without_acquiring_lease": true
+  },
+  "performance_benchmark": false,
+  "schema": "pro.supervision-evidence.v1",
+  "test_passed": true
+}

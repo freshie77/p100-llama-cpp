@@ -1,0 +1,60 @@
+{
+  "binary_sha256": "eac0fb59f2e434d878f7eec8c7942966d4f576c8104de71adaa3300d57d658df",
+  "command": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/build/bin/test-recurrent-state-rollback",
+    "-m",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+    "-ngl",
+    "all",
+    "--device",
+    "CUDA0",
+    "--split-mode",
+    "none",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "--seed",
+    "42",
+    "-t",
+    "8",
+    "-tb",
+    "8",
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-b",
+    "64",
+    "-ub",
+    "32",
+    "-n",
+    "1"
+  ],
+  "cwd": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221815Z-state-components/results/baseline-rollback",
+  "environment": {
+    "CUDA_CACHE_DISABLE": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab",
+    "GGML_CUDA_ALLREDUCE": "internal",
+    "LD_LIBRARY_PATH": "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin:/home/j/.local/lib/foundry-p100/nccl-2.26.2:/usr/local/cuda-12.9/targets/x86_64-linux/lib"
+  },
+  "library_variant": "baseline",
+  "model_prior_audit_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+  "model_stat": {
+    "mtime_ns": 1788227967867661161,
+    "size": 6828993824
+  },
+  "same_test_executable_for_both_library_variants": true,
+  "scope": "Bounded hybrid rollback/full+partial checkpoint and multi-sequence replay logits. Several simultaneous contexts make 131072 unsafe; internal multi-seq fixture uses c256/np2/ub16.",
+  "source": {
+    "baseline_commit": "e9fcc42115953704eefab56485ca46c520660604",
+    "baseline_source_identical": true,
+    "sha256": "66680ea4c236f1f594e16ce6ec8d5d37cfa448c263883102807f61978a5d5bb5",
+    "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/llama.cpp/tests/test-recurrent-state-rollback.cpp"
+  },
+  "timeout_seconds": 180
+}

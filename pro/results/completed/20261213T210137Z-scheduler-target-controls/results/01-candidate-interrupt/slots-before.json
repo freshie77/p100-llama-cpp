@@ -1,0 +1,32 @@
+[
+  {
+    "external_paused": false,
+    "id": 0,
+    "inference_paused": false,
+    "is_processing": false,
+    "n_ctx": 65536,
+    "retained_recurrent_checkpoints": 0,
+    "scheduler_paused": false,
+    "scheduler_resumptions": 0,
+    "scheduler_suspensions": 0,
+    "scheduling_paused_admission_us": 0,
+    "scheduling_paused_generation_us": 0,
+    "scheduling_paused_prompt_us": 0,
+    "speculative": false
+  },
+  {
+    "external_paused": false,
+    "id": 1,
+    "inference_paused": false,
+    "is_processing": false,
+    "n_ctx": 65536,
+    "retained_recurrent_checkpoints": 0,
+    "scheduler_paused": false,
+    "scheduler_resumptions": 0,
+    "scheduler_suspensions": 0,
+    "scheduling_paused_admission_us": 0,
+    "scheduling_paused_generation_us": 0,
+    "scheduling_paused_prompt_us": 0,
+    "speculative": false
+  }
+]

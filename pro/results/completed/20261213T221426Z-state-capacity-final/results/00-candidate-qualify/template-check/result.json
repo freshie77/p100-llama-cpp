@@ -1,0 +1,95 @@
+{
+  "checker_sha256": "a4449ff4bb29fc323648c5dffd8da315fa6e0f2cd47ec674b498379fd8f0ea9e",
+  "complete": true,
+  "fixture_sha256": "38df5e4c3591759ca681dad15368d9c9b7779072cfd99b05c56feadf6dcaa8cd",
+  "ok": true,
+  "records": [
+    {
+      "case": "append-true",
+      "cpu_reference": null,
+      "object_string_prompt_equal": true,
+      "object_string_token_ids_equal": true,
+      "ok": true,
+      "prompt_bytes": 788,
+      "prompt_sha256": "c1e6a1f5964cd9f60a98dc9313e7acfff8ad5b071215a5e25d0155dbf57e90f3",
+      "rendering_checks": {
+        "object": {
+          "argument_a": true,
+          "argument_b": true,
+          "closed_generation_thinking_prefix": true,
+          "final_user_query": true,
+          "first_system_content_once": true,
+          "function_call_once": true,
+          "historical_reasoning_retained": true,
+          "later_system_row_once": true,
+          "message_order": true,
+          "original_first_system_boundary": true,
+          "tool_definition_presence": true,
+          "tool_result": true,
+          "tools_header_count": true
+        },
+        "string": {
+          "argument_a": true,
+          "argument_b": true,
+          "closed_generation_thinking_prefix": true,
+          "final_user_query": true,
+          "first_system_content_once": true,
+          "function_call_once": true,
+          "historical_reasoning_retained": true,
+          "later_system_row_once": true,
+          "message_order": true,
+          "original_first_system_boundary": true,
+          "tool_definition_presence": true,
+          "tool_result": true,
+          "tools_header_count": true
+        }
+      },
+      "token_count": 169,
+      "token_ids_sha256": "1dd6153443f05996382f3b226dfb47296c6da214e4534bee5ad09357c589e784"
+    },
+    {
+      "case": "append-false",
+      "cpu_reference": null,
+      "object_string_prompt_equal": true,
+      "object_string_token_ids_equal": true,
+      "ok": true,
+      "prompt_bytes": 1936,
+      "prompt_sha256": "6a8ff825c74d6d7e98625ab2be64248b390a5dc245db8a4b4c5fcb8865737388",
+      "rendering_checks": {
+        "object": {
+          "argument_a": true,
+          "argument_b": true,
+          "closed_generation_thinking_prefix": true,
+          "final_user_query": true,
+          "first_system_content_once": true,
+          "function_call_once": true,
+          "historical_reasoning_retained": true,
+          "later_system_row_once": true,
+          "message_order": true,
+          "tool_definition_presence": true,
+          "tool_result": true,
+          "tools_header_count": true
+        },
+        "string": {
+          "argument_a": true,
+          "argument_b": true,
+          "closed_generation_thinking_prefix": true,
+          "final_user_query": true,
+          "first_system_content_once": true,
+          "function_call_once": true,
+          "historical_reasoning_retained": true,
+          "later_system_row_once": true,
+          "message_order": true,
+          "tool_definition_presence": true,
+          "tool_result": true,
+          "tools_header_count": true
+        }
+      },
+      "token_count": 439,
+      "token_ids_sha256": "0a99de96f49b475dbb1f789b232d4fd909c103caa6908e2d0b03b7bffcb55a02"
+    }
+  ],
+  "scope": "Formatting and tokenization only; no inference, image processing, tool execution or Runtime writes.",
+  "template_sha256": "d7e7061f8bf3c5bbf234a04488fb99b95980fc7165ef2bc9c906110132148c0b",
+  "timing_note": "Invoke after measured requests to preserve the shared cold/warm workload definition."
+}

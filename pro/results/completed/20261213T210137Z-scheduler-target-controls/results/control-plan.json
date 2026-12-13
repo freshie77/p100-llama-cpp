@@ -1,0 +1,26 @@
+{
+  "note": "Original production baseline brackets each target sweep; output-head flag remains off.",
+  "plan": [
+    [
+      "baseline",
+      0
+    ],
+    [
+      "candidate",
+      1000.0
+    ],
+    [
+      "candidate",
+      500.0
+    ],
+    [
+      "candidate",
+      250.0
+    ],
+    [
+      "baseline",
+      0
+    ]
+  ],
+  "reps": 3
+}

@@ -1,0 +1,9 @@
+{
+  "corpus_sha256": "0c296399a238c2ef778d55ddcf08ed134f07749deec7752ac7b3b3e5028c0a4b",
+  "model": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+  "production": "/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin/llama-server",
+  "production_sha256": "df6e4cf169a64f13b5bcc3ef5f61d379182d6382bfa5220418a8e3debf80cd82",
+  "protocol_sha256": "5dffbac97f3cb17f3d8bb1fc4092d7b0a6dabec906f64a5d6ab22a648bd36742",
+  "shared": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-shared-20261213",
+  "template_sha256": "d7e7061f8bf3c5bbf234a04488fb99b95980fc7165ef2bc9c906110132148c0b"
+}

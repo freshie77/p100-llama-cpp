@@ -1,0 +1,13 @@
+{
+  "case": "save-load",
+  "cuda_library_mapped": true,
+  "full_model_offload_observed": true,
+  "missing_markers": [],
+  "ok": true,
+  "recognized_native_failure": false,
+  "required_markers_present": true,
+  "returncode": 0,
+  "scope": "Sequential contexts at production total allocation; disk state replay, host/device sequence migration, and sequence-removal isolation. Short populated prefix, not full 64K utilization.",
+  "skipped": false,
+  "variant": "baseline"
+}

@@ -1,0 +1,39 @@
+0.02.064.838 W DEPRECATED: argument '--flash-attn' specified multiple times, use comma-separated values instead (only last value will be used)
+0.02.064.846 W DEPRECATED: argument '--ubatch-size' specified multiple times, use comma-separated values instead (only last value will be used)
+0.02.076.484 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.076.788 I srv          init: The UI is disabled
+0.02.076.793 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.02.076.925 W srv  llama_server: -----------------
+0.02.076.929 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.02.076.929 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.02.076.930 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.02.076.931 W srv  llama_server: -----------------
+0.02.078.465 I srv    load_model: loading model '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf'
+0.04.368.135 I cmn          init: llama threadpool init, n_threads = 32
+0.04.859.723 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 4657.81 MiB on device 0: cudaMalloc failed: out of memory
+0.04.859.733 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 4884066560
+0.04.859.814 I srv    load_model: loaded multimodal model, '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf'
+0.04.896.351 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 65536, kv_unified = 'false'
+0.04.902.868 I srv  llama_server: model loaded
+0.04.902.895 I srv  llama_server: listening on http://127.0.0.1:18994
+0.05.252.702 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.05.252.837 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.05.252.841 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.08.320.677 I slot print_timing: id  0 | task 1 | prompt processing, n_tokens =   1664, progress = 0.95, t =   3.07 s / 542.41 tokens per second
+0.09.330.799 I slot print_timing: id  0 | task 1 | prompt eval time =    3499.54 ms /  1746 tokens (    2.00 ms per token,   498.92 tokens per second)
+0.09.330.803 I slot print_timing: id  0 | task 1 |        eval time =     578.37 ms /    28 tokens (   21.42 ms per token,    46.68 tokens per second)
+0.09.330.805 I slot print_timing: id  0 | task 1 |       total time =    4077.91 ms /  1774 tokens
+0.09.330.821 I slot print_timing: id  0 | task 1 |    graphs reused =         32
+0.09.330.930 I slot      release: id  0 | task 1 | stop processing: n_tokens = 1773, truncated = 0
+0.09.330.939 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.09.340.809 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.09.340.898 I slot launch_slot_: id  0 | task 43 | processing task, is_child = 0
+0.09.340.903 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.12.387.036 I slot print_timing: id  0 | task 43 | prompt processing, n_tokens =   1664, progress = 0.95, t =   3.05 s / 546.27 tokens per second
+0.13.317.872 I slot print_timing: id  0 | task 43 | prompt eval time =    3477.94 ms /  1746 tokens (    1.99 ms per token,   502.02 tokens per second)
+0.13.317.877 I slot print_timing: id  0 | task 43 |        eval time =     498.99 ms /    25 tokens (   20.79 ms per token,    48.10 tokens per second)
+0.13.317.878 I slot print_timing: id  0 | task 43 |       total time =    3976.93 ms /  1771 tokens
+0.13.317.880 I slot print_timing: id  0 | task 43 |    graphs reused =         60
+0.13.317.975 I slot      release: id  0 | task 43 | stop processing: n_tokens = 1770, truncated = 0
+0.13.318.002 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.13.321.174 I srv    operator(): operator(): cleaning up before exit...

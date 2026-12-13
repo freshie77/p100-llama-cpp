@@ -1,0 +1,15 @@
+{
+  "common_prompt_list_sha256": "4ce9534fa738bb9dd9067c85a2ee1be062e6004e2b3b25a1b953c576e2246c0e",
+  "consumed_field": "cases[*].prompt",
+  "omitted": "All conversation_state, memory_expectation, participant and other source-container metadata.",
+  "prompts": [
+    "What is one small habit that makes a shared workspace easier for everyone?",
+    "How would you make that habit easy to remember during a busy week?",
+    "Why were you named Andrew?",
+    "What happened when Joshua and Dave spent about a week troubleshooting the Dell R620?",
+    "How did Joshua start Offer Atlas?"
+  ],
+  "schema": "pro.used-native-prompts.v1",
+  "scope": "Exact strings consumed by the shared native benchmark. Historical questions receive no Runtime memory foundation; generated responses are not factual claims about those histories.",
+  "source_file_sha256": "0c296399a238c2ef778d55ddcf08ed134f07749deec7752ac7b3b3e5028c0a4b"
+}

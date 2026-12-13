@@ -1,0 +1,12 @@
+{
+  "cache_restoration": "Opaque snapshots preserved. No automatic production SLOT_RESTORE: API has no atomic admission/restore guard. Existing Runtime/native-instance recovery remains responsible.",
+  "needs_recovery": false,
+  "performance_benchmark": false,
+  "recovered_at_unix": 1797199868.7276108,
+  "recovery_errors": [],
+  "recovery_mode": "automatic_exec_stop_post",
+  "recovery_verified": true,
+  "service_restored": true,
+  "started_at_unix": 1797199832.8785896,
+  "stop_requested_at_unix": 1797199836.597904
+}

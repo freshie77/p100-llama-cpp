@@ -1,0 +1,29 @@
+{
+  "scope": "Guard review and failure-path tests; no production HTTP, GPU tools, or systemd calls executed by tests.",
+  "guard_sha256": "6e984fa2992bdb8a8d259895257b32dadb42e085dbaa52a2d0f3cf862654684c",
+  "test_sha256": "aa7ad071a8e3e721bb79f8f228cbb7f5e1b377fbd7e147bf40721881c73f098e",
+  "command": "/usr/local/bin/andrew-workload python3 -B pro/model_audit/test_session_guard.py -v",
+  "tests": 12,
+  "passed": 12,
+  "last_elapsed_seconds": 1.013,
+  "real_proc_proof": {
+    "uid": 1000,
+    "unrelated_pgrp": 999999999,
+    "result": []
+  },
+  "real_child_test": "One newly created CPU-only Python sleep process in its own group, with PRO session ownership marker, terminated and reaped.",
+  "reviewed_fixes": [
+    "Inspect /proc stat before executable/environment access; ignore unrelated and zombie processes.",
+    "Refuse foreign group members and unreadable matching ownership.",
+    "Mark service restored immediately after successful start+health, before optional inspection/testing.",
+    "Use non-idle postrestart snapshot so legitimate Runtime work does not invalidate restoration receipt.",
+    "Always reap child handle after exceptional or normal benchmark return.",
+    "Fsync private snapshot and directory, persist receipt, verify hashes, remove only unique own live source snapshot.",
+    "Verify original executable, actual mapped libraries, and current unit/drop-in/ExecStart configuration; ignore only dynamic ExecStart status suffix."
+  ],
+  "no_claims": [
+    "No production session was run by this agent.",
+    "No live cache restoration claimed.",
+    "No inference performance improvement measured by these tests."
+  ]
+}

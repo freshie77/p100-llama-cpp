@@ -1,0 +1,35 @@
+0.02.048.708 W DEPRECATED: argument '--batch-size' specified multiple times, use comma-separated values instead (only last value will be used)
+0.02.048.724 W DEPRECATED: argument '--ubatch-size' specified multiple times, use comma-separated values instead (only last value will be used)
+0.02.075.003 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.075.414 I srv          init: The UI is disabled
+0.02.075.419 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.02.075.627 W srv  llama_server: -----------------
+0.02.075.631 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.02.075.633 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.02.075.634 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.02.075.635 W srv  llama_server: -----------------
+0.02.077.276 I srv    load_model: loading model '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf'
+0.04.402.622 I cmn          init: llama threadpool init, n_threads = 32
+0.04.885.084 I srv    load_model: loaded multimodal model, '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf'
+0.04.921.149 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 65536, kv_unified = 'false'
+0.04.927.409 I srv  llama_server: model loaded
+0.04.927.434 I srv  llama_server: listening on http://127.0.0.1:18994
+0.05.319.976 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.05.320.094 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.05.320.099 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.08.572.805 I slot print_timing: id  0 | task 1 | prompt eval time =    2703.24 ms /  1746 tokens (    1.55 ms per token,   645.89 tokens per second)
+0.08.572.810 I slot print_timing: id  0 | task 1 |        eval time =     549.42 ms /    28 tokens (   20.35 ms per token,    49.14 tokens per second)
+0.08.572.811 I slot print_timing: id  0 | task 1 |       total time =    3252.66 ms /  1774 tokens
+0.08.572.829 I slot print_timing: id  0 | task 1 |    graphs reused =         27
+0.08.572.947 I slot      release: id  0 | task 1 | stop processing: n_tokens = 1773, truncated = 0
+0.08.572.955 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.08.589.627 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.08.589.714 I slot launch_slot_: id  0 | task 33 | processing task, is_child = 0
+0.08.589.723 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.11.728.130 I slot print_timing: id  0 | task 33 | prompt eval time =    2672.14 ms /  1746 tokens (    1.53 ms per token,   653.41 tokens per second)
+0.11.728.135 I slot print_timing: id  0 | task 33 |        eval time =     466.23 ms /    25 tokens (   19.43 ms per token,    51.48 tokens per second)
+0.11.728.152 I slot print_timing: id  0 | task 33 |       total time =    3138.37 ms /  1771 tokens
+0.11.728.154 I slot print_timing: id  0 | task 33 |    graphs reused =         50
+0.11.728.251 I slot      release: id  0 | task 33 | stop processing: n_tokens = 1770, truncated = 0
+0.11.728.268 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.11.731.582 I srv    operator(): operator(): cleaning up before exit...

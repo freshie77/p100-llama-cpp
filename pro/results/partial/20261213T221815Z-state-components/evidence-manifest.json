@@ -1,0 +1,96 @@
+{
+  "benchmark_complete": false,
+  "benchmark_exit": 1,
+  "evidence_scope": "public/synthetic controlled workload",
+  "exclusions": [
+    "Opaque snapshots, all state binaries, unlisted files, symlinks and bytecode"
+  ],
+  "files": {
+    "benchmark.log": {
+      "bytes": 1023,
+      "sha256": "0166cfb85cd2e41572d2a6b3e26b85690d682199d2a66d44c6454ca962f9a215",
+      "source": "benchmark.log",
+      "source_sha256": "0166cfb85cd2e41572d2a6b3e26b85690d682199d2a66d44c6454ca962f9a215"
+    },
+    "functional-check.json": {
+      "bytes": 2082,
+      "sha256": "f667fde70f5afb9c0fd00a20149529d2b727725645165d2961a09779f69c3b47",
+      "source": "functional-check.json",
+      "source_sha256": "4edd9eae3da372aa327f2df800c25e959e6b1d773f7b37e5f8f2f5be66bc4350",
+      "transformation": "Synthetic expected fixture plus hashes/counts; generated content replaced by fingerprint"
+    },
+    "host-after.json": {
+      "bytes": 7657,
+      "sha256": "5b4072e75c4d2236081bee06c2ba79a97f49697f27409b32c2e12888677bbef5",
+      "source": "after.json",
+      "source_sha256": "2c373ac67f793fdc74c75e0c46468f705f7b70fe3d69161da9efcccbc3545698",
+      "transformation": "Host identity/configuration/resources only; argv fingerprinted and slot fields restricted"
+    },
+    "host-before.json": {
+      "bytes": 7779,
+      "sha256": "d13ffe230ce83feb6814e1b15914fa3dc9602fe029c357c2f04ec723060bb77e",
+      "source": "before.json",
+      "source_sha256": "92852d73765bf4c4fc6cbbb07cc99b9a9921f1cc05dfd153d2f5ed1f53b1241f",
+      "transformation": "Host identity/configuration/resources only; argv fingerprinted and slot fields restricted"
+    },
+    "recovery.json": {
+      "bytes": 265,
+      "sha256": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93",
+      "source": "recovery.json",
+      "source_sha256": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93"
+    },
+    "results/baseline-rollback/launch.json": {
+      "bytes": 2166,
+      "sha256": "b22391bc43a974ae15037679cd940e1a28ad399e8a324de8c297dd9352f9a1ba",
+      "source": "results/baseline-rollback/launch.json",
+      "source_sha256": "b22391bc43a974ae15037679cd940e1a28ad399e8a324de8c297dd9352f9a1ba"
+    },
+    "results/baseline-rollback/ldd.txt": {
+      "bytes": 2143,
+      "sha256": "ec473ad644ce594aecd9d1fb46a6aefd686f461417b77ea2ec90a376c9502ecc",
+      "source": "results/baseline-rollback/ldd.txt",
+      "source_sha256": "ec473ad644ce594aecd9d1fb46a6aefd686f461417b77ea2ec90a376c9502ecc"
+    },
+    "results/baseline-rollback/mapped-libraries.json": {
+      "bytes": 1068,
+      "sha256": "a90e4161b75c35faaa9c0393067c2d1e4579893d22a93a7b8d2de488fc1def9b",
+      "source": "results/baseline-rollback/mapped-libraries.json",
+      "source_sha256": "a90e4161b75c35faaa9c0393067c2d1e4579893d22a93a7b8d2de488fc1def9b"
+    },
+    "results/baseline-rollback/process-receipt.json": {
+      "bytes": 83,
+      "sha256": "7b63ec457ee4c4eb07f78197d0eb814e33d98a9cf0d16a229d16d2bb779253d5",
+      "source": "results/baseline-rollback/process-receipt.json",
+      "source_sha256": "7b63ec457ee4c4eb07f78197d0eb814e33d98a9cf0d16a229d16d2bb779253d5"
+    },
+    "results/baseline-rollback/result.json": {
+      "bytes": 575,
+      "sha256": "725f018c8e9e4ee7953edee230c174b6e5319a539fea8062c7a9d3f338062cf5",
+      "source": "results/baseline-rollback/result.json",
+      "source_sha256": "725f018c8e9e4ee7953edee230c174b6e5319a539fea8062c7a9d3f338062cf5"
+    },
+    "results/baseline-rollback/test.log": {
+      "bytes": 148,
+      "sha256": "08f19cf6d867236f7595786e263ce0ea025a74080fad7b507d737146f9754d0f",
+      "source": "results/baseline-rollback/test.log",
+      "source_sha256": "08f19cf6d867236f7595786e263ce0ea025a74080fad7b507d737146f9754d0f"
+    },
+    "results/component-tests.py": {
+      "bytes": 10974,
+      "sha256": "44d6f6bfcbbf9b889e76105400d3e82849a0a0a596170c62fb3e481404e8289e",
+      "source": "results/component-tests.py",
+      "source_sha256": "44d6f6bfcbbf9b889e76105400d3e82849a0a0a596170c62fb3e481404e8289e"
+    },
+    "session-receipt.json": {
+      "bytes": 1081,
+      "sha256": "950d7aa5a0bbe2ffaf37ac25c2599b521d4e3445291b61eca6a4edfccecec3fa",
+      "source": "state.json",
+      "source_sha256": "b80c7089e2f7a1f3ec1ebf2c4b511a924b6f694be0eb8c4fbc4cba525d42c155",
+      "transformation": "Terminal/recovery metadata and opaque snapshot fingerprints only"
+    }
+  },
+  "note": "A completed benchmark or verified recovery is not a general acceptance verdict.",
+  "schema": "pro.shareable-evidence.v1",
+  "service_recovery_verified": true,
+  "session": "20261213T221815Z-state-components"
+}

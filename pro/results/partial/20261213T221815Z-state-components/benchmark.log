@@ -1,0 +1,10 @@
+{"root_free_bytes": 219303645184, "bulk_free_bytes": 12281265025024, "mount_uuid": "384707c3-58d8-4619-952f-57181686bab8"}
+Traceback (most recent call last):
+  File "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/model_audit/component_tests.py", line 228, in <module>
+    main()
+  File "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/model_audit/component_tests.py", line 217, in main
+    results.append(run_test(args, label, name))
+  File "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/model_audit/component_tests.py", line 189, in run_test
+    raise RuntimeError("Component failed qualification; inspect its private result.json and test.log")
+RuntimeError: Component failed qualification; inspect its private result.json and test.log
+Retained failed workload evidence: /mnt/archive-disks/disk13/andrew-runtime-storage/engineering/tmp/workload-q48kzvll

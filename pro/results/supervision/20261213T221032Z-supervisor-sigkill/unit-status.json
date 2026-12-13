@@ -1,0 +1,11 @@
+{
+  "ActiveState": "failed",
+  "ExecMainCode": "2",
+  "ExecMainStatus": "9",
+  "ExecStopPost": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/src/pro/session_guard.py recover --session /mnt/archive-disks/disk13/andrew-runtime-storage/engineering/workspaces/qwen35-9b-pro-20261213/sessions/20261213T221032Z-supervisor-sigkill ; ignore_errors=no ; start_time=[Sun 2026-12-13 17:10:59 EST] ; stop_time=[Sun 2026-12-13 17:11:08 EST] ; pid=4139461 ; code=exited ; status=0 }",
+  "Id": "andrew-pro-bench-supervisor-sigkill-20261213t221032z.service",
+  "KillMode": "mixed",
+  "MainPID": "0",
+  "Result": "signal",
+  "SubState": "failed"
+}

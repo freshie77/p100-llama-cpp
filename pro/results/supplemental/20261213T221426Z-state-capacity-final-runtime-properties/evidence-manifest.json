@@ -1,0 +1,18 @@
+{
+  "evidence_scope": "Posthoc native property/source/qualification metadata only",
+  "files": {
+    "runtime-property-compatibility.json": {
+      "bytes": 18868,
+      "sha256": "e675b14d190ae3c49c9908f012e3c6cf9717a15f16fc4b50018e308c7b2399b7",
+      "source": "runtime-property-compatibility.json",
+      "source_sha256": "e675b14d190ae3c49c9908f012e3c6cf9717a15f16fc4b50018e308c7b2399b7",
+      "transformation": "Exact reviewed metadata receipt; no private conversation or opaque state"
+    }
+  },
+  "note": "The already sealed parent evidence is unchanged.",
+  "parent_manifest_sha256": "3a39124d366dae3ebb417db62ea8b07141f88b4811965d7829acc8f6a19224cf",
+  "parent_package": "completed/20261213T221426Z-state-capacity-final",
+  "schema": "pro.evidence-supplement.v1",
+  "service_recovery_verified": true,
+  "session": "20261213T221426Z-state-capacity-final"
+}

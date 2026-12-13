@@ -1,0 +1,13 @@
+{
+  "case": "fragmented",
+  "cuda_library_mapped": true,
+  "full_model_offload_observed": true,
+  "missing_markers": [],
+  "ok": true,
+  "recognized_native_failure": false,
+  "required_markers_present": true,
+  "returncode": 0,
+  "scope": "Preserves original 3-sequence c256 fragmented-allocation fixture. Checks restored bytes and subsequent decode, not expected logits or production slot count.",
+  "skipped": false,
+  "variant": "candidate"
+}

@@ -1,0 +1,41 @@
+{
+  "blocks": 1,
+  "candidate_bf16_head": true,
+  "candidate_slice_ms": 1000.0,
+  "comparison_order": [
+    "AB"
+  ],
+  "effective_envelope": {
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "andrew_append_tools": true,
+      "enable_thinking": false
+    },
+    "cognitive_maintenance": false,
+    "id_slot": 0,
+    "max_tokens": 1024,
+    "seed": 42,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "temperature": 0
+  },
+  "excluded_from_cross_experiment_ranking": true,
+  "historical_http_envelope_available": false,
+  "input_sha256": "2222df557986e825b955556b99feccf54a85efda815279761153ed0a91c98b06",
+  "method": "Exact historical ordered message arrays, including foundation; explicit greedy replay. No tools/schema reconstruction, input truncation or synthetic padding.",
+  "ordinary_common_corpus_sha256": "0c296399a238c2ef778d55ddcf08ed134f07749deec7752ac7b3b3e5028c0a4b",
+  "provenance_sha256": "772d3d756ecaa1948170ea1b8b0b4306f47910d61722336a507cc8ec8e3c7afc",
+  "purpose": "private actual-input functional qualification",
+  "recovery_metadata": {
+    "benchmark_exit": 0,
+    "needs_recovery": false,
+    "recovered_at_unix": 1797200531.4923892,
+    "recovery_verified": true,
+    "service_restored": true
+  },
+  "recovery_source_sha256": "b04e5b11737f53b5d557be1ad5c75cd0f420fff01d54ec7e6eb04bbc00cb4e66",
+  "runner_sha256": "e81e6056562a3a0851d286bae3c8cc2cf5deed71e34be6183d8447ac4d15d22a",
+  "shared_sse_protocol_sha256": "5dffbac97f3cb17f3d8bb1fc4092d7b0a6dabec906f64a5d6ab22a648bd36742"
+}

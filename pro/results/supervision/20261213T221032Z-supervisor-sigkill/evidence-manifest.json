@@ -1,0 +1,83 @@
+{
+  "exclusions": [
+    "Raw generated conversation text, opaque snapshots and native state",
+    "All unlisted source files and private conversational payloads"
+  ],
+  "files": {
+    "fault-request.json": {
+      "bytes": 759,
+      "sha256": "55f6e82d7255f5979d7f2c45d00440dc86d09074cf6d2465f8a1e4dcf9ea2890",
+      "source": "fault-request.json",
+      "source_sha256": "61208bc6a724fe1c1c603c3dc30e87bdc71421c444e4b52100aed1ec59efb58c",
+      "transformation": "Signal, process identity, source hashes and bounded synthetic probe metadata"
+    },
+    "functional-check.json": {
+      "bytes": 2075,
+      "sha256": "03fbc7099f36e2b1b294a82e49c525461a15c39d4d359e49ead32d1350b77122",
+      "source": "functional-check.json",
+      "source_sha256": "07c12a9e31f88f0b8e8a9a52184c660db4a9e2dc1581c6db882430e716ca1612",
+      "transformation": "Expected synthetic fixture and content hashes/counts; no generated text"
+    },
+    "host-after.json": {
+      "bytes": 7657,
+      "sha256": "4ce4a59f83245fd70e017a75587dd75ad4aaa94557eba1a04df6c0163206135b",
+      "source": "after.json",
+      "source_sha256": "f618b90adeb9c1246397f7a1ccfe33dabde22373ce08601a90935e57909c558c",
+      "transformation": "Host identity/configuration/resources only"
+    },
+    "host-before.json": {
+      "bytes": 7779,
+      "sha256": "0d779811a92b45f99c62e238925316fe1c9a42a259fd8c401f14ef4ec5a03e9c",
+      "source": "before.json",
+      "source_sha256": "d151ee1a4b32d126d8a31d8740a7455e569c43d583c72a25bf35924d4a40d5c6",
+      "transformation": "Host identity/configuration/resources only"
+    },
+    "probe-ready.json": {
+      "bytes": 239,
+      "sha256": "e1eded799398057ee55e03614540f33e48828fc1503c0994031a30384250a732",
+      "source": "results/ready.json",
+      "source_sha256": "1da4958d86212592fef6c95b59ca673ece76d80779a0c8d8589a08223fd7365e",
+      "transformation": "Bounded hold/probe process metadata only"
+    },
+    "recovery.json": {
+      "bytes": 265,
+      "sha256": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93",
+      "source": "recovery.json",
+      "source_sha256": "f7059e2131eabd3c945e59272c076e6226801f6a204dba35db2fd1479f23ee93",
+      "transformation": "Explicit recovery metadata fields"
+    },
+    "session-receipt.json": {
+      "bytes": 522,
+      "sha256": "ea5bf41cf20d3c1a338c381eb73ff241b0e53d6bdadde96ee70195a234e6f85f",
+      "source": "state.json",
+      "source_sha256": "b6e55c044721c71130acc8b24d3dc459cca838a2f93b1da676d83c1d6eca4b7e",
+      "transformation": "Recovery timing/status only; all snapshots and raw state omitted"
+    },
+    "supervisor-lifecycle.txt": {
+      "bytes": 1368,
+      "sha256": "591e75b1c372d868ea1149b058433da00e51e2b292873e0fcc847db5f9406ba6",
+      "source": "supervisor-journal.txt",
+      "source_sha256": "89eac9cdebf7e858d9dfa12aff8ae18182cb320c13e3cd37b0dd645d504a8c49",
+      "transformation": "Only signal, process cleanup, primary stop/start and verified-recovery lifecycle lines"
+    },
+    "unit-status.json": {
+      "bytes": 731,
+      "sha256": "a6ad31e07299fadb8351b3444c65b81d71f7d6469bd86598138e8fcb8a515074",
+      "source": "supervisor-unit-status.txt",
+      "source_sha256": "752decf7f1bb13e599074f4573fbfe8d6b16d71f975a44e3bcd8d6385e099b1f",
+      "transformation": "Selected systemd lifecycle properties"
+    }
+  },
+  "kind": "direct-guard-sigkill",
+  "name": "20261213T221032Z-supervisor-sigkill",
+  "outcome": {
+    "automatic_recovery_verified": true,
+    "expected_signal": "SIGKILL",
+    "note": "The failed unit result is expected for the injected main-process kill.",
+    "synthetic_two_turn_sse_passed": true,
+    "systemd_result": "signal"
+  },
+  "performance_benchmark": false,
+  "schema": "pro.supervision-evidence.v1",
+  "test_passed": true
+}
