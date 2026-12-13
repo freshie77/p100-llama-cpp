@@ -5,7 +5,7 @@ export CUDA_VISIBLE_DEVICES="" CUDA_CACHE_DISABLE=1
 if [[ -z ${ANDREW_BUILD_ROOT:-} ]]; then exec andrew-workload bash "$0" "$@"; fi
 here=$(cd "$(dirname "$0")" && pwd)
 src="$here/../llama.cpp"
-bin=$(realpath "$here/../../build/bin")
+bin=$(realpath "$here/../../build-final/bin")
 production=/mnt/archive-disks/disk13/andrew-runtime-storage/unified-p100-resident-e9fcc42/bin
 work=$(realpath "$here/../..")
 g++-11 -std=c++17 -O3 -I"$src/include" -I"$src/ggml/include" "$here/token-test.cpp" -L"$bin" -lllama -Wl,-rpath-link,"$bin" -o "$work/token-test"

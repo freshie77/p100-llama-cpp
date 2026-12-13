@@ -64,4 +64,15 @@ if __name__=='__main__':
     elif mode=='extended':
         replay(port,Path(sys.argv[4]))
         append(port)
+    elif mode in ('capacity','decode'):
+        if mode=='capacity':
+            prefix=common.post(port,'tokenize',{'content':common.notes(4000,991)})['tokens'][:64000]
+            suffix=common.post(port,'tokenize',{'content':'\nGive one short sentence about preserving source records.\n'})['tokens']
+            assert len(prefix)==64000 and len(prefix+suffix)<65000
+            row=common.chat(port,'near-capacity',prefix+suffix,32,0,cache=False,endpoint='completion')
+            assert row['timings']['prompt_n']==len(prefix+suffix)
+        for rep in range(n):
+            row=common.chat(port,'long-decode','List the prime numbers in order, one per line.\n',
+                            512,rep,cache=False,endpoint='completion')
+            assert row['timings']['predicted_n']==512
     else: raise ValueError(mode)

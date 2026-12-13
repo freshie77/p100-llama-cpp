@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: andrew-workload bash astra63/session.sh run-id prod:core:3 candidate:core:3
+# Usage: andrew-workload bash astra63/session.sh run-id prod:core:3 final:core:3
 set -euo pipefail
 umask 077
 export PATH=/usr/local/bin:/usr/bin:/bin

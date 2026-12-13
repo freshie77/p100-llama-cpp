@@ -61,7 +61,7 @@ def block(ix,spec):
     states=directory/'states'
     states.mkdir()
     args=list(argv)
-    args[0]=str(BASE/'bin/llama-server' if label in ('prod','profile') else ROOT/'build/bin/llama-server')
+    args[0]=str(BASE/'bin/llama-server' if label=='prod' else ROOT/'build-final/bin/llama-server')
     args[args.index('--port')+1]=str(PORT)
     args[args.index('--slot-save-path')+1]=str(states)
     env=dict(os.environ,**options)
@@ -76,26 +76,18 @@ def block(ix,spec):
         with open(directory/'results.jsonl','w') as result:
             sp.run([str(ROOT/'head-check'),path,str(info['data_offset']+off)],env=env,stdout=result,check=True,timeout=60)
         return
-    if label.startswith('slice'):
-        env['ANDREW_PREFILL_SLICE']=str(int(label[5:]))
-    if label in ('head','all'): env['ANDREW_GP100_HEAD']='1'
-    if label=='all': env.update(ANDREW_PREFILL_SLICE='512',ANDREW_QWEN_MEMO='1')
-    if label=='memo': env['ANDREW_QWEN_MEMO']='1'
-    if label=='candidate': env.update(ANDREW_PREFILL_SLICE='512',ANDREW_QWEN_MEMO='1')
-    if label in ('fence','final','fence512'): env['ANDREW_MAINTENANCE_FENCE']='1'
-    if label=='fence512': env['ANDREW_PREFILL_SLICE']='512'
-    if label in ('final','fast'): env.update(ANDREW_GP100_HEAD='1',ANDREW_QWEN_MEMO='1')
+    if label in ('head','final','fast'): env['ANDREW_GP100_HEAD']='1'
+    if label in ('memo','final','fast'): env['ANDREW_QWEN_MEMO']='1'
+    if label in ('fence','final'): env['ANDREW_MAINTENANCE_FENCE']='1'
+    if label in ('fa256','plain256'): args[args.index('--ubatch-size')+1]='256'
+    if label=='plain256': args[args.index('--flash-attn')+1]='off'
     if label=='small':
         args[args.index('--batch-size')+1]='2048'
         args[args.index('--ubatch-size')+1]='1024'
-    if label=='no-fa': args[args.index('--flash-attn')+1]='off'
     if label=='cpw1': env['GP100_GDN_CPW']='1'
     if label=='one-cpu': args[args.index('--n-gpu-layers')+1]='32'
     if label=='threads': args+=['--threads','8','--threads-batch','8']
     if label=='cpw2': env['GP100_GDN_CPW']='2'
-    if label=='profile':
-        args=['/usr/local/cuda-12.9/bin/nsys','profile','--trace=cuda','--sample=none','--cpuctxsw=none',
-              '--output='+str(directory/'kernels')]+args
     assert not clients()
     save(directory/'launch.json',dict(args=args,flags={k:v for k,v in env.items() if k.startswith(('ANDREW_','GP100_','GGML_','LLAMA_','CUDA_'))}))
     print('begin',spec,time.time(),flush=True)
@@ -114,10 +106,10 @@ def block(ix,spec):
                 assert props['model_path']==before['model_path'] and props['chat_template']==before['chat_template']
                 assert all(pc[k]==v for k,v in before['inference_state_configuration'].items()
                            if k not in ('slot_save_path','batch','microbatch'))
-                assert len(clients())==1 and (label=='profile' or clients()==[str(proc.pid)])
+                assert clients()==[str(proc.pid)]
                 save(directory/'ready.json',dict(seconds=time.monotonic()-t0,config=pc,revision=props['inference_backend_revision'],pid=proc.pid))
                 with open(directory/'results.jsonl','w') as result:
-                    sp.run([sys.executable,'-u',str(HERE/('extra.py' if mode in ('state','extended') else 'common.py')),
+                    sp.run([sys.executable,'-u',str(HERE/('extra.py' if mode in ('state','extended','capacity','decode') else 'common.py')),
                         str(PORT),mode,count,str(RUN)],check=True,stdout=result,timeout=245)
             finally:
                 done.set()
@@ -146,6 +138,17 @@ if __name__=='__main__':
     assert all(sha(BASE/f)==h for f,h in manifest['files_sha256'].items())
     before=live('props')
     assert manifest['server_context_sha256']==before['inference_backend_revision']
+    for spec in sys.argv[2:]:
+        label,mode,count=spec.split(':')
+        assert label in ('kernel','prod','head','memo','final','fast','fence','fa256','plain256','small','cpw1','cpw2','threads','one-cpu')
+        assert mode in ('test','core','state','extended','tune','large','interrupt','capacity','decode')
+        assert (label=='kernel') == (mode=='test') and 1<=int(count)<=10
+        if label!='prod':
+            binary=ROOT/('head-check' if label=='kernel' else 'build-final/bin/llama-server')
+            assert os.access(binary,os.X_OK)
+    assert sha(HERE/'common.py')=='5dffbac97f3cb17f3d8bb1fc4092d7b0a6dabec906f64a5d6ab22a648bd36742'
+    assert sha(HERE/'qualification.py')=='29dd544c33a2dc02636620413b3924686af6a32eb190f72c8b4079c900e5d28a'
+    assert sha('/home/j/Andrew/Andrew-runtime/benchmarks/fixed-conversation-v1.json')=='0c296399a238c2ef778d55ddcf08ed134f07749deec7752ac7b3b3e5028c0a4b'
     peers=secondary()
     with socket.socket() as test:
         test.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
