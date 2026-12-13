@@ -29,7 +29,7 @@ def clients():
 def secondary():
     return sorted(cmd('nvidia-smi','-i','00000000:03:00.0','--query-compute-apps=pid,process_name','--format=csv,noheader').splitlines())
 def wait_health(port,proc=None):
-    for _ in range(240):
+    for _ in range(720):
         if proc and proc.poll() is not None: raise RuntimeError('benchmark child exited')
         try:
             with urllib.request.urlopen('http://127.0.0.1:%d/health'%port,timeout=1) as resp:
@@ -109,8 +109,8 @@ def block(ix,spec):
                 assert clients()==[str(proc.pid)]
                 save(directory/'ready.json',dict(seconds=time.monotonic()-t0,config=pc,revision=props['inference_backend_revision'],pid=proc.pid))
                 with open(directory/'results.jsonl','w') as result:
-                    sp.run([sys.executable,'-u',str(HERE/('extra.py' if mode in ('state','extended','capacity','decode') else 'common.py')),
-                        str(PORT),mode,count,str(RUN)],check=True,stdout=result,timeout=245)
+                    sp.run([sys.executable,'-u',str(HERE/('extra.py' if mode in ('state','append','capacity','decode') else 'common.py')),
+                        str(PORT),mode,count],check=True,stdout=result,timeout=245)
             finally:
                 done.set()
                 stop(proc)
@@ -141,7 +141,7 @@ if __name__=='__main__':
     for spec in sys.argv[2:]:
         label,mode,count=spec.split(':')
         assert label in ('kernel','prod','head','memo','final','fast','fence','fa256','plain256','small','cpw1','cpw2','threads','one-cpu')
-        assert mode in ('test','core','state','extended','tune','large','interrupt','capacity','decode')
+        assert mode in ('test','core','state','append','tune','large','interrupt','capacity','decode')
         assert (label=='kernel') == (mode=='test') and 1<=int(count)<=10
         if label!='prod':
             binary=ROOT/('head-check' if label=='kernel' else 'build-final/bin/llama-server')

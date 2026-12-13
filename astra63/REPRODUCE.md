@@ -25,26 +25,27 @@ The resident test was also run with memoization off, using five order-balanced p
 
 Only run during an authorized benchmark interruption. Each invocation acquires the cross-experiment host lock for the full session. It fails before stopping on active tasks, an unexpected model server, additional primary clients, an active dependent service, protocol hash drift or a port conflict. It creates a transient systemd unit with a 12-minute lifetime, whole-cgroup termination and an independent ExecStopPost that starts the original unit. A normal exit and Python exceptions go through the restoration routine. A hard kill has only the systemd service-start fallback. In that case inspect saved state and test live conversation before declaring recovery.
 
-The wrapper uses native slot save/restore in the server's RAM directory, unique temporary names, a private CUDA cache, port 18963 and per-block slot directories. It checks the live service's original argv and configuration, the native application answer, both snapshot receipts and the secondary GPU process list. A newer active task takes priority over a snapshot. A restart changes the server instance and invalidates old opaque prepared-prompt references. Recovery checks verify service and sequence restoration, not survival of client-side handles.
+The wrapper uses native slot save/restore in the server's RAM directory, unique temporary names, a private CUDA cache, port 18963 and per-block slot directories. It checks the live service's original argv and configuration, the native application answer, both snapshot receipts and the secondary GPU process list. The checks skip visible newer work. The API can defer a restore if work is admitted between the last status check and the restore command, so this cannot guarantee an atomic admission barrier. A restart changes the server instance and invalidates old opaque prepared-prompt references. Recovery checks verify service and sequence restoration, not survival of client-side handles.
 
 Use new run IDs for every invocation. The production executable always runs privately on port 18963 during a comparison. The flags for final are ANDREW_GP100_HEAD=1, ANDREW_QWEN_MEMO=1 and ANDREW_MAINTENANCE_FENCE=1. All three are opt-in. The installed service is never given these settings.
 
 ```bash
 bash "$S/session.sh" pair-repeat-a prod:core:3 final:core:3
 bash "$S/session.sh" pair-repeat-b final:core:3 prod:core:3
-bash "$S/session.sh" state-repeat-a prod:state:1 prod:extended:1
-bash "$S/session.sh" state-repeat-b final:state:1 final:extended:1
+bash "$S/session.sh" state-repeat-a prod:state:1
+bash "$S/session.sh" state-repeat-b final:state:1
 bash "$S/session.sh" capacity-repeat-a prod:capacity:1
 bash "$S/session.sh" capacity-repeat-b final:capacity:1
 bash "$S/session.sh" projection-repeat kernel:test:1
 bash "$S/session.sh" tuning-repeat prod:tune:3 head:tune:3 memo:tune:3 cpw2:tune:3 threads:tune:3 small:tune:3
 bash "$S/session.sh" fence-repeat fence:interrupt:3 prod:interrupt:3
+bash "$S/session.sh" variants-repeat one-cpu:tune:3 fa256:tune:3 plain256:tune:3
 ```
 
-common.py is the frozen cross-experiment workload. The fixed-conversation-v1 prompts come from the read-only Runtime fixture. qualification.py is the frozen shared qualification-v1.py extension. The native fixture tests behavior at the model boundary and bypasses Runtime retrieval. No authenticated chat is written. extra.py parses only text-only slot token IDs in memory and replays them to the isolated loopback server. Replays naturally depend on the slot population at lease time. Compare request hashes before comparing outputs. No text or token files from production are committed.
+common.py is the frozen cross-experiment workload. The fixed-conversation-v1 prompts come from the read-only Runtime fixture. qualification.py is the frozen shared qualification-v1.py extension. The native fixture tests behavior at the model boundary and bypasses Runtime retrieval. No authenticated chat is written. extra.py supplies synthetic append, boundary and sustained-generation checks. An earlier baseline-only capture measured the production executable on its own two original native prompt sequences. No equivalent private replay is in the final harness. Compare only rows with the same request hashes. No private text or token files are committed.
 
 ## Evidence
 
 The measurements directory contains per-block JSONL, launch and scheduler records, GPU samples, host samples, recovery receipts and summaries. Each host.tsv row records monotonic nanoseconds, summed user/system CPU ticks, RSS bytes and available host KiB. GPU CSV units are in the column names or standard nvidia-smi units. Startup is excluded from sampled utilization approximately, using the readiness time and 200 ms nominal cadence. CPU cores are process CPU time divided by wall time. High-water marks include startup. Request TTFT starts immediately before the loopback POST and stops at the first nonempty SSE content. Total ends on the terminal event. Native prompt_ms excludes parts of admission and transmission. TTFT minus prompt_ms includes queuing and other overhead and is not a pure tokenizer time.
 
-To recompute all tables from the checked-in quantitative data, run `python3 src/astra63/analyze.py`. For new sessions, collect.py accepts completed run IDs, reads only this experiment's raw data, and strips generated text, token lists and snapshot names. It expects the initial inventory.json, build and screening artifacts. The original unfiltered benchmark records and logs stay under the private root. The session runner does not publish results or alter any systemd configuration. A native benchmark is not a deployment.
+To recompute descriptive statistics from the checked-in quantitative data, run `python3 src/astra63/analyze.py`. For new sessions, collect.py accepts completed run IDs, reads only this experiment's raw data, and strips generated text, token lists and snapshot names. It expects the initial inventory.json, build and screening artifacts. The original unfiltered benchmark records and logs stay under the private root. The session runner does not publish results or alter any systemd configuration. A native benchmark is not a deployment.

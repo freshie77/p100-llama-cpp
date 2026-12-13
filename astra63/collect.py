@@ -1,5 +1,5 @@
 """Export measurements and hashes only. Never export a slot, prompt, reply or full service log."""
-import csv, json, os, re, sys, hashlib, shutil, statistics
+import json, os, re, sys, hashlib, shutil
 from pathlib import Path
 
 here=Path(__file__).resolve().parent
@@ -28,7 +28,7 @@ manifest['build_hashes']={p.name:sha(p) for p in (root/'build-final/bin').glob('
 manifest['method']={name:sha(here/name) for name in ('common.py','qualification.py','extra.py')}
 put(out/'manifest.json',manifest)
 write(out/'passive.jsonl',m['timings'])
-for name in ['check-0.jsonl','check-1.jsonl','check-base.jsonl','kcompile.log','token-test.log']:
+for name in ['check-0.jsonl','check-1.jsonl','check-base.jsonl','verified-0.jsonl','verified-1.jsonl','kcompile.log','token-test.log','token-final.log']:
     shutil.copyfile(root/name,out/name)
 for key in sys.argv[1:]:
     directory=root/'runs'/key

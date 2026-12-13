@@ -71,3 +71,19 @@ for key,r in sorted(report.items()):
     print(key,*(r[k]['median'] for k in ('ttft_ms','total_ms','prompt_per_second','predicted_per_second','cache_n')))
     if 'interrupt' in key:print('  range',r['ttft_ms'])
 print(kernel)
+
+# Report matched workloads separately from ablations and qualification.
+conversations=('short','followup','fixed0','fixed1','fixed2')
+pairs={}
+for name in ('prod','final'):
+    subset={key.rsplit('/',1)[-1]:rs for key,rs in samples.items() if key.startswith('matched/'+name+'-core/')}
+    conv=[r for case in conversations for r in subset.get(case,[])]
+    total=[r for rs in subset.values() for r in rs if r['timings']['predicted_n']>=20]
+    pairs[name]=dict(
+        fixed_ttft_ms=stats(r['ttft_ms'] for r in conv),fixed_total_ms=stats(r['total_ms'] for r in conv),
+        decode_min20_tps=stats(r['timings']['predicted_per_second'] for r in total),
+        delay_by_offset_ms={str(offset):stats(r['ttft_ms'] for r in subset.get('interrupt',[]) if r['rep']==rep)
+                            for rep,offset in enumerate([250,650,1050])},
+        cold_short_ms=stats(r['ttft_ms'] for r in subset.get('short',[]) if r['rep']==0),
+        later_short_ms=stats(r['ttft_ms'] for r in subset.get('short',[]) if r['rep']!=0))
+dump('matched.json',pairs)

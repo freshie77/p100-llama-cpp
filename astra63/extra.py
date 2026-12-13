@@ -1,44 +1,6 @@
-"""Supplement to the frozen common workload. Never log actual prompt or reply text."""
-import json, sys, time, struct, urllib.error
-from pathlib import Path
+"""Shared state checks and synthetic prefix, near-capacity and long-decode workloads."""
+import sys
 import common, qualification
-
-def replay(port, run):
-    before=json.loads((run/'before.json').read_text())
-    saved=json.loads((run/'snapshots.json').read_text())
-    for key,item in saved.items():
-        slot=int(key)
-        path=Path(before['config']['slot_save_path'])/item['filename']
-        with path.open('rb') as f:
-            f.seek(12)
-            magic,ver,nbytes,count,reserved=struct.unpack('<IIQII',f.read(24))
-            assert magic==0x31504743 and ver==1 and not reserved
-            marker,fmt,n=struct.unpack('<iII',f.read(12))
-            assert marker==-1 and fmt==1 and n==item['n_saved'] and n<=65536
-            ids=struct.unpack('<%di'%n,f.read(4*n))
-            media=struct.unpack('<I',f.read(4))[0]
-        if media or n<16 or min(ids)<0 or n>65400:
-            common.emit(case='replay-skipped',slot=slot,n=n,media=media)
-            continue
-        # Native tokens stay in process memory and on loopback. Discard all generated content.
-        req=dict(prompt=ids,n_predict=32,temperature=0,seed=42,ignore_eos=True,
-                 id_slot=slot,cache_prompt=False,return_tokens=True,stream=True)
-        start=time.monotonic_ns()
-        first=None
-        text=''
-        timings=None
-        with common.req(port,'completion',req) as stream:
-            for line in stream:
-                if not line.startswith(b'data:') or line.startswith(b'data: [DONE]'): continue
-                data=json.loads(line[5:])
-                if data.get('content'):
-                    first=first or time.monotonic_ns()
-                    text+=data['content']
-                if data.get('stop'): timings=data.get('timings')
-        end=time.monotonic_ns()
-        assert timings and first and timings['prompt_n']==n
-        common.emit(case='native-replay',slot=slot,n=n,request=common.sha(ids),digest=common.sha(text),
-                    ttft_ms=(first-start)/1e6,total_ms=(end-start)/1e6,timings=timings)
 
 def append(port):
     # Independent text-only prefix and append. No archive or active broker.
@@ -61,8 +23,8 @@ if __name__=='__main__':
     assert 1024<port<65536 and port!=8094
     if mode=='state':
         qualification.run(port,common,near_capacity=n>1)
-    elif mode=='extended':
-        replay(port,Path(sys.argv[4]))
+        append(port)
+    elif mode=='append':
         append(port)
     elif mode in ('capacity','decode'):
         if mode=='capacity':
