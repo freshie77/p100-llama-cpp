@@ -87,3 +87,55 @@ for name in ('prod','final'):
         cold_short_ms=stats(r['ttft_ms'] for r in subset.get('short',[]) if r['rep']==0),
         later_short_ms=stats(r['ttft_ms'] for r in subset.get('short',[]) if r['rep']!=0))
 dump('matched.json',pairs)
+
+# Hash compact JSON arrays of generated token IDs before export. Require all
+# 544 tokens, the same input and the same finish reason for the two stress tests.
+stress={}
+for case,n in [('near-capacity',32),('long-decode',512)]:
+    control,selected=[samples[group+'/'+case][0] for group in
+                      ['capacity01/prod-capacity','state02/final-capacity']]
+    check=('request','digest','finish','ids_n','ids_sha256')
+    assert control['ids_n']==n and all(control[k]==selected[k] for k in check)
+    stress[case]={k:control[k] for k in check}
+dump('stress-parity.json',stress)
+assert len(compared)==54 and not mismatches
+
+# Keep verification independent of the host and of private logs.
+evidence={}
+for name in ('state01','state02'):
+    by_case={r['case']:r for f in sorted((out/name).glob('*/*jsonl')) for r in rows(f)}
+    for case in ('hybrid-state-roundtrip','explicit-pause-resume','capacity-rejection',
+                 'capacity-recovery','qualification-complete'):
+        assert by_case[case]['ok']
+    append=by_case['exact-append']
+    assert append['same_ids'] and append['same_text']
+    assert append['cached']['cache_n']==append['prefix']==1449 and append['tail']==13
+    fg,bg=by_case['while-paused'],by_case['pause-background']
+    assert bg['digest']==by_case['pause-reference']['digest']
+    assert by_case['state-followup']['digest']==by_case['state-replayed']['digest']
+    evidence[name]=dict(pause_ack_ms=by_case['explicit-pause-resume']['pause_ack_ms'],
+        bg_start_to_fg_first_ms=(fg['first_ns']-bg['start_ns'])/1e6,
+        bg_start_to_fg_end_ms=(fg['end_ns']-bg['start_ns'])/1e6,
+        append_prompt_ms=append['cached']['prompt_ms'],full_prompt_ms=append['uncached']['prompt_ms'],
+        state_restore_ms=by_case['hybrid-state-roundtrip']['restore']['timings']['restore_ms'])
+for filename in sorted(out.glob('pair*/*-core/results.jsonl')):
+    block=rows(filename)
+    overlaps=[r for r in block if r['case']=='overlap']
+    assert len(overlaps)==3 and all(r['arrived_before_bg_first'] and r['fg_finished_first'] for r in overlaps)
+    scheduler=read(filename.parent/'scheduler.json')
+    assert [row[-1] for row in scheduler]==['suspended','resumed']*3
+    assert all(a[1:3]==b[1:3] for a,b in zip(scheduler[::2],scheduler[1::2]))
+    assert block[0]['protocol']==read(out/'manifest.json')['method']['common.py']
+    assert block[0]['corpus']=='4ce9534fa738bb9dd9067c85a2ee1be062e6004e2b3b25a1b953c576e2246c0e'
+receipts={}
+for f in sorted(out.glob('*/recovery.json')):
+    p=read(f)
+    assert p['before']==p['after']=='active' and p['answer_verified']
+    assert p['secondary_unchanged'] and p['original_configuration']
+    assert p.get('followup_verified',True)
+    assert len(p['saved'])==len(p['restored'])==2
+    assert [(a['id_slot'],a['n_saved'],a['n_written']) for a in p['saved']]==[
+        (a['id_slot'],a['n_restored'],a['n_read']) for a in p['restored']]
+    receipts[f.parent.name]=round(p['ready_s']-p['before_s'],3)
+dump('qualification-summary.json',dict(state=evidence,preflight_to_ready_seconds=receipts))
+print('Verified recovery receipts',len(receipts),'and matched state checks',evidence)

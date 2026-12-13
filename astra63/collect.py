@@ -18,7 +18,12 @@ def write(p,seq):
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def short(s):
-    return {k:v for k,v in s.items() if k not in ('content','ids','body','config','filename')}
+    result={k:short(v) if isinstance(v,dict) else v for k,v in s.items()
+            if k not in ('content','ids','body','config','filename')}
+    if s.get('ids'):
+        result['ids_n']=len(s['ids'])
+        result['ids_sha256']=hashlib.sha256(json.dumps(s['ids'],separators=(',',':')).encode()).hexdigest()
+    return result
 inventory=(root/'inventory.json').read_text()
 m=json.loads(inventory[inventory.index('{\n'):])
 manifest={k:m[k] for k in ('timestamp','build','model','model_sha256','bytes','projector_sha256','template',
@@ -42,6 +47,9 @@ for key in sys.argv[1:]:
         before_s=before['time'],ready_s=restored['time'],secondary_unchanged=restored['secondary_unchanged'],
         original_configuration=before['config']==restored['config'],answer_verified='42' in restored['reply'],
         saved=[short(v) for v in saved.values()],restored=[short(v) for v in restored['snapshots']])
+    if 'followup' in restored:
+        recovery['followup_verified']=restored['followup'].strip()=='41'
+        assert recovery['followup_verified']
     assert recovery['answer_verified'] and recovery['secondary_unchanged'] and recovery['original_configuration']
     assert len(saved)==len(recovery['restored'])==2
     for v in recovery['restored']:
@@ -63,8 +71,15 @@ for key in sys.argv[1:]:
         for name in ['gpu.csv','host.tsv']:
             shutil.copyfile(block/name,dst/name)
         ev=[]
+        errors=[]
         for line in (block/'server.log').read_text(errors='replace').splitlines():
             match=re.search(r'^([\d.]+).*?id\s+(\d+) \| task (\d+) \| cognitive scheduler (suspended|resumed)',line)
             if match:ev.append(match.groups())
+            if 'CUDA error: an illegal memory access was encountered' in line:
+                errors.append('CUDA illegal memory access')
+            if 'fused Gated Delta Net (chunked) not supported' in line:
+                errors.append('Chunked fused Gated Delta Net disabled')
+        if errors:
+            put(dst/'diagnostics.json',dict(events=errors,completed_responses=sum('ttft_ms' in r for r in data)))
         put(dst/'scheduler.json',ev)
         print(key,block.name,len(data),'rows',len(ev),'scheduler transitions')

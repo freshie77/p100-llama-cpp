@@ -1,0 +1,47 @@
+{
+  "after": "active",
+  "answer_verified": true,
+  "before": "active",
+  "before_s": 1797193989.9246945,
+  "boot_pid": "3812641",
+  "original_configuration": true,
+  "ready_s": 1797194110.3516219,
+  "restored": [
+    {
+      "id_slot": 0,
+      "n_read": 605894732,
+      "n_restored": 16868,
+      "timings": {
+        "restore_ms": 262.593
+      }
+    },
+    {
+      "id_slot": 1,
+      "n_read": 441619568,
+      "n_restored": 11859,
+      "timings": {
+        "restore_ms": 172.023
+      }
+    }
+  ],
+  "restored_pid": "3829884",
+  "saved": [
+    {
+      "id_slot": 0,
+      "n_saved": 16868,
+      "n_written": 605894732,
+      "timings": {
+        "save_ms": 446.885
+      }
+    },
+    {
+      "id_slot": 1,
+      "n_saved": 11859,
+      "n_written": 441619568,
+      "timings": {
+        "save_ms": 254.173
+      }
+    }
+  ],
+  "secondary_unchanged": true
+}

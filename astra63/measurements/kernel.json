@@ -1,0 +1,18 @@
+{
+  "baseline_ms": {
+    "max": 4.606,
+    "median": 4.493,
+    "min": 4.485,
+    "n": 40,
+    "p95": 4.604
+  },
+  "faster_pairs": 40,
+  "head_ms": {
+    "max": 4.416,
+    "median": 4.304,
+    "min": 4.286,
+    "n": 40,
+    "p95": 4.413
+  },
+  "total_logits": 9932800
+}

@@ -1,0 +1,13 @@
+{"root_free_bytes": 220064661504, "bulk_free_bytes": 12284636266496, "mount_uuid": "384707c3-58d8-4619-952f-57181686bab8"}
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 26792 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z13mul_mat_vec_fI13__nv_bfloat16fLi1ELi256ELb0ELb0EEvPKT_PKfPKi31ggml_cuda_mm_fusion_args_devicePfi5uint3iiiSA_iiiSA_iiii' for 'sm_60'
+ptxas info    : Function properties for _Z13mul_mat_vec_fI13__nv_bfloat16fLi1ELi256ELb0ELb0EEvPKT_PKfPKi31ggml_cuda_mm_fusion_args_devicePfi5uint3iiiSA_iiiSA_iiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 480 bytes cmem[0], 4 bytes cmem[2]
+ptxas info    : Compile time = 16.938 ms
+ptxas info    : Compiling entry function '_Z17gp100_qwen35_headPK14__nv_bfloat162PK6float2Pf' for 'sm_60'
+ptxas info    : Function properties for _Z17gp100_qwen35_headPK14__nv_bfloat162PK6float2Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 32 bytes smem, 344 bytes cmem[0]
+ptxas info    : Compile time = 3.788 ms

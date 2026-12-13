@@ -1,0 +1,16 @@
+{
+  "long-decode": {
+    "digest": "0ff6a6780228fca113a8af0f045250c8d7e962c8c7064cd367c6980a129f3e8e",
+    "finish": "limit",
+    "ids_n": 512,
+    "ids_sha256": "be0fb88c4cb7a0d4908aa42961e2b2a33d29df5b950ab4b32d51d4e99c5b679e",
+    "request": "f2aaee0b27baff8e08898d300e120aa0a7b906457cd07a2a74bfb48b656a3e2e"
+  },
+  "near-capacity": {
+    "digest": "2f1638889935e374e0c7fe66ce8370aeb92dc27d7ea1f0cc357ea6b79c0e2340",
+    "finish": "limit",
+    "ids_n": 32,
+    "ids_sha256": "9c70a60706d73fbed434947b5bfe6cc27f29aef4bd50629799ab942a9a69d6af",
+    "request": "b41d013cba0128d817ae89b9e887aac408089d19c1be019a21688b9d78e99cb3"
+  }
+}

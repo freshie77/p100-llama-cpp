@@ -1,0 +1,842 @@
+{
+  "capacity01/00-prod-capacity": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 505,
+      "p95": 1328.0
+    },
+    "cores": 1.001,
+    "load_seconds": 5.632,
+    "max_temp_C": 64.0,
+    "mem_util_pct": {
+      "max": 66.0,
+      "median": 23.0,
+      "min": 0.0,
+      "n": 505,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6911.18,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 0.0,
+      "n": 505,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 250.1,
+      "median": 217.33,
+      "min": 38.52,
+      "n": 505,
+      "p95": 242.3
+    }
+  },
+  "control01/00-prod-core": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 216,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.608,
+    "max_temp_C": 53.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 25.5,
+      "min": 6.0,
+      "n": 216,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6910.32,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 65.0,
+      "n": 216,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 242.87,
+      "median": 174.6,
+      "min": 41.63,
+      "n": 216,
+      "p95": 235.21
+    }
+  },
+  "pair01/00-prod-core": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 216,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.135,
+    "max_temp_C": 56.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 26.0,
+      "min": 5.0,
+      "n": 216,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6908.63,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 49.0,
+      "n": 216,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 243.8,
+      "median": 175.63,
+      "min": 43.85,
+      "n": 216,
+      "p95": 232.67
+    }
+  },
+  "pair01/01-final-core": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 214,
+      "p95": 1328.0
+    },
+    "cores": 1.003,
+    "load_seconds": 5.284,
+    "max_temp_C": 59.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 26.0,
+      "min": 3.0,
+      "n": 214,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6912.16,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 50.0,
+      "n": 214,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 240.9,
+      "median": 175.39,
+      "min": 45.98,
+      "n": 214,
+      "p95": 232.12
+    }
+  },
+  "pair02/00-final-core": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 214,
+      "p95": 1328.0
+    },
+    "cores": 1.003,
+    "load_seconds": 4.839,
+    "max_temp_C": 59.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 25.0,
+      "min": 5.0,
+      "n": 214,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6911.99,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 69.0,
+      "n": 214,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 249.32,
+      "median": 175.635,
+      "min": 45.29,
+      "n": 214,
+      "p95": 239.49
+    }
+  },
+  "pair02/01-prod-core": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 219,
+      "p95": 1328.0
+    },
+    "cores": 1.005,
+    "load_seconds": 11.577,
+    "max_temp_C": 60.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 25.0,
+      "min": 0.0,
+      "n": 219,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6902.05,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 0.0,
+      "n": 219,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 242.54,
+      "median": 177.75,
+      "min": 42.17,
+      "n": 219,
+      "p95": 236.12
+    }
+  },
+  "state01/00-prod-state": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 104,
+      "p95": 1328.0
+    },
+    "cores": 0.991,
+    "load_seconds": 5.551,
+    "max_temp_C": 55.0,
+    "mem_util_pct": {
+      "max": 60.0,
+      "median": 22.0,
+      "min": 0.0,
+      "n": 104,
+      "p95": 59.0
+    },
+    "peak_rss_MiB": 6910.56,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 0.0,
+      "n": 104,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 243.22,
+      "median": 206.145,
+      "min": 43.49,
+      "n": 104,
+      "p95": 238.57
+    }
+  },
+  "state01/01-prod-extended": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 192,
+      "p95": 1328.0
+    },
+    "cores": 1.001,
+    "load_seconds": 5.649,
+    "max_temp_C": 61.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 5.0,
+      "n": 192,
+      "p95": 31.0
+    },
+    "peak_rss_MiB": 6911.08,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 65.0,
+      "n": 192,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 246.82,
+      "median": 219.21,
+      "min": 46.36,
+      "n": 192,
+      "p95": 239.86
+    }
+  },
+  "state02/00-final-state": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 121,
+      "p95": 1328.0
+    },
+    "cores": 0.99,
+    "load_seconds": 35.077,
+    "max_temp_C": 51.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 6.0,
+      "n": 121,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6912.0,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 38.0,
+      "n": 121,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 240.9,
+      "median": 209.9,
+      "min": 37.86,
+      "n": 121,
+      "p95": 231.85
+    }
+  },
+  "state02/01-final-capacity": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 503,
+      "p95": 1328.0
+    },
+    "cores": 1.001,
+    "load_seconds": 5.253,
+    "max_temp_C": 64.0,
+    "mem_util_pct": {
+      "max": 67.0,
+      "median": 23.0,
+      "min": 3.0,
+      "n": 503,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6912.55,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 41.0,
+      "n": 503,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 254.09,
+      "median": 216.73,
+      "min": 45.53,
+      "n": 503,
+      "p95": 241.01
+    }
+  },
+  "sweep01/00-prod-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 37,
+      "p95": 1328.0
+    },
+    "cores": 1.003,
+    "load_seconds": 5.456,
+    "max_temp_C": 44.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 6.0,
+      "n": 37,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6910.95,
+    "peak_vram_MiB": 12345.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 74.0,
+      "n": 37,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 243.32,
+      "median": 222.34,
+      "min": 38.1,
+      "n": 37,
+      "p95": 238.8
+    }
+  },
+  "sweep01/01-head-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 36,
+      "p95": 1328.0
+    },
+    "cores": 1.0,
+    "load_seconds": 5.339,
+    "max_temp_C": 47.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 6.0,
+      "n": 36,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6913.77,
+    "peak_vram_MiB": 12345.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 46.0,
+      "n": 36,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 242.89,
+      "median": 223.31,
+      "min": 41.91,
+      "n": 36,
+      "p95": 242.49
+    }
+  },
+  "sweep01/02-slice512-interrupt": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 107,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.1,
+    "max_temp_C": 50.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 26.0,
+      "min": 2.0,
+      "n": 107,
+      "p95": 48.0
+    },
+    "peak_rss_MiB": 6914.04,
+    "peak_vram_MiB": 12305.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 3.0,
+      "n": 107,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 207.77,
+      "median": 189.05,
+      "min": 43.1,
+      "n": 107,
+      "p95": 203.56
+    }
+  },
+  "sweep01/03-slice256-interrupt": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 117,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.08,
+    "max_temp_C": 54.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 35.0,
+      "min": 4.0,
+      "n": 117,
+      "p95": 54.0
+    },
+    "peak_rss_MiB": 6913.69,
+    "peak_vram_MiB": 12297.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 73.0,
+      "n": 117,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 204.02,
+      "median": 194.85,
+      "min": 42.87,
+      "n": 117,
+      "p95": 201.09
+    }
+  },
+  "sweep01/04-slice1024-interrupt": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 106,
+      "p95": 1328.0
+    },
+    "cores": 1.0,
+    "load_seconds": 5.166,
+    "max_temp_C": 55.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 25.0,
+      "min": 3.0,
+      "n": 106,
+      "p95": 55.0
+    },
+    "peak_rss_MiB": 6913.68,
+    "peak_vram_MiB": 12321.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 5.0,
+      "n": 106,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 221.65,
+      "median": 185.03,
+      "min": 44.78,
+      "n": 106,
+      "p95": 217.31
+    }
+  },
+  "sweep03/00-fence-interrupt": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 83,
+      "p95": 1328.0
+    },
+    "cores": 1.0,
+    "load_seconds": 5.178,
+    "max_temp_C": 50.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 0.0,
+      "n": 83,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6913.85,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 0.0,
+      "n": 83,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 239.83,
+      "median": 210.15,
+      "min": 42.62,
+      "n": 83,
+      "p95": 236.66
+    }
+  },
+  "sweep03/01-prod-interrupt": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 82,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.421,
+    "max_temp_C": 54.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 3.0,
+      "n": 82,
+      "p95": 51.0
+    },
+    "peak_rss_MiB": 6910.9,
+    "peak_vram_MiB": 12353.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 56.0,
+      "n": 82,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 244.74,
+      "median": 217.09,
+      "min": 43.82,
+      "n": 82,
+      "p95": 240.3
+    }
+  },
+  "sweep03/02-small-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 48,
+      "p95": 1328.0
+    },
+    "cores": 1.001,
+    "load_seconds": 5.052,
+    "max_temp_C": 52.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 25.0,
+      "min": 5.0,
+      "n": 48,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6911.75,
+    "peak_vram_MiB": 12017.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 80.0,
+      "n": 48,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 216.71,
+      "median": 178.47,
+      "min": 41.91,
+      "n": 48,
+      "p95": 212.75
+    }
+  },
+  "sweep03/03-threads-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 37,
+      "p95": 1328.0
+    },
+    "cores": 1.003,
+    "load_seconds": 5.096,
+    "max_temp_C": 54.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 6.0,
+      "n": 37,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6913.75,
+    "peak_vram_MiB": 12345.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 28.0,
+      "n": 37,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 244.25,
+      "median": 218.34,
+      "min": 42.38,
+      "n": 37,
+      "p95": 243.19
+    }
+  },
+  "sweep03/04-cpw2-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 38,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.102,
+    "max_temp_C": 54.0,
+    "mem_util_pct": {
+      "max": 61.0,
+      "median": 22.0,
+      "min": 5.0,
+      "n": 38,
+      "p95": 61.0
+    },
+    "peak_rss_MiB": 6913.66,
+    "peak_vram_MiB": 12345.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 27.0,
+      "n": 38,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 245.52,
+      "median": 223.005,
+      "min": 41.66,
+      "n": 38,
+      "p95": 244.72
+    }
+  },
+  "sweep03/05-memo-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1316.0,
+      "n": 36,
+      "p95": 1328.0
+    },
+    "cores": 0.995,
+    "load_seconds": 5.203,
+    "max_temp_C": 54.0,
+    "mem_util_pct": {
+      "max": 60.0,
+      "median": 22.0,
+      "min": 2.0,
+      "n": 36,
+      "p95": 59.0
+    },
+    "peak_rss_MiB": 6913.66,
+    "peak_vram_MiB": 12345.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 42.0,
+      "n": 36,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 250.1,
+      "median": 217.8,
+      "min": 43.73,
+      "n": 36,
+      "p95": 244.62
+    }
+  },
+  "variants01/00-one-cpu-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 12,
+      "p95": 1328.0
+    },
+    "cores": 1.225,
+    "load_seconds": 5.511,
+    "max_temp_C": 56.0,
+    "mem_util_pct": {
+      "max": 24.0,
+      "median": 23.0,
+      "min": 0.0,
+      "n": 12,
+      "p95": 24.0
+    },
+    "peak_rss_MiB": 6912.37,
+    "peak_vram_MiB": 12325.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 0.0,
+      "n": 12,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 242.8,
+      "median": 217.905,
+      "min": 40.73,
+      "n": 12,
+      "p95": 242.8
+    }
+  },
+  "variants02/00-fa256-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 53,
+      "p95": 1328.0
+    },
+    "cores": 1.002,
+    "load_seconds": 5.302,
+    "max_temp_C": 49.0,
+    "mem_util_pct": {
+      "max": 60.0,
+      "median": 35.0,
+      "min": 6.0,
+      "n": 53,
+      "p95": 60.0
+    },
+    "peak_rss_MiB": 6912.36,
+    "peak_vram_MiB": 11765.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 66.0,
+      "n": 53,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 198.26,
+      "median": 188.57,
+      "min": 42.89,
+      "n": 53,
+      "p95": 196.71
+    }
+  },
+  "variants02/01-plain256-tune": {
+    "clock_MHz": {
+      "max": 1328.0,
+      "median": 1328.0,
+      "min": 1328.0,
+      "n": 53,
+      "p95": 1328.0
+    },
+    "cores": 1.001,
+    "load_seconds": 5.474,
+    "max_temp_C": 51.0,
+    "mem_util_pct": {
+      "max": 57.0,
+      "median": 36.0,
+      "min": 6.0,
+      "n": 53,
+      "p95": 57.0
+    },
+    "peak_rss_MiB": 6912.54,
+    "peak_vram_MiB": 12549.0,
+    "sm_util_pct": {
+      "max": 100.0,
+      "median": 100.0,
+      "min": 56.0,
+      "n": 53,
+      "p95": 100.0
+    },
+    "watts": {
+      "max": 201.44,
+      "median": 193.8,
+      "min": 43.37,
+      "n": 53,
+      "p95": 200.04
+    }
+  }
+}

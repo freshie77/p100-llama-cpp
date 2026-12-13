@@ -200,6 +200,17 @@ if __name__=='__main__':
         proof.update(question=question,reply=res['choices'][0]['message']['content'],usage=res.get('usage'),
                      secondary_unchanged=proof['secondary']==peers)
         save(RUN/'restored.json',proof)
+        if not any(s['is_processing'] for s in live('slots')):
+            follow=dict(messages=[dict(role='user',content=question),
+                        dict(role='assistant',content=proof['reply']),
+                        dict(role='user',content='Subtract one from your previous answer. Reply with only the number.')],
+                        max_tokens=16,id_slot=1,temperature=0,cache_prompt=True,
+                        chat_template_kwargs={'enable_thinking':False})
+            try:
+                next_turn=live('v1/chat/completions',follow)
+                proof.update(followup=next_turn['choices'][0]['message']['content'],followup_usage=next_turn.get('usage'))
+            except (OSError,ValueError,KeyError) as err:
+                proof['followup_error']=type(err).__name__
         proof['snapshots']=[]
         for i,saved in snapshots.items():
             s=live('slots')[i]
@@ -214,3 +225,4 @@ if __name__=='__main__':
             (scratch/name).unlink()
         print('restored',st['MainPID'],repr(proof['reply']),proof['secondary_unchanged'])
         assert '42' in proof['reply'] and proof['secondary_unchanged']
+        assert '41' in proof.get('followup','')

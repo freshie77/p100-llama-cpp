@@ -1,0 +1,32 @@
+{
+  "preflight_to_ready_seconds": {
+    "capacity01": 116.082,
+    "control01": 56.685,
+    "pair01": 104.694,
+    "pair02": 146.55,
+    "state01": 79.253,
+    "state02": 175.449,
+    "sweep01": 120.427,
+    "sweep03": 106.634,
+    "variants01": 15.118,
+    "variants02": 39.697
+  },
+  "state": {
+    "state01": {
+      "append_prompt_ms": 186.148,
+      "bg_start_to_fg_end_ms": 2694.838516,
+      "bg_start_to_fg_first_ms": 2653.295768,
+      "full_prompt_ms": 1713.285,
+      "pause_ack_ms": 444.604419,
+      "state_restore_ms": 20.703
+    },
+    "state02": {
+      "append_prompt_ms": 190.312,
+      "bg_start_to_fg_end_ms": 2692.180722,
+      "bg_start_to_fg_first_ms": 2651.102197,
+      "full_prompt_ms": 1717.132,
+      "pause_ack_ms": 1902.155277,
+      "state_restore_ms": 21.684
+    }
+  }
+}
