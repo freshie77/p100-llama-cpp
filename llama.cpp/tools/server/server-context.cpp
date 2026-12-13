@@ -2964,20 +2964,6 @@ private:
     double cognitive_maintenance_token_credit = 0;
     int64_t cognitive_maintenance_credit_at = 0;
 
-    // Limit only splittable maintenance work. A scheduler turn is the first
-    // point at which a newly queued conversation can take priority.
-    static int32_t maintenance_slice() {
-        static const int32_t value = [] {
-            const char * arg = std::getenv("ANDREW_PREFILL_SLICE");
-            if (!arg) return 0;
-            for (int n : {128, 256, 512, 1024}) {
-                if (std::to_string(n) == arg) return n;
-            }
-            return 0;
-        }();
-        return value;
-    }
-
     int cognitive_foreground_slot() const {
         return slots.size() == 2 && slots[0].task && slots[0].task->params.cognitive_maintenance &&
             (!slots[1].task || !slots[1].task->params.cognitive_maintenance) ? 1 : 0;
@@ -3520,11 +3506,7 @@ private:
             bool add_ok = true; // false means the batch is full, skip remaining slots
 
             iterate(prefill_order, [&](server_slot & slot) {
-                int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
-                if (cognitive_scheduler && slots.size() == 2 && maintenance_slice() &&
-                    slot.task && slot.task->params.cognitive_maintenance && slot.can_split()) {
-                    slot_batch_limit = std::min(slot_batch_limit, maintenance_slice());
-                }
+                const int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
                 if (!add_ok || batch.size() >= slot_batch_limit) {
                     return; // batch is full, skip remaining slots
                 }
