@@ -35,9 +35,11 @@ only when its complete engine tree equals qualified `73d1432`, and records the
 actual build commit separately. No rebuild was performed while updating these
 notes and this hook.
 
-Engine changes/tests are committed. The final harness, documentation, and
-sanitized results commit/push remains pending. No production deployment or merge
-has occurred.
+Engine changes/tests, the final harness, documentation, and public evidence
+were committed and pushed on the independent branch. Payload commit
+`8c05e434ea5d208e8b4fbf2223c9f0ec6978f1f5` was independently verified on the
+remote. This closure update records delivery in `DELIVERY_RECEIPT.json`.
+No production deployment or merge has occurred.
 
 ## Completed measurements
 
@@ -120,9 +122,10 @@ acceptance limit even though targeted native-server state flows passed.
 
 Private replay has completed with 3/3 byte-identical outputs and a passing
 structural review. Manual semantic review remains blocked/incomplete. The final
-performance/resource analyses are complete; root will finish the audit and
-independent harness/results commit and push. No further engine changes or GPU
-work are planned, and no production readiness, merge, or deployment is claimed.
+performance/resource analyses, source/evidence audits, independent report review,
+and payload commit/push are complete. All 19 manifests and 740 artifacts passed
+the integrity audit. No further engine changes or GPU work are planned, and no
+production readiness, merge, or deployment is claimed.
 
 After the final component session, the recorded original primary service was
 active/running as PID 1253. Automatic recovery was verified with an empty error

@@ -165,9 +165,12 @@ conversational correctness. Private inputs, outputs, and opaque states remain
 outside the shareable evidence; this replay is excluded from cross-experiment
 ranking.
 
-No production-readiness claim is made. Root will complete the final source and
-evidence audit and commit/push the independent experiment branch. Engine changes
-are already committed; no merge or deployment is authorized.
+No production-readiness claim is made. The final source/evidence audit and
+independent review passed. Implementation, harness, documentation and public
+evidence were committed and pushed as `8c05e434ea5d208e8b4fbf2223c9f0ec6978f1f5`;
+the remote branch hash was independently verified. This closure update records
+that completed delivery. See `DELIVERY_RECEIPT.json`. No merge or deployment
+was performed or authorized.
 
 Use `EXPERIMENT_PROGRESS_20261213.md` as the session ledger,
 `FINAL_BUILD_CONFIRMATION.md` for actual final-build performance, and the

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-13",
+  "timezone": "America/New_York",
+  "branch": "experiment/qwen35-9b-pro-20261213",
+  "repository": "https://github.com/freshie77/p100-llama-cpp",
+  "payload_commit": "8c05e434ea5d208e8b4fbf2223c9f0ec6978f1f5",
+  "payload_remote_head_verified": true,
+  "qualified_engine_commit": "73d14323540f425d84cc4fecbc9673212c985a79",
+  "qualified_engine_tree": "a9a51d80d1be3739f9c286c3a09e03846f8bc3cf",
+  "candidate_executable_sha256": "754b0ad5772e5eca3a482f22ff135506fc2d1894b06028e8d55483da21325564",
+  "qualified_native_manifest_sha256": "cc2c94c251f26cd9d7fc12abccac8d224a43bdb19a86b37e21050b46e65ded6f",
+  "evidence_audit": {
+    "manifests": 19,
+    "artifacts": 740,
+    "artifact_bytes": 8312586,
+    "issues": []
+  },
+  "production_at_delivery": {
+    "MainPID": 1253,
+    "ActiveState": "active",
+    "SubState": "running",
+    "original_command_environment_configuration_executable_and_libraries_match_initial": true,
+    "protected_process_errors": [],
+    "active_owned_benchmark_units": [],
+    "unverified_sessions": [],
+    "last_two_turn_native_conversation_verified": true,
+    "identical_warmed_slot_contents_restored": false
+  },
+  "experiment_complete": true,
+  "full_production_qualification": false,
+  "unresolved_limits": [
+    "Native pending-recurrent rollback assertion fails in both bundles; subsequent partial, dirty-context and multi-sequence rollback stages not reached",
+    "Private replay establishes exact bytes for three fixtures; independent contextual semantic quality remains unreviewed",
+    "Full Runtime routing/publication, auxiliary transfer and media comprehension not exercised"
+  ],
+  "production_deployed": false,
+  "closure_scope": "This receipt and continuity wording record the verified payload delivery; they do not modify the qualified engine or sealed evidence."
+}
