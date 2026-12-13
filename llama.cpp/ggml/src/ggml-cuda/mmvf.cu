@@ -3,6 +3,7 @@
 #include "unary.cuh"
 #include "mmvf.cuh"
 #include "convert.cuh"
+#include "mmvf-gp100-bf16-head.cuh"
 
 template <typename T, typename type_acc, int ncols_dst, int block_size, bool has_fusion = false, bool is_multi_token_id = false>
 static __global__ void mul_mat_vec_f(
@@ -697,6 +698,17 @@ void ggml_cuda_mul_mat_vec_f(ggml_backend_cuda_context & ctx, const ggml_tensor 
     const int64_t stride_channel_y   = ids ? s11  : s12;
 
     const int64_t ids_stride = ids ? ids->nb[1] / ggml_type_size(ids->type) : 0;
+
+    static const bool gp100_bf16_head = getenv("GGML_CUDA_GP100_BF16_HEAD") != nullptr &&
+        std::atoi(getenv("GGML_CUDA_GP100_BF16_HEAD")) != 0;
+    if (gp100_bf16_head && cc == GGML_CUDA_CC_PASCAL && !ids && !fusion &&
+        src0->type == GGML_TYPE_BF16 && ne00 == 4096 && ne01 == 248320 &&
+        ne02 == 1 && ne03 == 1 && ne11 == 1 && ne12 == 1 && ne13 == 1 &&
+        ggml_is_contiguous(src0) && ggml_is_contiguous(src1) && ggml_is_contiguous(dst)) {
+        ggml_cuda_gp100_bf16_head_kernel<<<248320, 256, 0, ctx.stream()>>>(
+            static_cast<const nv_bfloat16 *>(src0->data), src1_d, dst_d);
+        return;
+    }
 
     switch (src0->type) {
         case GGML_TYPE_F32: {

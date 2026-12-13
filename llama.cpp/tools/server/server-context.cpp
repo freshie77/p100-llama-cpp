@@ -1,5 +1,6 @@
 #include "server-context.h"
 #include "prompt-checkpoint.h"
+#include "cognitive-prefill-budget.h"
 #include "resident-prompt.h"
 #include "server-chat.h"
 #include "server-common.h"
@@ -2954,6 +2955,7 @@ private:
 #endif
 
     bool cognitive_scheduler = std::getenv("LLAMA_ARG_COGNITIVE_SCHEDULER") != nullptr;
+    server_cognitive_prefill_budget cognitive_prefill_budget{std::getenv("LLAMA_ARG_COGNITIVE_PREFILL_SLICE_MS")};
     double cognitive_solo_us = 0;
     double cognitive_parallel_us = 0;
     double cognitive_prefill_us_per_token = 0;
@@ -3400,7 +3402,19 @@ private:
             // a new foreground request or an aged background progress deadline.
             n_batch = std::min(n_batch, n_ubatch);
         }
-        if (cognitive_scheduler && slots.size() == 2 && slots[cognitive_foreground_slot()].scheduler_paused) {
+        if (cognitive_scheduler && slots.size() == 2 && cognitive_prefill_budget.enabled()) {
+            bool has_background_prompt = false;
+            bool background_only = true;
+            for (const auto & slot : slots) {
+                if (!slot.task || !slot.is_processing() || slot.execution_paused() || slot.scheduler_paused) {
+                    continue;
+                }
+                background_only &= slot.task->params.cognitive_maintenance &&
+                    slot.can_split() && !slot.task->tokens.has_media();
+                has_background_prompt |= slot.state == SLOT_STATE_STARTED || slot.state == SLOT_STATE_PROCESSING_PROMPT;
+            }
+            n_batch = cognitive_prefill_budget.limit(n_batch, n_ubatch, background_only && has_background_prompt);
+        } else if (cognitive_scheduler && slots.size() == 2 && slots[cognitive_foreground_slot()].scheduler_paused) {
             // Use measured decode and prefill costs to bound an aged work quantum.
             // Idle work keeps the full configured batch and microbatch.
             const int32_t quantum = cognitive_solo_us > 0 && cognitive_prefill_us_per_token > 0 ?
@@ -4077,11 +4091,23 @@ private:
         }
 
         bool has_output = false;
+        bool bounded_background = cognitive_scheduler && slots.size() == 2 && cognitive_prefill_budget.enabled();
+        int32_t background_prompt_count = 0;
         std::set<int> prompt_slots;
         for (int i = off; i < off + batch_view.n_tokens; ++i) {
-            has_output |= batch.tokens[i].output;
-            if (batch.tokens[i].is_prompt) prompt_slots.insert(batch.tokens[i].id_slot);
+            const auto & item = batch.tokens[i];
+            has_output |= item.output;
+            if (bounded_background) {
+                const auto & slot = slots[item.id_slot];
+                bounded_background = slot.task && slot.task->params.cognitive_maintenance &&
+                    slot.can_split() && !slot.task->tokens.has_media();
+            }
+            if (item.is_prompt) {
+                prompt_slots.insert(item.id_slot);
+                ++background_prompt_count;
+            }
         }
+        bounded_background &= background_prompt_count > 0;
 
         // yield to the queue, so we can still handle metrics tasks while decoding
         // note: the sync is done here too, so that the wait is also covered by the yield
@@ -4092,13 +4118,16 @@ private:
             const int64_t decode_start = ggml_time_us();
             ret = llama_decode(ctx_tgt, batch_view);
             decode_us = ggml_time_us() - decode_start;
-            if (ret == 0 && has_output) {
+            if (ret == 0 && (has_output || bounded_background)) {
                 const int64_t sync_start = ggml_time_us();
                 llama_synchronize(ctx_tgt);
                 sync_us = ggml_time_us() - sync_start;
             }
         });
         const int64_t queue_us = std::max<int64_t>(0, ggml_time_us() - dispatch_start - decode_us - sync_us);
+        if (ret == 0 && bounded_background) {
+            cognitive_prefill_budget.observe(background_prompt_count, decode_us + sync_us + queue_us, has_output);
+        }
         for (int id : prompt_slots) {
             auto & stats = slots[id].stats;
             if (!stats.is_set()) continue;
@@ -5075,7 +5104,7 @@ static json get_res_props(const server_context_meta & meta, const common_params 
         { "inference_state_features", json {
             {"bounded_maintenance", 1}, {"exact_cached_append", 1},
             {"full_hybrid_rewind_state", 1}, {"numerical_readiness_validation", 1}, {"numerically_safe_recurrent_reset", 1}, {"isolated_numeric_sanitize", 1}, {"sanitized_state_restore", 1},
-            {"deadline_weighted_batching", 1}, {"resident_prompt_protocol", 1},
+            {"deadline_weighted_batching", 1}, {"resident_prompt_protocol", 1}, {"bounded_background_prefill", 1},
         } },
         { "inference_state_configuration", json {
             {"context_per_slot", meta.slot_n_ctx}, {"parallel", params.n_parallel},
@@ -5087,6 +5116,7 @@ static json get_res_props(const server_context_meta & meta, const common_params 
             {"vision_projector", params.mmproj.path}, {"vision_projector_on_gpu", params.mmproj_use_gpu},
             {"slot_save_path", params.slot_save_path},
             {"cognitive_scheduler", std::getenv("LLAMA_ARG_COGNITIVE_SCHEDULER") != nullptr},
+            {"background_prefill_slice_ms", server_cognitive_prefill_budget(std::getenv("LLAMA_ARG_COGNITIVE_PREFILL_SLICE_MS")).target_ms},
         } },
         { "default_generation_settings", default_generation_settings_for_props },
         { "total_slots",                 params.n_parallel },
