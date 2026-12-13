@@ -5104,7 +5104,7 @@ static json get_res_props(const server_context_meta & meta, const common_params 
         { "inference_state_features", json {
             {"bounded_maintenance", 1}, {"exact_cached_append", 1},
             {"full_hybrid_rewind_state", 1}, {"numerical_readiness_validation", 1}, {"numerically_safe_recurrent_reset", 1}, {"isolated_numeric_sanitize", 1}, {"sanitized_state_restore", 1},
-            {"deadline_weighted_batching", 1}, {"resident_prompt_protocol", 1}, {"bounded_background_prefill", 1},
+            {"deadline_weighted_batching", 1}, {"resident_prompt_protocol", 1},
         } },
         { "inference_state_configuration", json {
             {"context_per_slot", meta.slot_n_ctx}, {"parallel", params.n_parallel},
