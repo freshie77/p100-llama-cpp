@@ -4,6 +4,34 @@
 #include "mmvf.cuh"
 #include "convert.cuh"
 
+#if defined(__CUDACC__) && !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
+// Defiant Fable has a single BF16 [4096, 248320] output matrix.
+// Keep the generic 256-lane pair order and both XOR reductions.
+static __global__ void gp100_qwen35_head(const nv_bfloat162 * __restrict__ x,
+                                         const float2 * __restrict__ y,
+                                         float * __restrict__ dst) {
+    const int lane = threadIdx.x;
+    const int row = blockIdx.x;
+    float acc = 0.0f;
+#pragma unroll
+    for (int i = 0; i < 8; ++i) {
+        const int k = lane + 256*i;
+        const nv_bfloat162 w = x[row*2048 + k];
+        const float2 a = y[k];
+        ggml_cuda_mad(acc, w.x, a.x);
+        ggml_cuda_mad(acc, w.y, a.y);
+    }
+    __shared__ float partial[8];
+    acc = warp_reduce_sum<32>(acc);
+    if ((lane & 31) == 0) partial[lane/32] = acc;
+    __syncthreads();
+    if (lane < 32) {
+        const float sum = warp_reduce_sum<32>(lane < 8 ? partial[lane] : 0.0f);
+        if (lane == 0) dst[row] = sum;
+    }
+}
+#endif
+
 template <typename T, typename type_acc, int ncols_dst, int block_size, bool has_fusion = false, bool is_multi_token_id = false>
 static __global__ void mul_mat_vec_f(
         const T * x_ptr, const float * y_ptr, const int32_t * ids_ptr, const ggml_cuda_mm_fusion_args_device fusion, float * dst_ptr,
@@ -445,6 +473,22 @@ void launch_mul_mat_vec_f_cuda(
     }
 
     const bool has_fusion = fusion.gate != nullptr || fusion.x_bias != nullptr || fusion.gate_bias != nullptr;
+
+#if defined(__CUDACC__) && !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
+    if constexpr (std::is_same_v<T, nv_bfloat16> && ncols_dst == 1 && !is_multi_token_id) {
+        static const bool enabled = [] {
+            const char * flag = getenv("ANDREW_GP100_HEAD");
+            return flag && flag[0] == '1' && flag[1] == 0;
+        }();
+        if (enabled && !ids && !has_fusion && ncols == 4096 && nrows == 248320 &&
+            stride_row == 4096 && nchannels_dst == 1 && nsamples_or_ntokens == 1 &&
+            ggml_cuda_info().devices[device].cc == GGML_CUDA_CC_PASCAL && block_size_best == 256) {
+            gp100_qwen35_head<<<248320, 256, 0, stream>>>(
+                reinterpret_cast<const nv_bfloat162 *>(x), reinterpret_cast<const float2 *>(y), dst);
+            return;
+        }
+    }
+#endif
 
     const int nbytes_shared = warp_size*sizeof(float) + (has_fusion ? warp_size*sizeof(float) : 0);
     const dim3 block_nums(nrows, nchannels_dst, nsamples_or_ntokens);

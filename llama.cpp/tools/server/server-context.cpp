@@ -2964,6 +2964,20 @@ private:
     double cognitive_maintenance_token_credit = 0;
     int64_t cognitive_maintenance_credit_at = 0;
 
+    // Limit only splittable maintenance work. A scheduler turn is the first
+    // point at which a newly queued conversation can take priority.
+    static int32_t maintenance_slice() {
+        static const int32_t value = [] {
+            const char * arg = std::getenv("ANDREW_PREFILL_SLICE");
+            if (!arg) return 0;
+            for (int n : {128, 256, 512, 1024}) {
+                if (std::to_string(n) == arg) return n;
+            }
+            return 0;
+        }();
+        return value;
+    }
+
     int cognitive_foreground_slot() const {
         return slots.size() == 2 && slots[0].task && slots[0].task->params.cognitive_maintenance &&
             (!slots[1].task || !slots[1].task->params.cognitive_maintenance) ? 1 : 0;
@@ -3506,7 +3520,11 @@ private:
             bool add_ok = true; // false means the batch is full, skip remaining slots
 
             iterate(prefill_order, [&](server_slot & slot) {
-                const int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
+                int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
+                if (cognitive_scheduler && slots.size() == 2 && maintenance_slice() &&
+                    slot.task && slot.task->params.cognitive_maintenance && slot.can_split()) {
+                    slot_batch_limit = std::min(slot_batch_limit, maintenance_slice());
+                }
                 if (!add_ok || batch.size() >= slot_batch_limit) {
                     return; // batch is full, skip remaining slots
                 }
@@ -4087,12 +4105,21 @@ private:
         // note: the sync is done here too, so that the wait is also covered by the yield
         int ret = 0;
         int64_t decode_us = 0, sync_us = 0;
+        // Keep at most one maintenance prefill in flight. Without a fence,
+        // the next decode may already be queued when a conversation arrives.
+        static const bool fence = [] {
+            const char * flag = std::getenv("ANDREW_MAINTENANCE_FENCE");
+            return flag && flag[0] == '1' && flag[1] == 0;
+        }();
+        const bool drain = fence && !has_output && cognitive_scheduler && slots.size() == 2 &&
+            prompt_slots.size() == 1 && slots[*prompt_slots.begin()].task &&
+            slots[*prompt_slots.begin()].task->params.cognitive_maintenance;
         const int64_t dispatch_start = ggml_time_us();
         queue_tasks.yield_to_queue([&]() {
             const int64_t decode_start = ggml_time_us();
             ret = llama_decode(ctx_tgt, batch_view);
             decode_us = ggml_time_us() - decode_start;
-            if (ret == 0 && has_output) {
+            if (ret == 0 && (has_output || drain)) {
                 const int64_t sync_start = ggml_time_us();
                 llama_synchronize(ctx_tgt);
                 sync_us = ggml_time_us() - sync_start;

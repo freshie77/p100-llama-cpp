@@ -13,6 +13,8 @@
 #include <cfloat>
 #include <cmath>
 #include <cstdarg>
+#include <cstdlib>
+#include <string_view>
 #include <cstring>
 #include <forward_list>
 #include <limits>
@@ -607,7 +609,37 @@ struct llm_tokenizer_bpe_session {
         symbols_final.clear();
         auto tok_pre = vocab.get_pre_type();
 
+        // Each regex word merges independently. Views live only until this
+        // fragment ends. Store indices since symbols_final may reallocate.
+        static const bool enabled = [] {
+            const auto * value = std::getenv("ANDREW_QWEN_MEMO");
+            return value && std::string_view(value) == "1";
+        }();
+        const bool reuse = enabled && tok_pre == LLAMA_VOCAB_PRE_TYPE_QWEN35 && word_collection.size() >= 32;
+        std::unordered_map<std::string_view, std::pair<size_t, size_t>> memo;
+        if (reuse) memo.reserve(std::min<size_t>(word_collection.size(), 1024));
+
+        auto append_symbol = [&](llm_symbol sym) {
+            sym.prev = final_prev_index;
+            sym.next = -1;
+            if (final_prev_index != -1) {
+                symbols_final[final_prev_index].next = symbols_final.size();
+            }
+            symbols_final.emplace_back(sym);
+            final_prev_index = symbols_final.size() - 1;
+        };
+
         for (const auto & word : word_collection) {
+            const size_t begin = symbols_final.size();
+            if (reuse) {
+                const auto hit = memo.find(word);
+                if (hit != memo.end()) {
+                    for (size_t i = hit->second.first; i < hit->second.second; ++i) {
+                        append_symbol(symbols_final[i]);
+                    }
+                    continue;
+                }
+            }
             work_queue = llm_bigram_bpe::queue();
             symbols.clear();
 
@@ -675,14 +707,11 @@ struct llm_tokenizer_bpe_session {
             // add the finished tokens to the final list keeping correct order for next and prev
             for (auto & sym : symbols) {
                 if (sym.n > 0) {
-                    sym.prev = final_prev_index;
-                    sym.next = -1;
-                    if (final_prev_index != -1) {
-                        symbols_final[final_prev_index].next = symbols_final.size();
-                    }
-                    symbols_final.emplace_back(sym);
-                    final_prev_index = symbols_final.size() - 1;
+                    append_symbol(sym);
                 }
+            }
+            if (reuse && memo.size() < 1024) {
+                memo.emplace(word, std::make_pair(begin, symbols_final.size()));
             }
         }
 
