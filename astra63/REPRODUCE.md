@@ -42,9 +42,31 @@ bash "$S/session.sh" fence-repeat fence:interrupt:3 prod:interrupt:3
 bash "$S/session.sh" variants-repeat fa256:tune:3 plain256:tune:3
 ```
 
-The separate placement screen in variants01 used --n-gpu-layers 32 with the experiment flags off. It aborted with a CUDA illegal access and is excluded from the repeat sequence. The discarded slice experiments used d0210a5, before the selected implementation. The first baseline captured installed service metadata and passive timings with inventory.py and measured the production executable in isolation before the experimental GPU screens.
+The separate placement screen in variants01 used --n-gpu-layers 32 with the experiment flags off. It aborted with a CUDA illegal access and is excluded from the repeat sequence. The discarded slice experiments used the pre-fence source described below. The first baseline captured installed service metadata and passive timings with inventory.py and measured the production executable in isolation before the experimental GPU screens.
 
 common.py is the frozen cross-experiment workload. The fixed-conversation-v1 prompts come from the read-only Runtime fixture. qualification.py is the frozen shared qualification-v1.py extension. The native fixture tests behavior at the model boundary and bypasses Runtime retrieval. No authenticated chat is written. extra.py supplies synthetic append, boundary and sustained-generation checks. An earlier baseline-only capture measured the production executable on its own two original native prompt sequences. No equivalent private replay is in the final harness. Compare only rows with the same request hashes. No private text or token files are committed.
+
+## Identifying the screening binaries
+
+The first build directory was configured at the baseline commit. Both early screening builds therefore printed b48-e9fcc42 even with local changes. Use the launch.json revision field, which hashes server-context.cpp, along with the feature environment. The fresh selected build identifies itself as b50-a934996. The paired control launches used the actual packaged binary and its libraries. The paired candidate launches used build-final and its libraries. The release file hashes and the selected build hashes are in measurements/manifest.json.
+
+| Runs | Server source | SHA-256 prefix |
+| --- | --- | --- |
+| Every prod block | e9fcc42 | c8a8ce8b4f2a |
+| sweep01 head and slices | d0210a5 before the fence was added | 9098c19f97ba |
+| sweep03 single-feature and tuning blocks | d0210a5 | aaaa1ca39d2d |
+| pair01 and pair02 final, state02 and placement/attention screens | a934996 | 1308e246e7a7 |
+
+For sweep01 only, in a separate disposable copy at d0210a5 remove the server-context.cpp fence change introduced between e9fcc42 and a934996. That diff touches only the fence when restricted to this path. The exact file digest was independently reconstructed from Git and verified against the sweep01 launch record. The following commands verify it without checking out a different commit or modifying any file.
+
+```bash
+git show d0210a5:llama.cpp/tools/server/server-context.cpp \
+  | sed '/^        \/\/ Keep at most one maintenance prefill in flight\./,/^            slots\[\*prompt_slots.begin()\].task->params.cognitive_maintenance;/d;s/if (ret == 0 \&\& (has_output || drain)) {/if (ret == 0 \&\& has_output) {/' \
+  | sha256sum
+# 9098c19f97ba5646b5ac87122178a87bf6a480973e086266c1eb2003351e9805
+```
+
+The early microbatch tests used ANDREW_PREFILL_SLICE values 256, 512 and 1024, with the common interrupt workload. The retained tree omits this rejected feature. The hardware runner should always target the selected build for new comparisons.
 
 ## Evidence
 
