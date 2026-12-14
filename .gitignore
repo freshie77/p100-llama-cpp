@@ -6,3 +6,9 @@
 
 # build of the bundled llama.cpp
 /llama.cpp/build/
+
+# Local qualification build outputs
+/build/
+/combined-build.log
+/rebuild-aging.log
+/qualification/scheduler-prefill-test

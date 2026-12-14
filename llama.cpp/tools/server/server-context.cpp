@@ -3424,12 +3424,14 @@ private:
                 has_background_prompt |= slot.state == SLOT_STATE_STARTED || slot.state == SLOT_STATE_PROCESSING_PROMPT;
             }
             n_batch = cognitive_prefill_budget.limit(n_batch, n_ubatch, background_only && has_background_prompt);
-        } else if (cognitive_scheduler && slots.size() == 2 && slots[cognitive_foreground_slot()].scheduler_paused) {
-            // Use measured decode and prefill costs to bound an aged work quantum.
-            // Idle work keeps the full configured batch and microbatch.
+        }
+        if (cognitive_scheduler && slots.size() == 2 && slots[cognitive_foreground_slot()].scheduler_paused) {
+            // Preserve the existing aged-maintenance progress guarantee even when
+            // the optional adaptive prefill budget is enabled. Apply both limits;
+            // the stricter measured quantum wins.
             const int32_t quantum = cognitive_solo_us > 0 && cognitive_prefill_us_per_token > 0 ?
                 (int32_t) (12 * cognitive_solo_us / cognitive_prefill_us_per_token) : n_ubatch;
-            n_batch = std::max(32, std::min(n_ubatch, quantum));
+            n_batch = std::min(n_batch, std::max(32, std::min(n_ubatch, quantum)));
         }
 
         auto & alora_scale       = batch.alora_scale;
