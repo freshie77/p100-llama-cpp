@@ -14,3 +14,6 @@
 /qualification/scheduler-prefill-test
 
 /rebuild-budget-sweep.log
+
+__pycache__/
+*.py[cod]
