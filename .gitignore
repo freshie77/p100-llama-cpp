@@ -12,3 +12,5 @@
 /combined-build.log
 /rebuild-aging.log
 /qualification/scheduler-prefill-test
+
+/rebuild-budget-sweep.log

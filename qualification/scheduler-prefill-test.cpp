@@ -10,7 +10,7 @@ int main() {
     assert(disabled.limit(4096, 2048, true) == 4096);
     assert(server_cognitive_prefill_budget("0").limit(4096, 2048, true) == 4096);
 
-    const char * invalid[] = {"", "abc", "-1", "0.5", "1001", "nan", "NaN", "inf", "1e999", "1e-999", "100ms", "100 "};
+    const char * invalid[] = {"", "abc", "-1", "0.5", "3001", "nan", "NaN", "inf", "1e999", "1e-999", "100ms", "100 "};
     for (const char * value : invalid) {
         bool rejected = false;
         try {
@@ -22,6 +22,8 @@ int main() {
     }
     assert(server_cognitive_prefill_budget("1").target_ms == 1);
     assert(server_cognitive_prefill_budget("1000").target_ms == 1000);
+    assert(server_cognitive_prefill_budget("1500").target_ms == 1500);
+    assert(server_cognitive_prefill_budget("3000").target_ms == 3000);
     assert(server_cognitive_prefill_budget("100.5").target_ms == 100.5);
 
     server_cognitive_prefill_budget budget("100");
@@ -35,7 +37,7 @@ int main() {
 
     budget.observe(64, 64000);
     assert(budget.cost_us == 1000);
-    assert(budget.limit(2048, 2048, true) == 80);
+    assert(budget.limit(2048, 2048, true) == 100);
     assert(budget.limit(2048, 2048, false) == 2048);
     budget.observe(32, 128000);
     assert(budget.cost_us == 4000);
@@ -63,16 +65,22 @@ int main() {
     budget.cost_us = 1e300;
     assert(budget.limit(2048, 2048, true) == 32);
 
+    server_cognitive_prefill_budget balanced("2000");
+    balanced.observe(64, 128000);
+    assert(balanced.cost_us == 2000);
+    assert(balanced.limit(4096, 4096, true) == 1000);
+    assert(balanced.limit(4096, 4096, false) == 4096);
+
     server_cognitive_prefill_budget steady("1000");
     steady.observe(64, 128000);
     assert(steady.cost_us == 2000);
-    assert(steady.limit(2048, 2048, true) == 400);
+    assert(steady.limit(2048, 2048, true) == 500);
     steady.observe(1, 180000, true);
     assert(steady.cost_us == 2000);
-    assert(steady.limit(2048, 2048, true) == 400);
+    assert(steady.limit(2048, 2048, true) == 500);
     steady.observe(400, 1200000, false);
     assert(steady.cost_us == 3000);
-    assert(steady.limit(2048, 2048, true) == 266);
+    assert(steady.limit(2048, 2048, true) == 333);
 
     server_cognitive_prefill_budget only_terminal("1000");
     only_terminal.observe(1, 180000, true);

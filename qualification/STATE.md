@@ -12,3 +12,11 @@ Run c launched: dualpausevision-60000. Pending completion and restoration. Next:
 - Adaptive deep state is not bitwise identical (92,024,520/2,178,889,280 serialized bytes differ). Same outputs across pause/uninterrupted run; restored states yielded identical 128-token and 512-token continuations. Top-20 first-token probability sets overlap 20/20, same top-1, mean abs common logprob delta 0.0403, max 0.1412; top-1 logprob delta 0.000049.
 - Production restored and verified after each run; current primary service and secondary 2B/ASR health verified. No production deployment.
 See REPORT.md and run directories listed there.
+
+
+2026-12-14 adaptive budget tuning:
+- Swept actual adaptive slice targets 1000/1500/2000/2500 ms, three matched concurrent trials each, after the scheduler-aging fix. Updated the estimate scale from 800 to 1000 so the setting represents actual milliseconds, and expanded the validated target range to 3000 ms.
+- Selected 2000 ms for the combined experimental variant: short-workload median foreground TTFT 1427 ms vs 2113 ms static; background 21.65 s vs 20.06 s. The 1000 ms target was 1057 ms / 22.79 s; 1500 ms 1115 ms / 22.84 s; 2500 ms 1713 ms / 21.05 s. All foreground output IDs matched.
+- Ran three 512-token background maintenance-generation trials: static median foreground TTFT 2116 ms and background completion 29.69 s; adaptive 2000 ms 1432 ms and 31.18 s. Foreground IDs identical, background generation 49.87-49.88 t/s. Background text/token sequences vary with batch geometry, but all six summaries retained Cedar=Amber, Willow=Violet, 531 records, and original-report/correction facts.
+- Exact helper scripts and full JSONL evidence retained in qualification/harness/, qualification/PREFILL_BUDGET_SWEEP.md, and runs combined-20261214-m / -n.
+- Proposed experimental default: 2000 ms. No production deployment. Primary 9B and secondary 2B services restored and healthy after supervised runs.
