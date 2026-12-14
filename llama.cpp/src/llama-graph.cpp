@@ -332,12 +332,34 @@ void llm_graph_input_rs::set_input(const llama_ubatch * ubatch) {
     const int64_t n_rs = mctx->get_n_rs();
 
     if (s_copy) {
-        GGML_ASSERT(ggml_backend_buffer_is_host(s_copy->buffer));
-        int32_t * data = (int32_t *) s_copy->data;
+        // The rolling graph consumes only the expanded history input; the
+        // legacy current-row input is then unallocated because it is unused.
+        ggml_tensor * copy_input = s_copy_history ? s_copy_history : s_copy;
+        GGML_ASSERT(ggml_backend_buffer_is_host(copy_input->buffer));
+        int32_t * data = (int32_t *) copy_input->data;
 
         // assuming copy destinations ALWAYS happen ONLY on the cells between head and head+n
         for (uint32_t i = 0; i < n_rs; ++i) {
             data[i] = mctx->s_copy(i);
+        }
+
+        if (s_copy_history) {
+            GGML_ASSERT(ggml_backend_buffer_is_host(s_copy_history->buffer));
+            int32_t * history = (int32_t *) s_copy_history->data;
+            const uint32_t size = mctx->get_size();
+            const uint32_t slots = mctx->get_history_slots();
+            for (uint32_t slot = 0; slot < slots; ++slot) {
+                for (uint32_t i = 0; i < n_rs; ++i) {
+                    GGML_ASSERT(data[i] >= 0);
+                    const uint32_t source_slot = data[i] / size;
+                    const uint32_t source_cell = data[i] % size;
+                    // Out-of-range history is never accepted by seq_rm. Clamp
+                    // its unused storage so a pending rollback cannot gather
+                    // beyond the allocated snapshot planes.
+                    history[slot*n_rs + i] =
+                        std::min(source_slot + slot, slots - 1)*size + source_cell;
+                }
+            }
         }
     }
 }
@@ -356,6 +378,12 @@ bool llm_graph_input_rs::can_reuse(const llm_graph_params & params) {
 
     res &= head == mctx->get_head();
     res &= rs_z == mctx->get_rs_z();
+    if (s_copy_history) {
+        res &= s_copy_history->ne[0] == (int64_t) mctx->get_n_rs()*mctx->get_history_slots();
+        res &= history_n_tokens == params.ubatch.n_seq_tokens;
+    } else {
+        res &= mctx->get_history_slots() == 0;
+    }
 
     return res;
 }
@@ -1097,17 +1125,8 @@ void llm_graph_input_mem_hybrid::set_input(const llama_ubatch * ubatch) {
         mctx->get_attn()->set_input_v_rot(inp_attn->self_v_rot);
     }
 
-    const int64_t n_rs = mctx->get_recr()->get_n_rs();
-
-    if (inp_rs->s_copy) {
-        GGML_ASSERT(ggml_backend_buffer_is_host(inp_rs->s_copy->buffer));
-        int32_t * data = (int32_t *) inp_rs->s_copy->data;
-
-        // assuming copy destinations ALWAYS happen ONLY on the cells between head and head+n
-        for (uint32_t i = 0; i < n_rs; ++i) {
-            data[i] = mctx->get_recr()->s_copy(i);
-        }
-    }
+    inp_rs->mctx = mctx->get_recr();
+    inp_rs->set_input(ubatch);
 }
 
 bool llm_graph_input_mem_hybrid::can_reuse(const llm_graph_params & params) {
@@ -1129,6 +1148,13 @@ bool llm_graph_input_mem_hybrid::can_reuse(const llm_graph_params & params) {
 
     res &= inp_rs->head == mctx->get_recr()->get_head();
     res &= inp_rs->rs_z == mctx->get_recr()->get_rs_z();
+    if (inp_rs->s_copy_history) {
+        res &= inp_rs->s_copy_history->ne[0] ==
+            (int64_t) mctx->get_recr()->get_n_rs()*mctx->get_recr()->get_history_slots();
+        res &= inp_rs->history_n_tokens == params.ubatch.n_seq_tokens;
+    } else {
+        res &= mctx->get_recr()->get_history_slots() == 0;
+    }
 
     return res;
 }
@@ -1141,17 +1167,8 @@ void llm_graph_input_mem_hybrid_k::set_input(const llama_ubatch * ubatch) {
 
     mctx->get_attn()->set_input_kq_mask(inp_attn->self_kq_mask, ubatch, cparams.causal_attn);
 
-    const int64_t n_rs = mctx->get_recr()->get_n_rs();
-
-    if (inp_rs->s_copy) {
-        GGML_ASSERT(ggml_backend_buffer_is_host(inp_rs->s_copy->buffer));
-        int32_t * data = (int32_t *) inp_rs->s_copy->data;
-
-        // assuming copy destinations ALWAYS happen ONLY on the cells between head and head+n
-        for (uint32_t i = 0; i < n_rs; ++i) {
-            data[i] = mctx->get_recr()->s_copy(i);
-        }
-    }
+    inp_rs->mctx = mctx->get_recr();
+    inp_rs->set_input(ubatch);
 }
 
 bool llm_graph_input_mem_hybrid_k::can_reuse(const llm_graph_params & params) {
@@ -1172,6 +1189,13 @@ bool llm_graph_input_mem_hybrid_k::can_reuse(const llm_graph_params & params) {
 
     res &= inp_rs->head == mctx->get_recr()->get_head();
     res &= inp_rs->rs_z == mctx->get_recr()->get_rs_z();
+    if (inp_rs->s_copy_history) {
+        res &= inp_rs->s_copy_history->ne[0] ==
+            (int64_t) mctx->get_recr()->get_n_rs()*mctx->get_recr()->get_history_slots();
+        res &= inp_rs->history_n_tokens == params.ubatch.n_seq_tokens;
+    } else {
+        res &= mctx->get_recr()->get_history_slots() == 0;
+    }
 
     return res;
 }
@@ -1215,17 +1239,8 @@ void llm_graph_input_mem_hybrid_iswa::set_input(const llama_ubatch * ubatch) {
         attn_ctx->get_swa()->set_input_v_rot(inp_attn->self_v_rot_swa);
     }
 
-    const int64_t n_rs = mctx->get_recr()->get_n_rs();
-
-    if (inp_rs->s_copy) {
-        GGML_ASSERT(ggml_backend_buffer_is_host(inp_rs->s_copy->buffer));
-        int32_t * data = (int32_t *) inp_rs->s_copy->data;
-
-        // assuming copy destinations ALWAYS happen ONLY on the cells between head and head+n
-        for (uint32_t i = 0; i < n_rs; ++i) {
-            data[i] = mctx->get_recr()->s_copy(i);
-        }
-    }
+    inp_rs->mctx = mctx->get_recr();
+    inp_rs->set_input(ubatch);
 }
 
 bool llm_graph_input_mem_hybrid_iswa::can_reuse(const llm_graph_params & params) {
@@ -1260,6 +1275,13 @@ bool llm_graph_input_mem_hybrid_iswa::can_reuse(const llm_graph_params & params)
 
     res &= inp_rs->head == mctx->get_recr()->get_head();
     res &= inp_rs->rs_z == mctx->get_recr()->get_rs_z();
+    if (inp_rs->s_copy_history) {
+        res &= inp_rs->s_copy_history->ne[0] ==
+            (int64_t) mctx->get_recr()->get_n_rs()*mctx->get_recr()->get_history_slots();
+        res &= inp_rs->history_n_tokens == params.ubatch.n_seq_tokens;
+    } else {
+        res &= mctx->get_recr()->get_history_slots() == 0;
+    }
 
     return res;
 }
@@ -3463,6 +3485,12 @@ static std::unique_ptr<llm_graph_input_rs> build_rs_inp_impl(
     inp->s_copy_main  = ggml_view_1d(ctx0, inp->s_copy, n_seqs, 0);
     inp->s_copy_extra = ggml_view_1d(ctx0, inp->s_copy, n_rs - n_seqs, n_seqs * inp->s_copy->nb[0]);
 
+    if (const uint32_t slots = mctx_cur->get_history_slots()) {
+        inp->s_copy_history = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, n_rs*slots);
+        ggml_set_input(inp->s_copy_history);
+        inp->history_n_tokens = ubatch.n_seq_tokens;
+    }
+
     inp->head = mctx_cur->get_head();
     inp->rs_z = mctx_cur->get_rs_z();
 
@@ -3484,6 +3512,49 @@ ggml_tensor * llm_graph_context::build_rs(
             int32_t   n_seqs,
         const llm_graph_get_rows_fn & get_state_rows) const {
     const auto * kv_state = inp->mctx;
+
+    if (inp->s_copy_history) {
+        const int64_t n_rs = kv_state->get_n_rs();
+        const int64_t slots = kv_state->get_history_slots();
+        const int64_t head = kv_state->get_head();
+        const int64_t size = kv_state->get_size();
+        const int32_t zero = kv_state->get_rs_z();
+        ggml_tensor * states = ggml_reshape_2d(ctx0, s, state_size, s->ne[1]);
+        ggml_tensor * state_zero = ggml_view_1d(ctx0, states, state_size*(zero >= 0),
+                                               zero*states->nb[1]*(zero >= 0));
+        ggml_build_forward_expand(gf, ggml_fill_inplace(ctx0, state_zero, 0));
+
+        // Read all old logical planes before moving any row. This also handles
+        // slot reordering and a pending rollback independently for each seq.
+        ggml_tensor * history = get_state_rows(ctx0, states, inp->s_copy_history);
+        ggml_build_forward_expand(gf, history);
+        ggml_tensor * current = ggml_view_2d(ctx0, history, state_size, n_seqs, history->nb[1], 0);
+
+        // A batch of T tokens produces T new states (up to the capacity).
+        // Retained old state j becomes snapshot T+j. The model writes slots
+        // [0,T) after its recurrence; those writes cannot clobber this gather.
+        const int64_t written = std::min<int64_t>(ubatch.n_seq_tokens, slots);
+        const int64_t retained = slots - written;
+        if (retained > 0) {
+            ggml_tensor * src = ggml_view_3d(ctx0, history, state_size, n_seqs, retained,
+                                            history->nb[1], n_rs*history->nb[1], 0);
+            ggml_tensor * dst = ggml_view_3d(ctx0, s, state_size, n_seqs, retained,
+                                            s->nb[1], size*s->nb[1], (written*size + head)*s->nb[1]);
+            ggml_build_forward_expand(gf, ggml_cpy(ctx0, src, dst));
+        }
+
+        // Cells moved out of the active contiguous range must retain all their
+        // history, including a pending logical rollback, without advancing it.
+        if (n_rs > n_seqs) {
+            ggml_tensor * src = ggml_view_3d(ctx0, history, state_size, n_rs - n_seqs, slots,
+                                            history->nb[1], n_rs*history->nb[1], n_seqs*history->nb[1]);
+            ggml_tensor * dst = ggml_view_3d(ctx0, s, state_size, n_rs - n_seqs, slots,
+                                            s->nb[1], size*s->nb[1], (head + n_seqs)*s->nb[1]);
+            ggml_build_forward_expand(gf, ggml_cpy(ctx0, src, dst));
+        }
+
+        return current;
+    }
 
     return build_rs(s, inp->s_copy_main, inp->s_copy_extra, state_size, n_seqs,
                     kv_state->get_n_rs(), kv_state->get_head(), kv_state->get_size(), kv_state->get_rs_z(),

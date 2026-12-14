@@ -1,0 +1,238 @@
+{
+  "base_commit": "17685ec559a946732a594bb5fa5bcadf90ab4b05",
+  "binary_validation": "Original immutable manifest SHA256 identities retained; binaries are not rehashed or copied.",
+  "created_utc": "2026-12-14T02:20:42.576238+00:00",
+  "current_engine_validation": {
+    "all_tracked_sources_match": true,
+    "comments_included": true,
+    "snapshot": "build-prefill-pipe01",
+    "source_files_checked": 1209,
+    "source_map_sha256": "3c58dc77b652998252edf2daa2a89b2260da8cee0bf76aacae2d34c11f34a248"
+  },
+  "repository_head_at_validation": "17685ec559a946732a594bb5fa5bcadf90ab4b05",
+  "schema": 1,
+  "snapshots": {
+    "build-prefill-bulk01": {
+      "base_identity": "manifest.head",
+      "binary_identities": {
+        "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+        "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+        "bin/libggml-cuda.so.0.22.0": "08c27c8335ea6105c02b0979093f531b711584c0b98b6cf717fd9e549ebe2585",
+        "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+        "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+        "bin/libllama-server-impl.so": "c42e47681c0e454dfdc98d0c6e61d573bd9733181e4ad83047dfeb88bbb9df80",
+        "bin/libllama.so.0.3.0": "9d759f856f96ff3005a2a5a879b24b587bbe38712d1108cd3c7ec01b8fb2125b",
+        "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+        "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+        "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+        "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019"
+      },
+      "cmake_cache_present": true,
+      "copied_files": {
+        "CMakeCache.txt": {
+          "bytes": 46583,
+          "sha256": "0724d2fb26c8a17b6b25bb7f2de866ca93983b22e3ee79430702c92c72913493"
+        },
+        "manifest.json": {
+          "bytes": 147878,
+          "sha256": "d74c1bb97a6b6c2078506142e7c1949e232551f5dbde67838cc9b7e4120e16db"
+        },
+        "source.patch": {
+          "bytes": 79132,
+          "sha256": "c6049f86e01b6a5eb85923ef6a4456c97510ba1a48b7532feb23b2d28a69bbef"
+        }
+      },
+      "manifest_format": "source-and-binary",
+      "original_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-bulk01",
+      "reconstructed_source_count": 1209,
+      "reconstructed_source_map_sha256": "5cd98768963374873a4c1ca03681538fd5fca2db620f22b04cd6ce6be4e6537e",
+      "source_tree_git_oid": "51383b37f86e63d520efdd10b67bb351564b4c53",
+      "source_validation": "Patch applies to base; all reconstructed source hashes match immutable manifest."
+    },
+    "build-prefill-nn01": {
+      "base_identity": "Explicit project base; legacy manifest omitted head.",
+      "binary_identities": {
+        "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+        "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+        "bin/libggml-cuda.so.0.22.0": "dc297e51ab1e808fc8b2ff7016b8b020344c73b6e6348a6f570c5cf9fc9b20a3",
+        "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+        "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+        "bin/libllama-server-impl.so": "6ed972c1cda1168fae6a43514c5a20cb9a0cb12c7b83144436095a8cc40e1c5e",
+        "bin/libllama.so.0.3.0": "274098ccc0f0fe463477b5aaa1d9347ea164da9f697d1faa8ac01698e671d6f8",
+        "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+        "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+        "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+        "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019"
+      },
+      "cmake_cache_present": false,
+      "copied_files": {
+        "SHA256SUMS": {
+          "bytes": 200,
+          "sha256": "1e0f4b9dd88003262e51a70238436c515375953f8b7ad6f37a3d75c368b8944d"
+        },
+        "manifest.json": {
+          "bytes": 1162,
+          "sha256": "981a48a26fda19973c0f9c059ed94c669bf4529913ff35780a0130023df7e89e"
+        },
+        "source.patch": {
+          "bytes": 29626,
+          "sha256": "d9219905b6ee916bb5dd9ce2f8255cdcdb49235ff38ca63bc7eb74ff5484ce9c"
+        }
+      },
+      "manifest_format": "legacy-flat-file-hashes",
+      "original_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-nn01",
+      "reconstructed_source_count": 1209,
+      "reconstructed_source_map_sha256": "f3097ec2c163e46d912d6718d761a9bfc65988afc5f03bbd960151ec534461f0",
+      "source_tree_git_oid": "3f45d80ac8482f40b65799ec29ba9390c89211cb",
+      "source_validation": "Patch applies to base; legacy snapshot has no independent per-source hash map."
+    },
+    "build-prefill-pair01": {
+      "base_identity": "manifest.head",
+      "binary_identities": {
+        "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+        "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+        "bin/libggml-cuda.so.0.22.0": "20ac92bf7668c5d82cefbd645c173538a9b21336570ba0e9beddb8cdbae3fe02",
+        "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+        "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+        "bin/libllama-server-impl.so": "6ed972c1cda1168fae6a43514c5a20cb9a0cb12c7b83144436095a8cc40e1c5e",
+        "bin/libllama.so.0.3.0": "6883300e50f9978f22745bd67e3bf1474d03e08d5974fe42d3ca9d307b5766c0",
+        "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+        "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+        "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+        "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019"
+      },
+      "cmake_cache_present": true,
+      "copied_files": {
+        "CMakeCache.txt": {
+          "bytes": 46583,
+          "sha256": "0724d2fb26c8a17b6b25bb7f2de866ca93983b22e3ee79430702c92c72913493"
+        },
+        "manifest.json": {
+          "bytes": 147878,
+          "sha256": "61a404e5780e5419c329b4c93b79e6c72886daaaa499ac18fb60a13de506e835"
+        },
+        "source.patch": {
+          "bytes": 57497,
+          "sha256": "7357cb2c205429acf3948f3b635df07c92b410fb6b91b29ef181a39fba5b4467"
+        }
+      },
+      "manifest_format": "source-and-binary",
+      "original_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01",
+      "reconstructed_source_count": 1209,
+      "reconstructed_source_map_sha256": "3af3c9e751a0abb43a8702a415d55139853285fe747af4659f5d9cf88ec4aa67",
+      "source_tree_git_oid": "e330886554e00d907b93789da8fb897b31342bae",
+      "source_validation": "Patch applies to base; all reconstructed source hashes match immutable manifest."
+    },
+    "build-prefill-pipe01": {
+      "base_identity": "manifest.head",
+      "binary_identities": {
+        "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+        "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+        "bin/libggml-cuda.so.0.22.0": "b9a489056237623ed517c84acfff089a0a0b12d89c0be5429f6ee9f5ce6e44c9",
+        "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+        "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+        "bin/libllama-server-impl.so": "251f0dc1344a4d3711038da783ad08a3bb2d545cbb39e5ed3ad0695d9ebddbd6",
+        "bin/libllama.so.0.3.0": "9d759f856f96ff3005a2a5a879b24b587bbe38712d1108cd3c7ec01b8fb2125b",
+        "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+        "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+        "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+        "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019"
+      },
+      "cmake_cache_present": true,
+      "copied_files": {
+        "CMakeCache.txt": {
+          "bytes": 46583,
+          "sha256": "0724d2fb26c8a17b6b25bb7f2de866ca93983b22e3ee79430702c92c72913493"
+        },
+        "manifest.json": {
+          "bytes": 147878,
+          "sha256": "3ec911d4ca347ab31e3fbac2e0d69e430bc0914c002445db6a13544755125f1b"
+        },
+        "source.patch": {
+          "bytes": 83721,
+          "sha256": "b3a397608eca462a4c038a62de1e155fafd334083df2597a21c76988d926a933"
+        }
+      },
+      "manifest_format": "source-and-binary",
+      "original_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pipe01",
+      "reconstructed_source_count": 1209,
+      "reconstructed_source_map_sha256": "3c58dc77b652998252edf2daa2a89b2260da8cee0bf76aacae2d34c11f34a248",
+      "source_tree_git_oid": "19cd961c7aac9099df1c3bbc718de5199355a14a",
+      "source_validation": "Patch applies to base; all reconstructed source hashes match immutable manifest."
+    },
+    "build-prefill-safe01": {
+      "base_identity": "manifest.head",
+      "binary_identities": {
+        "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+        "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+        "bin/libggml-cuda.so.0.22.0": "668dd6da1aa1cbb6d595d15ec40841af4404e11d7662aa8ba124625b7d44e538",
+        "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+        "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+        "bin/libllama-server-impl.so": "6ed972c1cda1168fae6a43514c5a20cb9a0cb12c7b83144436095a8cc40e1c5e",
+        "bin/libllama.so.0.3.0": "274098ccc0f0fe463477b5aaa1d9347ea164da9f697d1faa8ac01698e671d6f8",
+        "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+        "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+        "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+        "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019"
+      },
+      "cmake_cache_present": true,
+      "copied_files": {
+        "CMakeCache.txt": {
+          "bytes": 46583,
+          "sha256": "0724d2fb26c8a17b6b25bb7f2de866ca93983b22e3ee79430702c92c72913493"
+        },
+        "manifest.json": {
+          "bytes": 147878,
+          "sha256": "8e4ad7c48eea191c57d516659e7f336f91cfdae77d67423727d1c28de90ef25e"
+        },
+        "source.patch": {
+          "bytes": 35707,
+          "sha256": "b8c5ca9dff5605f6168177269f7fa9d70e81124d04f7eeadbcb35e65e091c7d8"
+        }
+      },
+      "manifest_format": "source-and-binary",
+      "original_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-safe01",
+      "reconstructed_source_count": 1209,
+      "reconstructed_source_map_sha256": "2d629d9131a5e0628f5137af2ced407ee8e3bb6cb738ffdcfd58ce918c8aaaed",
+      "source_tree_git_oid": "767b574b7dd5b0d257333b2e8b01e0ea0b43a1d5",
+      "source_validation": "Patch applies to base; all reconstructed source hashes match immutable manifest."
+    },
+    "build-prefill-stream01": {
+      "base_identity": "manifest.head",
+      "binary_identities": {
+        "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+        "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+        "bin/libggml-cuda.so.0.22.0": "5cff96a96ed4b59462484189cbae879386a48fe99e1e69d7939d205196af5b1f",
+        "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+        "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+        "bin/libllama-server-impl.so": "6ed972c1cda1168fae6a43514c5a20cb9a0cb12c7b83144436095a8cc40e1c5e",
+        "bin/libllama.so.0.3.0": "9d759f856f96ff3005a2a5a879b24b587bbe38712d1108cd3c7ec01b8fb2125b",
+        "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+        "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+        "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+        "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019"
+      },
+      "cmake_cache_present": true,
+      "copied_files": {
+        "CMakeCache.txt": {
+          "bytes": 46583,
+          "sha256": "0724d2fb26c8a17b6b25bb7f2de866ca93983b22e3ee79430702c92c72913493"
+        },
+        "manifest.json": {
+          "bytes": 147878,
+          "sha256": "ac8cb27a35b9914297ea75091851fcebefce6c13a1fd5a13453460547d8e2852"
+        },
+        "source.patch": {
+          "bytes": 74750,
+          "sha256": "97929ab060c2e193cfe2a2807a499aed8bdfa257f97526da4c5ef51124b317ab"
+        }
+      },
+      "manifest_format": "source-and-binary",
+      "original_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-stream01",
+      "reconstructed_source_count": 1209,
+      "reconstructed_source_map_sha256": "42c977b4b1028aa4cacb7553d0ac13c5697e52ffdb5a83c7b325c1be82097c2f",
+      "source_tree_git_oid": "8e5a3bc43c58177fb5bcb43d60aaca47a3deda44",
+      "source_validation": "Patch applies to base; all reconstructed source hashes match immutable manifest."
+    }
+  }
+}

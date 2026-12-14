@@ -1,0 +1,29 @@
+0.05.045.255 I cmn          init: llama threadpool init, n_threads = 32
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+main : recurrent rollback checkpoint restored successfully
+0.06.027.384 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 512
+0.06.061.505 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 512
+test_multi_seq_split_replay : multi-seq split replay matched (max diff 0)
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+GP100 RMS alias fallback: input=l_out-31 output=h_nextn K=4096 rows=1
+test_multi_seq_split_replay : seq-1-only decode independent of seq 0 (max diff 0)

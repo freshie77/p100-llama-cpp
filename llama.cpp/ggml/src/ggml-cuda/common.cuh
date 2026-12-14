@@ -1412,6 +1412,27 @@ struct ggml_cuda_stream_context {
     }
 };
 
+// Activation conversions belong to the backend that owns the CUDA stream.
+// Different backend contexts use the same numeric stream indices concurrently.
+struct gp100_act_cache {
+    char *                buf   = nullptr;
+    const ggml_tensor *   src1  = nullptr;
+    const void *          data  = nullptr;
+    int64_t               K     = 0;
+    int64_t               ncols = 0;
+    uint64_t              epoch = 0;
+};
+
+// Dedicated resources keep attention's internal fork/join independent of graph branches.
+struct gp100_attention_pv_resources {
+    bool ready = false;
+    cudaStream_t streams[4] = {};
+    cublasHandle_t handles[4] = {};
+    void * workspaces[4] = {};
+    cudaEvent_t fork = nullptr;
+    cudaEvent_t joins[4] = {};
+};
+
 struct ggml_backend_cuda_context {
     int device;
     std::string name;
@@ -1421,6 +1442,8 @@ struct ggml_backend_cuda_context {
     cublasHandle_t cublas_handles[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS] = {nullptr};
     void * cublas_workspaces[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS] = {nullptr};
     size_t cublas_workspace_sizes[GGML_CUDA_MAX_DEVICES] = {0};
+    gp100_act_cache gp100_act_caches[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS];
+    gp100_attention_pv_resources gp100_attention_pv;
 
     int curr_stream_no = 0;
 

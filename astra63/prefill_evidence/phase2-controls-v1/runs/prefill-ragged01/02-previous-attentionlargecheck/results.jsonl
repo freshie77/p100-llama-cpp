@@ -1,0 +1,17 @@
+{"candidate_mode":4,"score_reuse":true,"strict_bitwise":true}
+{"comparison":"batched-vs-baseline","queries":4096,"context":8192,"mask":0,"values":16777216,"different":0,"nonfinite":0,"nrmse":0,"maxabs":0}
+{"comparison":"baseline-vs-fp32","queries":4096,"context":8192,"mask":0,"values":16777216,"different":16777044,"nonfinite":0,"nrmse":0.00230175842,"maxabs":0.00161741674}
+{"comparison":"batched-vs-fp32","queries":4096,"context":8192,"mask":0,"values":16777216,"different":16777044,"nonfinite":0,"nrmse":0.00230175842,"maxabs":0.00161741674}
+{"queries":4096,"context":8192,"mask":0,"baseline_ms":48.776321,"batched_ms":43.950912}
+{"comparison":"batched-vs-baseline","queries":4096,"context":8192,"mask":1,"values":16777216,"different":0,"nonfinite":0,"nrmse":0,"maxabs":0}
+{"comparison":"baseline-vs-fp32","queries":4096,"context":8192,"mask":1,"values":16777216,"different":16777024,"nonfinite":0,"nrmse":0.00231049414,"maxabs":0.00169169903}
+{"comparison":"batched-vs-fp32","queries":4096,"context":8192,"mask":1,"values":16777216,"different":16777024,"nonfinite":0,"nrmse":0.00231049414,"maxabs":0.00169169903}
+{"queries":4096,"context":8192,"mask":1,"baseline_ms":50.820736,"batched_ms":44.965118}
+{"comparison":"batched-vs-baseline","queries":4096,"context":64096,"mask":0,"values":16777216,"different":0,"nonfinite":0,"nrmse":0,"maxabs":0}
+{"comparison":"baseline-vs-fp32","queries":4096,"context":64096,"mask":0,"values":16777216,"different":16776724,"nonfinite":0,"nrmse":0.000772614705,"maxabs":0.000256679952}
+{"comparison":"batched-vs-fp32","queries":4096,"context":64096,"mask":0,"values":16777216,"different":16776724,"nonfinite":0,"nrmse":0.000772614705,"maxabs":0.000256679952}
+{"queries":4096,"context":64096,"mask":0,"baseline_ms":361.682648,"batched_ms":331.486389}
+{"comparison":"batched-vs-baseline","queries":4096,"context":64096,"mask":1,"values":16777216,"different":0,"nonfinite":0,"nrmse":0,"maxabs":0}
+{"comparison":"baseline-vs-fp32","queries":4096,"context":64096,"mask":1,"values":16777216,"different":16776731,"nonfinite":0,"nrmse":0.000776148898,"maxabs":0.000270023942}
+{"comparison":"batched-vs-fp32","queries":4096,"context":64096,"mask":1,"values":16777216,"different":16776731,"nonfinite":0,"nrmse":0.000776148898,"maxabs":0.000270023942}
+{"queries":4096,"context":64096,"mask":1,"baseline_ms":392.436371,"batched_ms":348.325409}

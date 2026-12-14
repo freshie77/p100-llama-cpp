@@ -1,0 +1,3187 @@
+{
+  "classical_arithmetic_bounds": {
+    "incremental": [
+      {
+        "causal_query_key_pairs": 1056832,
+        "fresh_tokens": 128,
+        "ideal_arithmetic_ms": 100.41346643717729,
+        "ideal_fresh_tokens_per_second": 1274.7294216765436,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 1771137138688,
+        "resident_tokens": 8192,
+        "useful_attention_flops": 138521083904
+      },
+      {
+        "causal_query_key_pairs": 4325632,
+        "fresh_tokens": 512,
+        "ideal_arithmetic_ms": 402.01010671256455,
+        "ideal_fresh_tokens_per_second": 1273.5998211260837,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 7084548554752,
+        "resident_tokens": 8192,
+        "useful_attention_flops": 566969237504
+      },
+      {
+        "causal_query_key_pairs": 8913408,
+        "fresh_tokens": 1024,
+        "ideal_arithmetic_ms": 805.7181411359725,
+        "ideal_fresh_tokens_per_second": 1270.9159043586565,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 14169097109504,
+        "resident_tokens": 8192,
+        "useful_attention_flops": 1168298213376
+      },
+      {
+        "causal_query_key_pairs": 18875392,
+        "fresh_tokens": 2048,
+        "ideal_arithmetic_ms": 1618.548543889845,
+        "ideal_fresh_tokens_per_second": 1265.331217732931,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 28338194219008,
+        "resident_tokens": 8192,
+        "useful_attention_flops": 2474035380224
+      },
+      {
+        "causal_query_key_pairs": 2105408,
+        "fresh_tokens": 128,
+        "ideal_arithmetic_ms": 107.63257831325302,
+        "ideal_fresh_tokens_per_second": 1189.231011706045,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 1771137138688,
+        "resident_tokens": 16384,
+        "useful_attention_flops": 275960037376
+      },
+      {
+        "causal_query_key_pairs": 8519936,
+        "fresh_tokens": 512,
+        "ideal_arithmetic_ms": 430.88655421686747,
+        "ideal_fresh_tokens_per_second": 1188.2477997730875,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 7084548554752,
+        "resident_tokens": 16384,
+        "useful_attention_flops": 1116725051392
+      },
+      {
+        "causal_query_key_pairs": 17302016,
+        "fresh_tokens": 1024,
+        "ideal_arithmetic_ms": 863.4710361445783,
+        "ideal_fresh_tokens_per_second": 1185.9112316866908,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 14169097109504,
+        "resident_tokens": 16384,
+        "useful_attention_flops": 2267809841152
+      },
+      {
+        "causal_query_key_pairs": 35652608,
+        "fresh_tokens": 2048,
+        "ideal_arithmetic_ms": 1734.0543339070568,
+        "ideal_fresh_tokens_per_second": 1181.047190941002,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 28338194219008,
+        "resident_tokens": 16384,
+        "useful_attention_flops": 4673058635776
+      },
+      {
+        "causal_query_key_pairs": 4202560,
+        "fresh_tokens": 128,
+        "ideal_arithmetic_ms": 122.07080206540448,
+        "ideal_fresh_tokens_per_second": 1048.5717946820625,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 1771137138688,
+        "resident_tokens": 32768,
+        "useful_attention_flops": 550837944320
+      },
+      {
+        "causal_query_key_pairs": 16908544,
+        "fresh_tokens": 512,
+        "ideal_arithmetic_ms": 488.6394492254733,
+        "ideal_fresh_tokens_per_second": 1047.807336905677,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 7084548554752,
+        "resident_tokens": 32768,
+        "useful_attention_flops": 2216236679168
+      },
+      {
+        "causal_query_key_pairs": 34079232,
+        "fresh_tokens": 1024,
+        "ideal_arithmetic_ms": 978.9768261617901,
+        "ideal_fresh_tokens_per_second": 1045.9900302387437,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 14169097109504,
+        "resident_tokens": 32768,
+        "useful_attention_flops": 4466833096704
+      },
+      {
+        "causal_query_key_pairs": 69207040,
+        "fresh_tokens": 2048,
+        "ideal_arithmetic_ms": 1965.0659139414802,
+        "ideal_fresh_tokens_per_second": 1042.2042260618998,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 28338194219008,
+        "resident_tokens": 32768,
+        "useful_attention_flops": 9071105146880
+      },
+      {
+        "causal_query_key_pairs": 7688256,
+        "fresh_tokens": 128,
+        "ideal_arithmetic_ms": 146.0687091222031,
+        "ideal_fresh_tokens_per_second": 876.2999328823631,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 1771137138688,
+        "resident_tokens": 60000,
+        "useful_attention_flops": 1007715090432
+      },
+      {
+        "causal_query_key_pairs": 30851328,
+        "fresh_tokens": 512,
+        "ideal_arithmetic_ms": 584.6310774526678,
+        "ideal_fresh_tokens_per_second": 875.7659654886409,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 7084548554752,
+        "resident_tokens": 60000,
+        "useful_attention_flops": 4043745263616
+      },
+      {
+        "causal_query_key_pairs": 61964800,
+        "fresh_tokens": 1024,
+        "ideal_arithmetic_ms": 1170.960082616179,
+        "ideal_fresh_tokens_per_second": 874.4960782199865,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 14169097109504,
+        "resident_tokens": 60000,
+        "useful_attention_flops": 8121850265600
+      },
+      {
+        "causal_query_key_pairs": 124978176,
+        "fresh_tokens": 2048,
+        "ideal_arithmetic_ms": 2349.032426850258,
+        "ideal_fresh_tokens_per_second": 871.8483306533564,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 28338194219008,
+        "resident_tokens": 60000,
+        "useful_attention_flops": 16381139484672
+      }
+    ],
+    "projection_only_tokens_per_second": 1375.8904213398,
+    "qualifications": [
+      "Conditional lower wall-time / upper throughput bounds for conventional dense products at the specified clock, with one FMA counted as two arithmetic operations.",
+      "Not an absolute bound on all possible algorithms: an algebraic reformulation could change the operation count.",
+      "Assumes every counted product sustains packed FP16 peak; recurrent state and other FP32 work are not charged.",
+      "Useful causal attention excludes masked future-key work; real tiled implementations can execute more products.",
+      "Ignores memory traffic, launches, synchronization, normalization, nonlinear operations and dequantization.",
+      "Resident cached tokens are never counted as fresh tokens, but their K/V attention work is included."
+    ],
+    "uncached": [
+      {
+        "causal_query_key_pairs": 131328,
+        "fresh_tokens": 512,
+        "ideal_arithmetic_ms": 373.13365920826163,
+        "ideal_fresh_tokens_per_second": 1372.1624607289348,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 7084548554752,
+        "resident_tokens": 0,
+        "useful_attention_flops": 17213423616
+      },
+      {
+        "causal_query_key_pairs": 524800,
+        "fresh_tokens": 1024,
+        "ideal_arithmetic_ms": 747.9652461273666,
+        "ideal_fresh_tokens_per_second": 1369.047566450205,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 14169097109504,
+        "resident_tokens": 0,
+        "useful_attention_flops": 68786585600
+      },
+      {
+        "causal_query_key_pairs": 2098176,
+        "fresh_tokens": 2048,
+        "ideal_arithmetic_ms": 1503.0427538726335,
+        "ideal_fresh_tokens_per_second": 1362.5693578730668,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 28338194219008,
+        "resident_tokens": 0,
+        "useful_attention_flops": 275012124672
+      },
+      {
+        "causal_query_key_pairs": 8390656,
+        "fresh_tokens": 4096,
+        "ideal_arithmetic_ms": 3034.855104991394,
+        "ideal_fresh_tokens_per_second": 1349.6525726264006,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 56676388438016,
+        "resident_tokens": 0,
+        "useful_attention_flops": 1099780063232
+      },
+      {
+        "causal_query_key_pairs": 33558528,
+        "fresh_tokens": 8192,
+        "ideal_arithmetic_ms": 6185.109149741824,
+        "ideal_fresh_tokens_per_second": 1324.4713717529053,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 113352776876032,
+        "resident_tokens": 0,
+        "useful_attention_flops": 4398583382016
+      },
+      {
+        "causal_query_key_pairs": 134225920,
+        "fresh_tokens": 16384,
+        "ideal_arithmetic_ms": 12832.13460929432,
+        "ideal_fresh_tokens_per_second": 1276.7945863140387,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 226705553752064,
+        "resident_tokens": 0,
+        "useful_attention_flops": 17593259786240
+      },
+      {
+        "causal_query_key_pairs": 536887296,
+        "fresh_tokens": 32768,
+        "ideal_arithmetic_ms": 27512.25500860585,
+        "ideal_fresh_tokens_per_second": 1191.032868434454,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 453411107504128,
+        "resident_tokens": 0,
+        "useful_attention_flops": 70370891661312
+      },
+      {
+        "causal_query_key_pairs": 2048032000,
+        "fresh_tokens": 64000,
+        "ideal_arithmetic_ms": 60615.48722891566,
+        "ideal_fresh_tokens_per_second": 1055.8357760666454,
+        "one_output_query_flops": 2034237440,
+        "projection_flops": 885568569344000,
+        "resident_tokens": 0,
+        "useful_attention_flops": 268439650304000
+      }
+    ]
+  },
+  "default_unmasked_last_layer": true,
+  "empirical_gemm_projection": {
+    "batches": [
+      {
+        "fresh_query_n": 2048,
+        "measured_fraction_of_projection_flops": 0.6983934525613822,
+        "scenarios": {
+          "baseline_ms": {
+            "measured_shapes_weighted_ms": 1266.636816,
+            "projection_only_tokens_per_second": 1193.7686193493757,
+            "projection_time_ms_with_ideal_unmeasured_shapes": 1715.5753357934595,
+            "unmeasured_shapes_ideal_ms": 448.93851979345953
+          },
+          "fastest_finite_unqualified_ms": {
+            "measured_shapes_weighted_ms": 1203.635168,
+            "projection_only_tokens_per_second": 1239.2790803383293,
+            "projection_time_ms_with_ideal_unmeasured_shapes": 1652.5736877934596,
+            "unmeasured_shapes_ideal_ms": 448.93851979345953
+          },
+          "same_output_ms": {
+            "measured_shapes_weighted_ms": 1229.894272,
+            "projection_only_tokens_per_second": 1219.895161692766,
+            "projection_time_ms_with_ideal_unmeasured_shapes": 1678.8327917934596,
+            "unmeasured_shapes_ideal_ms": 448.93851979345953
+          }
+        },
+        "shape_rows": [
+          {
+            "baseline_median_ms": 14.5698245,
+            "baseline_tflops": 14.14968520780741,
+            "count_per_forward": 32,
+            "fastest_finite_unqualified": {
+              "algo": 6,
+              "different_from_default": 8265804,
+              "gemm_only_ms": 13.227445,
+              "layout": 0,
+              "line": 63,
+              "nrmse_fp32": 0.00340083244,
+              "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/00-previous-gemmcheck2048/results.jsonl",
+              "total_ms": 13.227445,
+              "transpose_ms_charged": 0
+            },
+            "fastest_same_output": {
+              "algo": 3,
+              "different_from_default": 0,
+              "gemm_only_ms": 14.048042,
+              "layout": 0,
+              "line": 60,
+              "nrmse_fp32": 0.016153603,
+              "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/00-previous-gemmcheck2048/results.jsonl",
+              "total_ms": 14.048042,
+              "transpose_ms_charged": 0
+            },
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "successful_sweep_rows": 18
+          },
+          {
+            "baseline_median_ms": 12.506288,
+            "baseline_tflops": 16.484382113061844,
+            "count_per_forward": 64,
+            "fastest_finite_unqualified": {
+              "algo": 3,
+              "different_from_default": 0,
+              "gemm_only_ms": 12.193077,
+              "layout": 0,
+              "line": 6,
+              "nrmse_fp32": 0.0093582203,
+              "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/00-previous-gemmcheck2048/results.jsonl",
+              "total_ms": 12.193077,
+              "transpose_ms_charged": 0
+            },
+            "fastest_same_output": {
+              "algo": 3,
+              "different_from_default": 0,
+              "gemm_only_ms": 12.193077,
+              "layout": 0,
+              "line": 6,
+              "nrmse_fp32": 0.0093582203,
+              "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/00-previous-gemmcheck2048/results.jsonl",
+              "total_ms": 12.193077,
+              "transpose_ms_charged": 0
+            },
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "successful_sweep_rows": 18
+          }
+        ]
+      }
+    ],
+    "exists": true,
+    "files": [
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/00-previous-gemmcheck2048/results.jsonl",
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/01-prod-native-rollback/results.jsonl",
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/02-previous-native-rollback/results.jsonl",
+      "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/03-previous-gemmmetrics2048/results.jsonl"
+    ],
+    "path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03",
+    "qualifications": [
+      "Weighted isolated GEMM measurements are an empirical compute-only projection, not measured end-to-end prefill.",
+      "Unmeasured shapes are optimistically charged at ideal packed FP16 peak.",
+      "NN candidates are charged their measured transpose cost per call; no unimplemented fusion benefit is credited.",
+      "Fastest finite candidates are explicitly unqualified: finite output and FP32-reference error alone do not establish model-level correctness.",
+      "Same-output selection means bitwise same only on the sweep input, not on all model activations.",
+      "All scenarios exclude dynamic attention, recurrent state, dequantization and host/runtime overhead."
+    ],
+    "successful_rows": 36
+  },
+  "graph_source": {
+    "path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/llama.cpp/src/models/qwen35.cpp",
+    "sha256": "b61c5813fc80c54269d45cbbdbbc34b090500e8017dc190483605b37249d007c"
+  },
+  "hardware_bound_inputs": {
+    "architecture_reference": "https://developer.nvidia.com/blog/inside-pascal/",
+    "clock_mhz": 1328,
+    "clock_note": "1328MHz is the experiment's observed clock, not the PCIe card's advertised base clock.",
+    "flops_per_fma": 2,
+    "fp32_cores_per_sm": 64,
+    "ideal_fp16_tflops": 19.038208,
+    "packed_fp16_lanes_per_fp32_core": 2,
+    "sms": 56
+  },
+  "manifest": {
+    "path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/measurements/manifest.json",
+    "sha256": "b1b676113dc505e4450aa69ace856898b4dc48f660e1932b8d8dc803f64cf642"
+  },
+  "method": "exact tensor geometry, main Qwen3.5 graph, conventional dense MAC count",
+  "model": {
+    "attention_flops_per_query_key_pair_all_layers": 131072,
+    "blocks": [
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 0,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.0.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.0.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.0.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.0.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.0.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.0.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.0.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.0.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 1,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.1.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.1.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.1.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.1.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.1.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.1.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.1.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.1.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 2,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.2.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.2.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.2.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.2.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.2.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.2.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.2.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.2.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 3,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.3.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.3.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.3.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.3.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.3.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.3.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.3.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 4,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.4.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.4.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.4.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.4.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.4.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.4.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.4.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.4.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 5,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.5.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.5.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.5.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.5.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.5.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.5.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.5.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.5.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 6,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.6.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.6.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.6.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.6.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.6.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.6.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.6.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.6.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 7,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.7.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.7.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.7.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.7.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.7.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.7.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.7.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 8,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.8.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.8.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.8.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.8.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.8.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.8.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.8.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.8.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 9,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.9.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.9.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.9.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.9.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.9.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.9.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.9.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.9.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 10,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.10.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.10.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.10.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.10.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.10.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.10.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.10.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.10.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 11,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.11.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.11.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.11.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.11.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.11.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.11.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.11.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 12,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.12.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.12.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.12.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.12.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.12.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.12.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.12.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.12.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 13,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.13.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.13.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.13.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.13.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.13.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.13.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.13.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.13.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 14,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.14.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.14.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.14.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.14.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.14.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.14.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.14.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.14.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 15,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.15.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.15.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.15.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.15.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.15.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.15.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.15.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 16,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.16.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.16.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.16.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.16.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.16.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.16.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.16.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.16.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 17,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.17.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.17.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.17.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.17.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.17.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.17.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.17.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.17.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 18,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.18.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.18.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.18.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.18.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.18.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.18.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.18.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.18.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 19,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.19.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.19.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.19.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.19.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.19.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.19.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.19.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 20,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.20.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.20.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.20.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.20.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.20.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.20.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.20.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.20.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 21,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.21.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.21.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.21.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.21.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.21.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.21.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.21.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.21.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 22,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.22.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.22.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.22.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.22.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.22.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.22.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.22.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.22.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 23,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.23.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.23.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.23.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.23.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.23.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.23.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.23.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 24,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.24.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.24.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.24.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.24.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.24.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.24.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.24.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.24.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 25,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.25.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.25.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.25.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.25.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.25.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.25.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.25.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.25.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 26,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.26.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.26.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.26.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.26.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.26.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.26.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.26.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.26.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 27,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.27.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.27.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.27.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.27.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.27.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.27.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.27.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 28,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.28.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.28.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.28.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.28.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.28.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.28.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.28.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.28.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 29,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.29.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.29.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.29.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.29.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.29.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.29.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.29.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.29.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 436731904,
+        "gemm_count": 8,
+        "layer": 30,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.30.attn_qkv.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.30.attn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.30.ssm_beta.weight"
+          },
+          {
+            "flops_per_fresh_token": 262144,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 131072,
+            "output_m": 32,
+            "reduction_k": 4096,
+            "tensor": "blk.30.ssm_alpha.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.30.ssm_out.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.30.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.30.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.30.ffn_down.weight"
+          }
+        ],
+        "type": "gated_delta_net"
+      },
+      {
+        "flops_per_fresh_token": 419430400,
+        "gemm_count": 7,
+        "layer": 31,
+        "products": [
+          {
+            "flops_per_fresh_token": 67108864,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 33554432,
+            "output_m": 8192,
+            "reduction_k": 4096,
+            "tensor": "blk.31.attn_q.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.31.attn_k.weight"
+          },
+          {
+            "flops_per_fresh_token": 8388608,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 4194304,
+            "output_m": 1024,
+            "reduction_k": 4096,
+            "tensor": "blk.31.attn_v.weight"
+          },
+          {
+            "flops_per_fresh_token": 33554432,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 16777216,
+            "output_m": 4096,
+            "reduction_k": 4096,
+            "tensor": "blk.31.attn_output.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.31.ffn_up.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 12,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 12288,
+            "reduction_k": 4096,
+            "tensor": "blk.31.ffn_gate.weight"
+          },
+          {
+            "flops_per_fresh_token": 100663296,
+            "fresh_query_n": "N",
+            "gemm_count": 1,
+            "ggml_type": 14,
+            "macs_per_fresh_token": 50331648,
+            "output_m": 4096,
+            "reduction_k": 12288,
+            "tensor": "blk.31.ffn_down.weight"
+          }
+        ],
+        "type": "full_attention"
+      }
+    ],
+    "category_flops_per_fresh_token": {
+      "attention_projections": 939524096,
+      "ffn": 9663676416,
+      "recurrent_projections": 3233808384
+    },
+    "excluded": [
+      "Input embedding is a row gather, not a vocabulary-wide matrix multiplication.",
+      "Convolution, GDN recurrence, normalization, activation, RoPE, softmax, copies, dequantization, scheduling and allocation are excluded.",
+      "Vision projector is not executed on these text-only prompts.",
+      "Attention dynamic QK/PV products are modeled separately with full causal coverage.",
+      "No speculative MTP block is executed by the main Qwen3.5 forward graph."
+    ],
+    "gemm_count_per_microbatch": 248,
+    "last_query_output_projection": {
+      "flops_per_output_query": 2034237440,
+      "note": "One final prompt query normally requests logits; not charged to every fresh token.",
+      "shape_k_m": [
+        4096,
+        248320
+      ]
+    },
+    "projection_flops_per_fresh_token": 13837008896,
+    "projection_macs_per_fresh_token": 6918504448,
+    "shape_counts": [
+      {
+        "flops_per_fresh_token": 12582912,
+        "gemm_count": 48,
+        "output_m": 32,
+        "reduction_k": 4096
+      },
+      {
+        "flops_per_fresh_token": 134217728,
+        "gemm_count": 16,
+        "output_m": 1024,
+        "reduction_k": 4096
+      },
+      {
+        "flops_per_fresh_token": 1879048192,
+        "gemm_count": 56,
+        "output_m": 4096,
+        "reduction_k": 4096
+      },
+      {
+        "flops_per_fresh_token": 3221225472,
+        "gemm_count": 32,
+        "output_m": 4096,
+        "reduction_k": 12288
+      },
+      {
+        "flops_per_fresh_token": 2147483648,
+        "gemm_count": 32,
+        "output_m": 8192,
+        "reduction_k": 4096
+      },
+      {
+        "flops_per_fresh_token": 6442450944,
+        "gemm_count": 64,
+        "output_m": 12288,
+        "reduction_k": 4096
+      }
+    ]
+  },
+  "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84"
+}

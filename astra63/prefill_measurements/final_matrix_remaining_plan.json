@@ -1,0 +1,282 @@
+{
+  "already_scheduled_by_root": [
+    {
+      "run_id": "prefill-finalbase01",
+      "specs": [
+        "prod:fresh-all:2",
+        "previous:fresh-small:2"
+      ]
+    },
+    {
+      "run_id": "prefill-finalbase02",
+      "specs": [
+        "previous:fresh-mid:2",
+        "previous:fresh-long:2",
+        "prod:inc-16384:3",
+        "prod:inc-32768:3"
+      ]
+    }
+  ],
+  "budget_evidence": {
+    "baseline60k_four_appends_one_rep_wall_seconds": 10.707993993,
+    "baseline60k_restore_seconds_approx": 0.9,
+    "baseline60k_seed_seconds": 84.5814761,
+    "baseline8k_four_appends_one_rep_wall_seconds": 7.71615922,
+    "baseline8k_seed_seconds": 9.145267978,
+    "baseline_cold_one_rep_seconds": {
+      "all": 174.69965788,
+      "long": 133.909613042,
+      "mid": 29.32822498,
+      "small": 11.461819858
+    },
+    "server_ready_seconds_max": 5.850931911030784,
+    "server_ready_seconds_median": 5.292924080975354
+  },
+  "candidate_placeholder": "{FINAL}; replace only after final frozen binary and environment selection",
+  "continuity_semantics": [
+    "inc-N seeds once and saves/restores outside request timing; full-prefix+tail requests must report exactlyN cached and delta fresh.",
+    "chain-N performs all4 appends without an intervening save/restore and preserves all emitted output IDs. A pending last generated token is separately reported and included in actualfresh prompt_n.",
+    "dual-N seeds two independent slots, verifies both populations, adopts the warm sister natively, then appends again while verifying the original primary state remains resident.",
+    "concurrent records observed partial background progress, foreground TTFT, background completion and active_at_arrival for each of3 phases.",
+    "Native rollback failures remain separately reported; resident rs0 parity is not a rollback fix."
+  ],
+  "freeze_helper": {
+    "current_review": "Tracked unstaged engine edits are captured by source.patch; current bin symlinks are relative and remain inside copied bin. Manifest records head,source/binary/library hashes and CMake cache. Root must register/use the frozen selected variant before final GPU sessions.",
+    "path": "astra63/freeze_build.py",
+    "usage": "/usr/local/bin/andrew-workload python3 astra63/freeze_build.py build-prefill-FINALNAME"
+  },
+  "frozen_modes": {
+    "chains": [
+      8192,
+      60000
+    ],
+    "cold_long": [
+      32768,
+      64000
+    ],
+    "cold_mid": [
+      8192,
+      16384
+    ],
+    "cold_small": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "concurrent_arrival_offsets_after_first_active_progress_seconds": [
+      0,
+      0.25,
+      0.65
+    ],
+    "dual_adoption": [
+      32768,
+      60000
+    ],
+    "incremental_bases": [
+      8192,
+      16384,
+      32768,
+      60000
+    ],
+    "incremental_deltas": [
+      128,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "limits": {
+    "per_workload_subprocess_seconds": 560,
+    "session_runtime_seconds": 720,
+    "timing_estimates_are_not_measured_final_results": true
+  },
+  "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+  "notes": [
+    "No GPU jobs were launched to create this plan.",
+    "Budgets include conservative headroom but are not runtime guarantees; root should update them from the first completed resident/concurrent block before combining more work.",
+    "No further baseline cold sessions are proposed."
+  ],
+  "protocol_sha256": "7de312ce568bddd78ed052bfa2cea21d5f9be868ae22adf2b5df10071dd079fd",
+  "remaining_leases": [
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-gapinc prod:inc-8192:2 previous:inc-16384:3 prod:inc-60000:3 previous:inc-32768:3 previous:inc-60000:1",
+      "coverage": "Completes the remaining baseline16increment combinations using existing matches and finalbase02 planned production16K/32K.",
+      "lease_budget_seconds": 570,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-gapinc",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "prod:inc-8192:2",
+        "previous:inc-16384:3",
+        "prod:inc-60000:3",
+        "previous:inc-32768:3",
+        "previous:inc-60000:1"
+      ],
+      "workload_budget_seconds": [
+        35,
+        65,
+        145,
+        95,
+        120
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-candidate-inc {FINAL}:inc-60000:3 {FINAL}:inc-8192:3 {FINAL}:inc-32768:3 {FINAL}:inc-16384:3",
+      "coverage": "All16 fixed-resident-depth increment combinations,3reps; reduce counts for completed same-identity selected-screen repetitions before scheduling.",
+      "lease_budget_seconds": 445,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-candidate-inc",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "{FINAL}:inc-60000:3",
+        "{FINAL}:inc-8192:3",
+        "{FINAL}:inc-32768:3",
+        "{FINAL}:inc-16384:3"
+      ],
+      "workload_budget_seconds": [
+        145,
+        40,
+        95,
+        65
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-candidate-cold {FINAL}:fresh-small:3 {FINAL}:fresh-mid:3 {FINAL}:fresh-long:3",
+      "coverage": "All8 uncached lengths,3reps, with every helper safely below560s. Conservative budgets use observed baseline wall times plus10%.",
+      "lease_budget_seconds": 668,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-candidate-cold",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "{FINAL}:fresh-small:3",
+        "{FINAL}:fresh-mid:3",
+        "{FINAL}:fresh-long:3"
+      ],
+      "workload_budget_seconds": [
+        38,
+        97,
+        443
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-shortstate prod:chain-8192:3 previous:concurrent:3 {FINAL}:chain-8192:3 prod:concurrent:3 previous:chain-8192:3 {FINAL}:concurrent:3",
+      "coverage": "All3 engines: uninterrupted8K resident chains through all4 deltas, and active compaction at all3 arrival phases.",
+      "lease_budget_seconds": 630,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-shortstate",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "prod:chain-8192:3",
+        "previous:concurrent:3",
+        "{FINAL}:chain-8192:3",
+        "prod:concurrent:3",
+        "previous:chain-8192:3",
+        "{FINAL}:concurrent:3"
+      ],
+      "workload_budget_seconds": [
+        60,
+        110,
+        60,
+        110,
+        60,
+        110
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-dual32 previous:dual-32768:3 {FINAL}:dual-32768:3 prod:dual-32768:3",
+      "coverage": "All3 engines: two populated32K slots, warm sister adoption, and subsequent continuity,3reps.",
+      "lease_budget_seconds": 450,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-dual32",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "previous:dual-32768:3",
+        "{FINAL}:dual-32768:3",
+        "prod:dual-32768:3"
+      ],
+      "workload_budget_seconds": [
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-prod-longstate prod:chain-60000:3 prod:dual-60000:3",
+      "coverage": "Production: deep uninterrupted chains and both slots populated60K with warm adoption,3reps each.",
+      "lease_budget_seconds": 605,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-prod-longstate",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "prod:chain-60000:3",
+        "prod:dual-60000:3"
+      ],
+      "workload_budget_seconds": [
+        315,
+        210
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-previous-longstate previous:dual-60000:3 previous:chain-60000:3",
+      "coverage": "Previous candidate: deep uninterrupted chains and both slots populated60K with warm adoption,3reps each.",
+      "lease_budget_seconds": 605,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-previous-longstate",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "previous:dual-60000:3",
+        "previous:chain-60000:3"
+      ],
+      "workload_budget_seconds": [
+        210,
+        315
+      ]
+    },
+    {
+      "command_template": "/usr/local/bin/andrew-workload bash astra63/prefill_session.sh prefill-final-candidate-longstate {FINAL}:chain-60000:3 {FINAL}:dual-60000:3",
+      "coverage": "Final candidate: deep uninterrupted chains and both slots populated60K with warm adoption,3reps each.",
+      "lease_budget_seconds": 605,
+      "production_save_restore_verify_reserve_seconds": 60,
+      "run_id": "prefill-final-candidate-longstate",
+      "server_start_stop_budget_seconds_each": 10,
+      "specs": [
+        "{FINAL}:chain-60000:3",
+        "{FINAL}:dual-60000:3"
+      ],
+      "workload_budget_seconds": [
+        315,
+        210
+      ]
+    }
+  ],
+  "reuse_completed_baselines": [
+    {
+      "coverage": "prod+previous all8cold lengths1rep each; combine with finalbase01/02 for3 total percase.",
+      "run": "prefill-coldbaseline01"
+    },
+    {
+      "block": "prefill-incremental01/00-prod-inc-8192",
+      "coverage": "all4 deltas1rep; add2."
+    },
+    {
+      "blocks": [
+        "prefill-screen01/00-previous-inc-8192",
+        "prefill-nnscreen01/00-previous-inc-8192"
+      ],
+      "coverage": "all4 deltas4reps available; retain all4 descriptively; no new previous8K run needed."
+    },
+    {
+      "block": "prefill-nnlarge01/00-previous-inc-60000",
+      "coverage": "all4 deltas2reps; add1."
+    }
+  ],
+  "reuse_conditions": [
+    "Require completed blocks, identical frozen protocol/model/request hash, binary+library hashes and relevant environment/config. Profiled samples are excluded from unprofiled throughput comparisons.",
+    "Use actual fresh prompt_n only. Resident seed tokens and restored/cached tokens receive no fresh-throughput credit.",
+    "Guarded concurrent CPU build activity alone is not grounds to discard unchanged baseline samples; retain existing evidence unless contamination is measured.",
+    "Reconcile completed selected-candidate screening repetitions before scheduling the3-rep candidate increments; do not mix different candidate binary or environment identities."
+  ],
+  "source_directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src",
+  "status": "proposed_remaining_queue_root_controls_hardware"
+}

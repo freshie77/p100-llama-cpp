@@ -114,6 +114,12 @@ public:
     // a second conv history that must stay replicated across devices, so it cannot share the r row
     std::vector<ggml_tensor *> p_l;
 
+    // Qwen3.5 keeps a coherent rolling history across short decode calls.
+    // A serialized sequence contains only its logical current state, so older
+    // rollback positions become valid again only after new tokens are decoded.
+    bool rolling_snapshots = false;
+    std::vector<uint32_t> rs_valid;
+
 private:
     //const llama_model & model;
     const llama_hparams & hparams;
@@ -170,6 +176,7 @@ public:
     uint32_t get_head() const;
     int32_t  get_rs_z() const;
     uint32_t get_size() const;
+    uint32_t get_history_slots() const;
 
     ggml_tensor * get_r_l(int32_t il) const;
     ggml_tensor * get_s_l(int32_t il) const;

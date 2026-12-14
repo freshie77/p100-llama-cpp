@@ -1,0 +1,16 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/gemm-check",
+    "8192",
+    "0"
+  ],
+  "variant": {
+    "binary": "previous",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1"
+    }
+  },
+  "binary_sha256": "4345f571660d7fb37245d02d9a8d7d6472f23e3734e1a40dde97e80e45dd1367"
+}

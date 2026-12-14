@@ -1,0 +1,20 @@
+{
+  "0": {
+    "id_slot": 0,
+    "filename": "astra63-a6d2e670f9092fbfa3d60ed5.bin",
+    "n_saved": 0,
+    "n_written": 652,
+    "timings": {
+      "save_ms": 0.454
+    }
+  },
+  "1": {
+    "id_slot": 1,
+    "filename": "astra63-983dd32ec093c57d3ea08579.bin",
+    "n_saved": 81,
+    "n_written": 55348280,
+    "timings": {
+      "save_ms": 49.967
+    }
+  }
+}

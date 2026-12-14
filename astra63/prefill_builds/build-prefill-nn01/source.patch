@@ -1,0 +1,536 @@
+diff --git a/llama.cpp/ggml/src/ggml-cuda/convert.cu b/llama.cpp/ggml/src/ggml-cuda/convert.cu
+index 09f7856..feb6711 100644
+--- a/llama.cpp/ggml/src/ggml-cuda/convert.cu
++++ b/llama.cpp/ggml/src/ggml-cuda/convert.cu
+@@ -237,6 +237,28 @@ static __global__ void dequantize_block_q6_K(const void * __restrict__ vx, dst_t
+     dequantize_q6_K(vx, i, yy + i*QK_K, threadIdx.x);
+ }
+ 
++static __global__ void gp100_dequantize_q6_K_nn(
++        const block_q6_K * __restrict__ x, half * __restrict__ y, int m, int k) {
++    __shared__ __align__(8) half tile[16][260];
++    const int row_local = threadIdx.x / 64;
++    const int row = 16*blockIdx.x + row_local;
++    const int ib = row*(k/QK_K) + blockIdx.y;
++    dequantize_q6_K(x, ib, tile[row_local], threadIdx.x % 64);
++    __syncthreads();
++    for (int i = threadIdx.x; i < 16*256/2; i += blockDim.x) {
++        const int pair = i % 8, col = i / 8;
++        const uint32_t bits = uint32_t(__half_as_ushort(tile[2*pair][col])) |
++            (uint32_t(__half_as_ushort(tile[2*pair+1][col])) << 16);
++        *reinterpret_cast<uint32_t *>(y + (256*blockIdx.y + col)*m + 16*blockIdx.x + 2*pair) = bits;
++    }
++}
++
++void ggml_cuda_gp100_q6k_to_fp16_nn(const void * vx, half * y, int m, int k, cudaStream_t stream) {
++    GGML_ASSERT(m > 0 && m % 16 == 0 && k > 0 && k % QK_K == 0);
++    GGML_ASSERT(ggml_cuda_info().devices[ggml_cuda_get_device()].cc == GGML_CUDA_CC_PASCAL);
++    gp100_dequantize_q6_K_nn<<<dim3(m/16, k/QK_K), 1024, 0, stream>>>(static_cast<const block_q6_K *>(vx), y, m, k);
++}
++
+ static __device__ __forceinline__ uint32_t gp100_q6k_pair(
+         uint32_t ql, uint32_t qh, int low_shift, int high_shift, float ds) {
+     const int a = static_cast<int8_t>(((ql >> low_shift) & 15) | (((qh >> high_shift) & 3) << 4)) - 32;
+diff --git a/llama.cpp/ggml/src/ggml-cuda/fattn-gemm.cu b/llama.cpp/ggml/src/ggml-cuda/fattn-gemm.cu
+index 8ba5bbe..85ac4fb 100644
+--- a/llama.cpp/ggml/src/ggml-cuda/fattn-gemm.cu
++++ b/llama.cpp/ggml/src/ggml-cuda/fattn-gemm.cu
+@@ -79,7 +79,7 @@ template <> __device__ __forceinline__ float fattn_gemm_store<float>(const float
+ // pattern, and there a read-back probability overflows half to inf and NaNs the output -- a
+ // 4096-context perplexity run once went NaN in exactly that way and did not reproduce.
+ // Cost of the separate buffer: ~1% of the op, and nkv_c*nt*gqa more elements of scratch.
+-template <int block_size, typename T>
++template <int block_size, typename T, bool reuse_scores = false>
+ static __global__ void fattn_gemm_softmax(
+         const T      * __restrict__ S,          // [nkv_c x nt] per head, column-major: scores
+         T            * __restrict__ P,          // out, same layout, a separate buffer: probabilities
+@@ -107,13 +107,24 @@ static __global__ void fattn_gemm_softmax(
+ 
+     __shared__ float red[block_size/WARP_SIZE];
+ 
++    // The caller limits chunks to 2048. Keep the same values and reduction order.
++    float score_cache[reuse_scores ? 2048/block_size : 1];
+     // pass 1: row max of (4*S + mask); Q already carried scale*0.25 into the GEMM
+     float vmax = -FLT_MAX/2.0f;
+-    for (int j = tid; j < nkv_c; j += block_size) {
++    const int iterations = reuse_scores ? 2048/block_size : (nkv_c + block_size - 1)/block_size;
++#pragma unroll
++    for (int step = 0; step < iterations; ++step) {
++        const int j = tid + step*block_size;
++        if (j >= nkv_c) {
++            continue;
++        }
+         float v = 4.0f*fattn_gemm_to_f(Sh[j]);
+         if (mh) {
+             v += __half2float(mh[j]);
+         }
++        if constexpr (reuse_scores) {
++            score_cache[step] = v;
++        }
+         // + FATTN_KQ_MAX_OFFSET, as upstream does in tile (:816), vec (:342) and mma
+         // (:723/:800): it raises the running max by 3*ln2 so every probability comes out
+         // <= 1/8, giving the f16 probabilities and the f16 PV accumulator 3 bits of headroom.
+@@ -143,10 +154,20 @@ static __global__ void fattn_gemm_softmax(
+ 
+     // pass 2: P = exp(v - m_new), and its row sum
+     float sum = 0.0f;
+-    for (int j = tid; j < nkv_c; j += block_size) {
+-        float v = 4.0f*fattn_gemm_to_f(Sh[j]);
+-        if (mh) {
+-            v += __half2float(mh[j]);
++#pragma unroll
++    for (int step = 0; step < iterations; ++step) {
++        const int j = tid + step*block_size;
++        if (j >= nkv_c) {
++            continue;
++        }
++        float v;
++        if constexpr (reuse_scores) {
++            v = score_cache[step];
++        } else {
++            v = 4.0f*fattn_gemm_to_f(Sh[j]);
++            if (mh) {
++                v += __half2float(mh[j]);
++            }
+         }
+         const float p = (v <= -FLT_MAX/4.0f || m_new <= -FLT_MAX/4.0f) ? 0.0f : expf(v - m_new);
+         Ph[j] = fattn_gemm_store<T>(p);
+@@ -389,13 +410,25 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+     const int64_t chunk = 2048;
+ 
+     const bool prec32 = ggml_cuda_fa_gemm_prec32();
++    static const bool reuse_scores = [] {
++        const char * value = getenv("ANDREW_GP100_ATTN_REUSE");
++        return value && atoi(value) != 0;
++    }();
++    static const bool batch_requested = [] {
++        const char * value = getenv("ANDREW_GP100_ATTN_BATCH");
++        return value && atoi(value) != 0;
++    }();
++    const int64_t head_batch = batch_requested && !prec32 && ns == 1 && D == 256 && DV == 256 &&
++        nhkv == 4 && gqa == 4 && nt <= 2048 && K->type == GGML_TYPE_F16 && V->type == GGML_TYPE_F16 &&
++        ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL ? nhkv : 1;
++    const int64_t work_heads = gqa*head_batch;
+ 
+     ggml_cuda_pool & pool = ctx.pool();
+     // ORDER MATTERS: the VMM pool requires frees in exact reverse order of allocations, and
+     // destructors run in reverse order of DECLARATION. So every buffer is allocated at the
+     // point it is declared -- the unused one of each fp16/fp32 pair stays null, and null is
+     // skipped on free.
+-    ggml_cuda_pool_alloc<half>  Qf16(pool, D*nt*gqa);
++    ggml_cuda_pool_alloc<half>  Qf16(pool, D*nt*work_heads);
+     ggml_cuda_pool_alloc<half>  Kf16(pool, D*chunk);
+     ggml_cuda_pool_alloc<half>  Vf16(pool);
+     ggml_cuda_pool_alloc<float> Vf32(pool);
+@@ -403,20 +436,20 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+     // scores, and the probabilities computed from them -- two buffers, never one (see the kernel)
+     ggml_cuda_pool_alloc<half>  S(pool);
+     ggml_cuda_pool_alloc<float> S32(pool);
+-    if (prec32) { S32.alloc(chunk*nt*gqa); } else { S.alloc(chunk*nt*gqa); }
++    if (prec32) { S32.alloc(chunk*nt*work_heads); } else { S.alloc(chunk*nt*work_heads); }
+     ggml_cuda_pool_alloc<half>  P(pool);
+     ggml_cuda_pool_alloc<float> P32(pool);
+-    if (prec32) { P32.alloc(chunk*nt*gqa); } else { P.alloc(chunk*nt*gqa); }
++    if (prec32) { P32.alloc(chunk*nt*work_heads); } else { P.alloc(chunk*nt*work_heads); }
+     // the running output, accumulated out of place: O and O2 swap roles every chunk
+-    ggml_cuda_pool_alloc<float> O(pool, DV*nt*gqa);
+-    ggml_cuda_pool_alloc<float> O2(pool, DV*nt*gqa);
++    ggml_cuda_pool_alloc<float> O(pool, DV*nt*work_heads);
++    ggml_cuda_pool_alloc<float> O2(pool, DV*nt*work_heads);
+     // destination of the PV GEMM for one chunk; folded into the running output by fattn_gemm_accum_O.
+     ggml_cuda_pool_alloc<half>  Otmp(pool);
+     ggml_cuda_pool_alloc<float> Otmp32(pool);
+-    if (prec32) { Otmp32.alloc(DV*nt*gqa); } else { Otmp.alloc(DV*nt*gqa); }
+-    ggml_cuda_pool_alloc<float> m_state(pool, nt*gqa);
+-    ggml_cuda_pool_alloc<float> l_state(pool, nt*gqa);
+-    ggml_cuda_pool_alloc<float> corr(pool, nt*gqa);
++    if (prec32) { Otmp32.alloc(DV*nt*work_heads); } else { Otmp.alloc(DV*nt*work_heads); }
++    ggml_cuda_pool_alloc<float> m_state(pool, nt*work_heads);
++    ggml_cuda_pool_alloc<float> l_state(pool, nt*work_heads);
++    ggml_cuda_pool_alloc<float> corr(pool, nt*work_heads);
+     ggml_cuda_pool_alloc<float> mask_first(pool, nt);
+ 
+     // F16 is used in place, with cuBLAS's lda doing the striding -- no copy, no scratch.
+@@ -446,12 +479,12 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+     }
+ 
+     for (int64_t s = 0; s < ns; ++s) {
+-        for (int64_t kvh = 0; kvh < nhkv; ++kvh) {
++        for (int64_t kvh = 0; kvh < nhkv; kvh += head_batch) {
+             const int64_t head0 = kvh*gqa;
+ 
+             // Q -> f16, contiguous per head
+             {
+-                dim3 grid(nt, gqa, 1);
++                dim3 grid(nt, work_heads, 1);
+                 fattn_gemm_q_to_f16<<<grid, 256, 0, stream>>>(
+                     (const char *) Q->data + s*Q->nb[3], Qf16.ptr,
+                     D, nt, Q->nb[1], Q->nb[2], head0, scale*0.25f);
+@@ -460,12 +493,12 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+ 
+             float * O_cur = O.ptr;
+             float * O_nxt = O2.ptr;
+-            CUDA_CHECK(cudaMemsetAsync(O_cur, 0, DV*nt*gqa*sizeof(float), stream));
+-            CUDA_CHECK(cudaMemsetAsync(l_state.ptr, 0, nt*gqa*sizeof(float), stream));
++            CUDA_CHECK(cudaMemsetAsync(O_cur, 0, DV*nt*work_heads*sizeof(float), stream));
++            CUDA_CHECK(cudaMemsetAsync(l_state.ptr, 0, nt*work_heads*sizeof(float), stream));
+             // m = -inf, via a kernel: an H2D copy here would need a stream sync per head
+             // group, i.e. 32 pipeline drains per batch.
+             {
+-                const int64_t n = nt*gqa;
++                const int64_t n = nt*work_heads;
+                 fattn_gemm_fill<<<(n + 255)/256, 256, 0, stream>>>(m_state.ptr, -INFINITY, n);
+                 CUDA_CHECK(cudaGetLastError());
+             }
+@@ -540,7 +573,16 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+                 // COMPUTE_16F cuBLAS reads these as half*, with COMPUTE_32F as float*.
+                 // Mismatching them reinterprets the bits and silently degenerates attention
+                 // into a uniform average of V.
+-                if (prec32) {
++                if (head_batch > 1) {
++                    const half alpha = __float2half(1.0f);
++                    const half beta = __float2half(0.0f);
++                    CUBLAS_CHECK(cublasGemmStridedBatchedEx(
++                        cublas, CUBLAS_OP_T, CUBLAS_OP_N, nkv_c, nt*gqa, D,
++                        &alpha, Kmat, CUDA_R_16F, ldK, K->nb[2]/sizeof(half),
++                        Qf16.ptr, CUDA_R_16F, D, D*nt*gqa,
++                        &beta, S.ptr, CUDA_R_16F, nkv_c, nkv_c*nt*gqa,
++                        head_batch, CUBLAS_COMPUTE_16F, CUBLAS_GEMM_DEFAULT));
++                } else if (prec32) {
+                     // fp16 K and Q in, fp32 S out, fp32 compute: every half*half product is
+                     // exact in fp32 and the k=256 sum accumulates in fp32.
+                     const float alpha = 1.0f;
+@@ -569,11 +611,19 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+                 }
+ 
+                 {
+-                    dim3 grid(nt, gqa, 1);
+-                    if (prec32) {
++                    dim3 grid(nt, work_heads, 1);
++                    if (prec32 && reuse_scores) {
++                        fattn_gemm_softmax<256, float, true><<<grid, 256, 0, stream>>>(
++                            S32.ptr, P32.ptr, (const half *) mask->data, mask_first.ptr,
++                            m_state.ptr, l_state.ptr, corr.ptr, nkv_c, c, nt, s_mask, nkv_c*nt);
++                    } else if (prec32) {
+                         fattn_gemm_softmax<256, float><<<grid, 256, 0, stream>>>(
+                             S32.ptr, P32.ptr, (const half *) mask->data, mask_first.ptr,
+                             m_state.ptr, l_state.ptr, corr.ptr, nkv_c, c, nt, s_mask, nkv_c*nt);
++                    } else if (reuse_scores) {
++                        fattn_gemm_softmax<256, half, true><<<grid, 256, 0, stream>>>(
++                            S.ptr, P.ptr, (const half *) mask->data, mask_first.ptr,
++                            m_state.ptr, l_state.ptr, corr.ptr, nkv_c, c, nt, s_mask, nkv_c*nt);
+                     } else {
+                         fattn_gemm_softmax<256, half><<<grid, 256, 0, stream>>>(
+                             S.ptr, P.ptr, (const half *) mask->data, mask_first.ptr,
+@@ -590,7 +640,24 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+                 // fattn_gemm_accum_O. Upstream's Pascal tile kernel accumulates VKQ in half2
+                 // over the ENTIRE cache, so this is the more conservative of the two.
+                 // alpha/beta must match the COMPUTE type, not the data type.
+-                if (prec32) {
++                if (head_batch > 1) {
++                    const half alpha = __float2half(1.0f);
++                    const half beta = __float2half(0.0f);
++                    for (const cublasGemmAlgo_t algo : {CUBLAS_GEMM_ALGO4, CUBLAS_GEMM_DEFAULT}) {
++                        const cublasStatus_t st = cublasGemmStridedBatchedEx(
++                            cublas, CUBLAS_OP_N, CUBLAS_OP_N, DV, nt*gqa, nkv_c,
++                            &alpha, Vmat, CUDA_R_16F, ldV, V->nb[2]/sizeof(half),
++                            P.ptr, CUDA_R_16F, nkv_c, nkv_c*nt*gqa,
++                            &beta, Otmp.ptr, CUDA_R_16F, DV, DV*nt*gqa,
++                            head_batch, CUBLAS_COMPUTE_16F, algo);
++                        if (st == CUBLAS_STATUS_SUCCESS) {
++                            break;
++                        }
++                        if (algo == CUBLAS_GEMM_DEFAULT) {
++                            CUBLAS_CHECK(st);
++                        }
++                    }
++                } else if (prec32) {
+                     const float alpha = 1.0f;
+                     const float beta  = 0.0f;
+                     CUBLAS_CHECK(cublasGemmEx(
+@@ -635,7 +702,7 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+                 }
+ 
+                 {
+-                    dim3 grid(nt, gqa, 1);
++                    dim3 grid(nt, work_heads, 1);
+                     if (prec32) {
+                         fattn_gemm_accum_O<float><<<grid, 256, 0, stream>>>(O_cur, O_nxt, Otmp32.ptr, corr.ptr, DV, nt);
+                     } else {
+@@ -647,7 +714,7 @@ void ggml_cuda_flash_attn_ext_gemm(ggml_backend_cuda_context & ctx, ggml_tensor
+             }
+ 
+             {
+-                dim3 grid(nt, gqa, 1);
++                dim3 grid(nt, work_heads, 1);
+                 fattn_gemm_finalize<<<grid, 256, 0, stream>>>(
+                     O_cur, l_state.ptr, (float *) dst->data + s*(dst->nb[3]/sizeof(float)),
+                     DV, nt, nh, head0, dst_s1, dst_s2);
+diff --git a/llama.cpp/ggml/src/ggml-cuda/gated_delta_net.cu b/llama.cpp/ggml/src/ggml-cuda/gated_delta_net.cu
+index 5d0d034..f1ae042 100644
+--- a/llama.cpp/ggml/src/ggml-cuda/gated_delta_net.cu
++++ b/llama.cpp/ggml/src/ggml-cuda/gated_delta_net.cu
+@@ -3,7 +3,7 @@
+ 
+ // CPW (GP100, prefill): columns per warp. Each column's arithmetic is unchanged (bit-identical); the shared k/q
+ // loads and l2 norms are paid once per warp, and 1/CPW the blocks fit a 2048-token scan in one wave.
+-template <int S_v, bool KDA, bool keep_rs_t, bool gather_t, bool l2_qk_t, bool ab_t, bool ms_t = false, int CPW = 1>
++template <int S_v, bool KDA, bool keep_rs_t, bool gather_t, bool l2_qk_t, bool ab_t, bool ms_t = false, int CPW = 1, bool pregate_t = false>
+ static __device__ __forceinline__ void gated_delta_net_body(const float * q,
+                                      const float * k,
+                                      const float * v,
+@@ -132,7 +132,7 @@ static __device__ __forceinline__ void gated_delta_net_body(const float * q,
+         }
+ 
+         if constexpr (!KDA) {
+-            const float g_val = expf(*g_t);
++            const float g_val = pregate_t ? *g_t : expf(*g_t);
+ 
+             // kv[col] = (S^T @ k)[col] = sum_i S[i][col] * k[i]
+             float kv_col[CPW];
+@@ -365,6 +365,88 @@ static void launch_gated_delta_net_sv(
+     }
+ }
+ 
++// Prefill reuses these values across all state columns and both grouped value heads.
++template <bool AB>
++static __global__ void __launch_bounds__(128) gp100_gdn_prepare(
++        const float * q, const float * k, const float * g, const float * beta,
++        float * qo, float * ko, float * go, float * bo,
++        int64_t sq1, int64_t sq2, int64_t sb1, int64_t sb2, float l2_eps) {
++#if __CUDA_ARCH__ == GGML_CUDA_CC_PASCAL
++    const int t = blockIdx.x;
++    const int h = blockIdx.y * 4 + threadIdx.y;
++    const int lane = threadIdx.x;
++    float qr[4], kr[4];
++    float qq = 0.0f, kk = 0.0f;
++#pragma unroll
++    for (int r = 0; r < 4; ++r) {
++        const int i = r * 32 + lane;
++        qr[r] = q[t * sq2 + h * sq1 + i];
++        kr[r] = k[t * sq2 + h * sq1 + i];
++        kk += kr[r] * kr[r];
++        qq += qr[r] * qr[r];
++    }
++    const float ks = rsqrtf(fmaxf(warp_reduce_sum<32>(kk), l2_eps * l2_eps));
++    const float qs = rsqrtf(fmaxf(warp_reduce_sum<32>(qq), l2_eps * l2_eps));
++#pragma unroll
++    for (int r = 0; r < 4; ++r) {
++        const int i = (t * 16 + h) * 128 + r * 32 + lane;
++        ko[i] = ks * kr[r];
++        qo[i] = qs * qr[r];
++    }
++    if (lane == 0) {
++#pragma unroll
++        for (int j = 0; j < 2; ++j) {
++            const int hv = h + j * 16;
++            const int64_t src = t * sb2 + hv * sb1;
++            go[t * 32 + hv] = expf(g[src]);
++            bo[t * 32 + hv] = AB ? 1.0f / (1.0f + expf(-beta[src])) : beta[src];
++        }
++    }
++#else
++    GGML_UNUSED_VARS(q, k, g, beta, qo, ko, go, bo, sq1, sq2, sb1, sb2, l2_eps);
++    NO_DEVICE_CODE;
++#endif
++}
++
++template <int CPW, bool keep_rs_t>
++__global__ void __launch_bounds__(128, 2) gp100_gdn_prepared_scan(
++        const float * q, const float * k, const float * v, const float * g, const float * beta,
++        const float * curr_state, float * dst, float * state, int64_t n_tokens,
++        int64_t sv1, int64_t sv2, int64_t sv3, const uint3 neqk1_magic, const uint3 rq3_magic,
++        float scale, int64_t state_slot_stride, int K, const int32_t * s_ids, int64_t s_row) {
++#if __CUDA_ARCH__ == GGML_CUDA_CC_PASCAL
++    gated_delta_net_body<128, false, keep_rs_t, true, false, false, false, CPW, true>(
++        q, k, v, g, beta, curr_state, dst, state, 32, n_tokens, 1,
++        128, 2048, 2048 * n_tokens, sv1, sv2, sv3, 1, 32, 32 * n_tokens,
++        neqk1_magic, rq3_magic, scale, state_slot_stride, K, s_ids, s_row, 0.0f);
++#else
++    GGML_UNUSED_VARS(q, k, v, g, beta, curr_state, dst, state, n_tokens, sv1, sv2, sv3,
++        neqk1_magic, rq3_magic, scale, state_slot_stride, K, s_ids, s_row);
++    NO_DEVICE_CODE;
++#endif
++}
++
++template <bool keep_rs_t>
++static void launch_gp100_gdn_prepared(
++        const float * q, const float * k, const float * v, const float * g, const float * beta,
++        const float * curr_state, float * dst, float * state, int64_t n_tokens,
++        int64_t sv1, int64_t sv2, int64_t sv3, float scale, int64_t state_slot_stride,
++        int K, const int32_t * s_ids, int64_t s_row, cudaStream_t stream) {
++    static const int cpw_env = getenv("GP100_GDN_CPW") ? atoi(getenv("GP100_GDN_CPW")) : 4;
++    const int cpw = cpw_env == 1 || cpw_env == 2 || cpw_env == 8 ? cpw_env : 4;
++    const ggml_cuda_kernel_launch_params lp(dim3(32, 1, 32 / cpw), dim3(32, 4, 1), 0, stream);
++    const uint3 neqk1_magic = init_fastdiv_values(16);
++    const uint3 rq3_magic = init_fastdiv_values(1);
++#define GDN_PREP(C) ggml_cuda_kernel_launch(gp100_gdn_prepared_scan<C, keep_rs_t>, lp, \
++        q, k, v, g, beta, curr_state, dst, state, n_tokens, sv1, sv2, sv3, neqk1_magic, rq3_magic, \
++        scale, state_slot_stride, K, s_ids, s_row)
++    if (cpw == 1) { GDN_PREP(1); }
++    else if (cpw == 2) { GDN_PREP(2); }
++    else if (cpw == 8) { GDN_PREP(8); }
++    else { GDN_PREP(4); }
++#undef GDN_PREP
++}
++
+ template <bool KDA, bool keep_rs_t>
+ static void launch_gated_delta_net(
+         const float * q_d, const float * k_d, const float * v_d,
+@@ -532,6 +614,34 @@ static void ggml_cuda_op_gated_delta_net_impl(
+         state_slot_stride = cache->slot_stride;
+     }
+ 
++    static const bool prep = getenv("ANDREW_GP100_GDN_PREP") != nullptr && atoi(getenv("ANDREW_GP100_GDN_PREP"));
++    if (prep && ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
++            !kda && S_v == 128 && H == 32 && neqk1 == 16 && n_seqs == 1 && neq3 == 1 &&
++            n_tokens >= 32 && rq3 == 1 && s_ids != nullptr && l2_qk) {
++        const size_t qk_count = size_t(n_tokens) * 2048;
++        const size_t gb_count = size_t(n_tokens) * 32;
++        ggml_cuda_pool_alloc<float> scratch(ctx.pool(), 2 * qk_count + 2 * gb_count);
++        float * qp = scratch.get();
++        float * kp = qp + qk_count;
++        float * gp = kp + qk_count;
++        float * bp = gp + gb_count;
++        if (ab) {
++            gp100_gdn_prepare<true><<<dim3(n_tokens, 4, 1), dim3(32, 4, 1), 0, stream>>>(
++                q_d, k_d, g_d, b_d, qp, kp, gp, bp, sq1, sq2, sb1, sb2, l2_eps);
++        } else {
++            gp100_gdn_prepare<false><<<dim3(n_tokens, 4, 1), dim3(32, 4, 1), 0, stream>>>(
++                q_d, k_d, g_d, b_d, qp, kp, gp, bp, sq1, sq2, sb1, sb2, l2_eps);
++        }
++        if (keep_rs) {
++            launch_gp100_gdn_prepared<true>(qp, kp, v_d, gp, bp, s_d, dst_d, state_d,
++                n_tokens, sv1, sv2, sv3, scale, state_slot_stride, K, s_ids, s_row, stream);
++        } else {
++            launch_gp100_gdn_prepared<false>(qp, kp, v_d, gp, bp, s_d, dst_d, state_d,
++                n_tokens, sv1, sv2, sv3, scale, state_slot_stride, K, s_ids, s_row, stream);
++        }
++        return;
++    }
++
+     if (kda) {
+         if (keep_rs) {
+             launch_gated_delta_net<true, true>(q_d, k_d, v_d, g_d, b_d, s_d, dst_d, state_d,
+diff --git a/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu b/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu
+index deb2759..c732197 100644
+--- a/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -18,6 +18,8 @@
+ #include "ggml-cuda/conv2d-dw.cuh"
+ #include "ggml-cuda/conv2d-transpose.cuh"
+ #include "ggml-cuda/convert.cuh"
++
++void ggml_cuda_gp100_q6k_to_fp16_nn(const void * x, half * y, int m, int k, cudaStream_t stream);
+ #include "ggml-cuda/count-equal.cuh"
+ #include "ggml-cuda/cpy.cuh"
+ #include "ggml-cuda/cross-entropy-loss.cuh"
+@@ -1478,11 +1480,23 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
+                     const char * value = getenv("GGML_CUDA_GP100_Q4K_NN");
+                     return !value || atoi(value) != 0;
+                 }();
+-                if (nn_enabled && ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
+-                    src0->type == GGML_TYPE_Q4_K && ggml_is_contiguous(src0) &&
+-                    ne00 == 5120 && ne01 == 8704 && ne02 == 1 && ne03 == 1 &&
+-                    ne10 == 5120 && ne11 >= 2040 && ne11 <= 2048 && ne12 == 1 && ne13 == 1) {
+-                    ggml_cuda_gp100_q4k_to_fp16_nn(src0->data, src0_alloc.get(), ne01, ne00, main_stream);
++                static const bool qwen35_nn_enabled = [] {
++                    const char * value = getenv("ANDREW_GP100_GEMM_NN");
++                    return value && atoi(value) != 0;
++                }();
++                const bool old_nn_shape = nn_enabled && src0->type == GGML_TYPE_Q4_K &&
++                    ne00 == 5120 && ne01 == 8704 && ne10 == 5120 && ne11 >= 2040 && ne11 <= 2048;
++                const bool qwen35_nn_shape = qwen35_nn_enabled && ne00 == ne10 && ne11 >= 128 && ne11 <= 2048 &&
++                    ((ne00 == 4096 && ne01 == 12288) || (ne00 == 12288 && ne01 == 4096)) &&
++                    (src0->type == GGML_TYPE_Q4_K || src0->type == GGML_TYPE_Q6_K);
++                if ((old_nn_shape || qwen35_nn_shape) &&
++                    ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
++                    ggml_is_contiguous(src0) && ne02 == 1 && ne03 == 1 && ne12 == 1 && ne13 == 1) {
++                    if (src0->type == GGML_TYPE_Q6_K) {
++                        ggml_cuda_gp100_q6k_to_fp16_nn(src0->data, src0_alloc.get(), ne01, ne00, main_stream);
++                    } else {
++                        ggml_cuda_gp100_q4k_to_fp16_nn(src0->data, src0_alloc.get(), ne01, ne00, main_stream);
++                    }
+                     src0_nn = true;
+                     s01 = ne01;
+                 }
+@@ -1518,13 +1532,19 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
+                 const char * value = getenv("GGML_CUDA_GP100_PREFILL_ACT_CACHE");
+                 return value && atoi(value) != 0;
+             }();
++            static const bool qwen35_act_cache_enabled = [] {
++                const char * value = getenv("ANDREW_GP100_ACT_REUSE");
++                return value && atoi(value) != 0;
++            }();
++            const bool old_act_shape = act_cache_enabled && ne01 == 8704 && ne10 == 5120;
++            const bool qwen35_act_shape = qwen35_act_cache_enabled && ne01 == 12288 && ne10 == 4096;
+             ggml_backend_buffer_t buffer = src1->buffer;
+             if (buffer == nullptr && src1->view_src != nullptr) {
+                 buffer = src1->view_src->buffer;
+             }
+-            if (act_cache_enabled && ctx.curr_stream_no == 0 &&
++            if ((old_act_shape || qwen35_act_shape) && ctx.curr_stream_no == 0 &&
+                 ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
+-                ne01 == 8704 && ne10 == 5120 && ne11 >= 128 && ne11 <= 8192 &&
++                ne11 >= 128 && ne11 <= 8192 &&
+                 ne12 == 1 && ne13 == 1 && src1->type == GGML_TYPE_F32 &&
+                 ggml_is_contiguous(src1) && buffer != nullptr && ggml_backend_buffer_is_cuda(buffer) &&
+                 static_cast<ggml_backend_cuda_buffer_context *>(buffer->context)->device == ctx.device &&
+@@ -1640,9 +1660,24 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
+          (ne01 == 5120 && ne10 == 5120) ||
+          (ne01 == 5120 && ne10 == 3072) ||
+          (ne01 == 24 && ne10 == 5120));
+-    const cublasGemmAlgo_t gemm_algo = p100_fp16_gemm && (matched_2048 || matched_4096)
++    cublasGemmAlgo_t gemm_algo = p100_fp16_gemm && (matched_2048 || matched_4096)
+         ? ((ne01 == 512 || ne01 == 24) ? CUBLAS_GEMM_ALGO5 : CUBLAS_GEMM_ALGO3)
+         : CUBLAS_GEMM_DEFAULT_TENSOR_OP;
++    static const int qwen35_algo = [] {
++        const char * value = getenv("ANDREW_GP100_GEMM_ALGO");
++        return value ? atoi(value) : 0;
++    }();
++    if (qwen35_algo && p100_fp16_gemm && ne12 == 1 && ne13 == 1 && ne11 >= 128 && ne11 <= 2048) {
++        if (ne01 == 12288 && ne10 == 4096) {
++            gemm_algo = src0_nn && ne11 > 512 && ne11 < 2040 ? CUBLAS_GEMM_DEFAULT_TENSOR_OP : CUBLAS_GEMM_ALGO3;
++        } else if (ne01 == 4096 && ne10 == 12288) {
++            if (qwen35_algo == 1) {
++                gemm_algo = CUBLAS_GEMM_ALGO5;
++            } else if (!src0_nn && ne11 > 256) {
++                gemm_algo = ne11 <= 512 ? CUBLAS_GEMM_ALGO2 : CUBLAS_GEMM_ALGO3;
++            }
++        }
++    }
+ 
+     // Theoretically cublasGemmStridedBatchedEx would always work, even for a single matrix.
+     // However, for some old NVIDIA and AMD GPUs the strided/Ex GEMM is much slower,
+@@ -1891,10 +1926,15 @@ static bool ggml_cuda_gp100_fuse_prefill_ffn(
+         gate->op_params[0] == GGML_PREC_F32 || up->op_params[0] == GGML_PREC_F32 ||
+         getenv("GGML_CUDA_CUBLAS_COMPUTE_TYPE") != nullptr) return false;
+     const ggml_tensor * activation = up->src[1];
++    static const bool qwen35_enabled = [] {
++        const char * value = getenv("ANDREW_GP100_FFN_REUSE");
++        return value && atoi(value) != 0;
++    }();
++    const bool old_shape = activation->ne[0] == 5120 && up->ne[0] == 8704 && gate->ne[0] == 8704;
++    const bool qwen35_shape = qwen35_enabled && activation->ne[0] == 4096 && up->ne[0] == 12288 && gate->ne[0] == 12288;
+     if (gate->src[1] != activation || activation->type != GGML_TYPE_F32 ||
+-        activation->ne[0] != 5120 || activation->ne[1] < 128 || activation->ne[1] > 8192 ||
++        !(old_shape || qwen35_shape) || activation->ne[1] < 128 || activation->ne[1] > 8192 ||
+         activation->ne[2] != 1 || activation->ne[3] != 1 ||
+-        up->ne[0] != 8704 || gate->ne[0] != 8704 ||
+         gate->src[0]->type != GGML_TYPE_Q4_K || up->src[0]->type != GGML_TYPE_Q4_K ||
+         !ggml_are_same_shape(gate, up) || !ggml_are_same_shape(gate, glu) ||
+         gate->type != GGML_TYPE_F32 || up->type != GGML_TYPE_F32 || glu->type != GGML_TYPE_F32 ||
+@@ -4930,7 +4970,12 @@ static bool ggml_cuda_graph_set_enabled(ggml_backend_cuda_context * cuda_ctx, co
+     ggml_cuda_graph * graph = cuda_ctx->cuda_graph(graph_key);
+ 
+     if (graph->graph == nullptr) {
+-        if (ggml_cuda_info().devices[cuda_ctx->device].cc < GGML_CUDA_CC_VOLTA) {
++        static const bool gp100_graphs = [] {
++            const char * value = getenv("ANDREW_GP100_GRAPHS");
++            return value && atoi(value) != 0;
++        }();
++        const int cc = ggml_cuda_info().devices[cuda_ctx->device].cc;
++        if (cc < GGML_CUDA_CC_VOLTA && !(cc == GGML_CUDA_CC_PASCAL && gp100_graphs)) {
+             if (!graph->disable_due_to_gpu_arch) {
+                 GGML_LOG_DEBUG("%s: disabling CUDA graphs due to GPU architecture\n", __func__);
+             }

@@ -1,0 +1,16 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/attention-large-check",
+    "4",
+    "1"
+  ],
+  "variant": {
+    "binary": "previous",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1"
+    }
+  },
+  "binary_sha256": "63284f927f6d2d98e3087169ec9faca63c438fee03dab86af8dfeb300d9eb05f"
+}

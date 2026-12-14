@@ -1,0 +1,30 @@
+{
+  "native": [
+    "sudo",
+    "-n",
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=GPU-84d9e89a-352f-b30b-a38e-b82ba39c74ab",
+    "LD_LIBRARY_PATH=/usr/local/cuda-12.9/lib64:/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-final/bin",
+    "TMPDIR=/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/tmp/workload-ef0oq0g4",
+    "/usr/local/cuda-12.9/bin/nvprof",
+    "--kernels",
+    "::maxwell_hgemm_128x128_tn:1",
+    "--metrics",
+    "achieved_occupancy,dram_read_throughput,dram_write_throughput,sm_efficiency,flop_hp_efficiency,ipc",
+    "--csv",
+    "--log-file",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-compute03/03-previous-gemmmetrics2048/metrics.csv",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/gemm-check",
+    "2048",
+    "1"
+  ],
+  "variant": {
+    "binary": "previous",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1"
+    }
+  },
+  "binary_sha256": "4345f571660d7fb37245d02d9a8d7d6472f23e3734e1a40dde97e80e45dd1367"
+}

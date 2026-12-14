@@ -1,0 +1,14 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/attention-stream-check"
+  ],
+  "variant": {
+    "binary": "previous",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1"
+    }
+  },
+  "binary_sha256": "9f8e064dd61ec22d3810143b5facd3f038bc99215922e86f211dc6c318d50811"
+}

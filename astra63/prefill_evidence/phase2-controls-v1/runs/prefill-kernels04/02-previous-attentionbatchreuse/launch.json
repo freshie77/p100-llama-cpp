@@ -1,0 +1,16 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/attention-batch-check",
+    "3",
+    "1"
+  ],
+  "variant": {
+    "binary": "previous",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1"
+    }
+  },
+  "binary_sha256": "ea8c42073658c1aab6a45465b2fd3fda45b89c89e47e00fcc2a3904de3a9cb73"
+}

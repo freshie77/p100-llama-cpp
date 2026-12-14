@@ -1,0 +1,19 @@
+0.02.052.988 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.053.224 I srv          init: The UI is disabled
+0.02.053.228 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.02.053.329 W srv  llama_server: -----------------
+0.02.053.332 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.02.053.332 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.02.053.333 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.02.053.333 W srv  llama_server: -----------------
+0.02.054.838 I srv    load_model: loading model '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf'
+0.04.292.022 I cmn          init: llama threadpool init, n_threads = 32
+0.04.369.022 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.04.369.027 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.04.369.028 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.04.752.079 I srv    load_model: loaded multimodal model, '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf'
+0.04.787.890 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 65536, kv_unified = 'false'
+0.04.793.513 I srv  llama_server: model loaded
+0.04.793.533 I srv  llama_server: listening on http://127.0.0.1:18963
+0.05.140.443 I srv    operator(): operator(): cleaning up before exit...

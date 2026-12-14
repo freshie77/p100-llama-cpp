@@ -1,0 +1,500 @@
+{
+  "sha256": "7de312ce568bddd78ed052bfa2cea21d5f9be868ae22adf2b5df10071dd079fd",
+  "variants": {
+    "prod": {
+      "binary": "production"
+    },
+    "previous": {
+      "binary": "previous",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      }
+    },
+    "profile": {
+      "binary": "production",
+      "profile": true
+    },
+    "profileprev": {
+      "binary": "previous",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      },
+      "profile": true
+    },
+    "candidate": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      }
+    },
+    "gdnprep": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GDN_PREP": "1"
+      }
+    },
+    "ffn": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_FFN_REUSE": "1"
+      }
+    },
+    "attn": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      }
+    },
+    "combined": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      }
+    },
+    "attnbatch": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "1"
+      }
+    },
+    "graphs": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GRAPHS": "1"
+      }
+    },
+    "allbasic": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "1"
+      }
+    },
+    "allgraph": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "1",
+        "ANDREW_GP100_GRAPHS": "1"
+      }
+    },
+    "prodstateoff": {
+      "binary": "production",
+      "env": {
+        "GGML_CUDA_GP100_STATE_DISABLE": "1"
+      }
+    },
+    "prodfusionoff": {
+      "binary": "production",
+      "env": {
+        "GGML_CUDA_DISABLE_FUSION": "1"
+      }
+    },
+    "prodclear": {
+      "binary": "production",
+      "env": {
+        "ANDREW_ROLLBACK_CLEAR": "1"
+      }
+    },
+    "prodnormal": {
+      "binary": "production",
+      "env": {
+        "ANDREW_ROLLBACK_NORMALIZE": "1"
+      }
+    },
+    "prodrs0": {
+      "binary": "production",
+      "env": {
+        "ANDREW_ROLLBACK_RS": "0"
+      }
+    },
+    "nn": {
+      "binary": "nn01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1"
+      }
+    },
+    "nnexact": {
+      "binary": "nn01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2"
+      }
+    },
+    "nnaccurate": {
+      "binary": "nn01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "1"
+      }
+    },
+    "nncombined": {
+      "binary": "nn01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1"
+      }
+    },
+    "prodnoact": {
+      "binary": "production",
+      "env": {
+        "GGML_CUDA_GP100_NO_ACT_CACHE": "1"
+      }
+    },
+    "prodnoacthist": {
+      "binary": "production",
+      "env": {
+        "GGML_CUDA_GP100_NO_ACT_CACHE": "1",
+        "ANDREW_ROLLBACK_HISTORY": "1"
+      }
+    },
+    "safe": {
+      "binary": "safe01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      }
+    },
+    "qksafe": {
+      "binary": "safe01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2"
+      }
+    },
+    "scoresafe": {
+      "binary": "safe01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      }
+    },
+    "prefillv2": {
+      "binary": "safe01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      }
+    },
+    "prefillv2u4": {
+      "binary": "safe01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      },
+      "args": {
+        "--batch-size": "8192",
+        "--ubatch-size": "4096"
+      }
+    },
+    "profilev2": {
+      "binary": "safe01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      },
+      "profile": true
+    },
+    "historyfixed": {
+      "binary": "pair01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      }
+    },
+    "historybranch": {
+      "binary": "pair01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_ROLLBACK_HISTORY": "1",
+        "ANDREW_ROLLBACK_BRANCH": "1"
+      }
+    },
+    "prefillv3": {
+      "binary": "pair01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1"
+      }
+    },
+    "paironly": {
+      "binary": "pair01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1"
+      }
+    },
+    "historyfixed2": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_TRACE_NORM_ALIAS": "1"
+      }
+    },
+    "historybranch2": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_ROLLBACK_HISTORY": "1",
+        "ANDREW_ROLLBACK_BRANCH": "1",
+        "ANDREW_GP100_TRACE_NORM_ALIAS": "1"
+      }
+    },
+    "prefillv4": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1"
+      }
+    },
+    "prefillv4u4": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1"
+      },
+      "args": {
+        "--batch-size": "8192",
+        "--ubatch-size": "4096"
+      }
+    },
+    "profilev4": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1"
+      },
+      "profile": true
+    },
+    "prefillv4noproj": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "0",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1"
+      }
+    },
+    "prefillv4nostream": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "0"
+      }
+    },
+    "prefillv4u8": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1"
+      },
+      "args": {
+        "--batch-size": "16384",
+        "--ubatch-size": "8192"
+      }
+    },
+    "prodragged": {
+      "binary": "production",
+      "env": {
+        "ANDREW_LOGITS_DELTAS": "127,129,257,511,513,777,1025,1170,1537,2047,2049"
+      }
+    },
+    "v4ragged": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1",
+        "ANDREW_LOGITS_DELTAS": "127,129,257,511,513,777,1025,1170,1537,2047,2049"
+      }
+    },
+    "v4u4ragged": {
+      "binary": "stream01",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GEMM_NN": "1",
+        "ANDREW_GP100_GEMM_ALGO": "2",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_BATCH": "2",
+        "ANDREW_GP100_ATTN_REUSE": "1",
+        "ANDREW_GP100_FFN_PAIR": "1",
+        "ANDREW_GP100_PROJ_SMART": "1",
+        "ANDREW_GP100_ATTN_PV_STREAMS": "1",
+        "ANDREW_LOGITS_DELTAS": "127,129,257,511,513,777,1025,1170,1537,2047,2049"
+      },
+      "args": {
+        "--batch-size": "8192",
+        "--ubatch-size": "4096"
+      }
+    },
+    "prod4": {
+      "binary": "production",
+      "args": {
+        "--batch-size": "8192",
+        "--ubatch-size": "4096"
+      }
+    }
+  },
+  "git": "17685ec559a946732a594bb5fa5bcadf90ab4b05"
+}

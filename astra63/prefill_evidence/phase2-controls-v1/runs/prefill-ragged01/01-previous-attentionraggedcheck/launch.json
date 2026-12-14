@@ -1,0 +1,16 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/attention-ragged-check",
+    "4",
+    "1"
+  ],
+  "variant": {
+    "binary": "previous",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1"
+    }
+  },
+  "binary_sha256": "f6034404cb5a533306ea31fdad29d3b3ed2303154517cc9aeaa2602cb0b54fa3"
+}

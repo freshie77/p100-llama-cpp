@@ -1,0 +1,13 @@
+{
+  "analysis_script_sha256": "3f1d2ef6831240975a3849ad1e0cfb6c609d1f4cbfed08df8f04b9f3a5c1c061",
+  "checks": {
+    "mixed_block_standard_phase_retained": true,
+    "parent_qualification_metadata_does_not_suppress_standard_dual": true,
+    "pure_qualification_block_has_zero_standard_requests": true,
+    "qualification_failure_and_raw_timing_retained": true,
+    "qualification_timing_excluded_from_engine_rate": true,
+    "supplemental_tail_separate_and_count_checked": true
+  },
+  "fixture_note": "Temporary CPU-only data derived from one valid native record; no benchmark run modified or executed.",
+  "status": "pass"
+}

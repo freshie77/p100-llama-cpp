@@ -1,0 +1,38 @@
+{
+  "state": "implementation checkpoint; final selection/full matrix pending",
+  "active": [
+    {
+      "run": "prefill-tail01",
+      "process": "ec3d6c357458407ca6187d399cea9d39"
+    },
+    {
+      "run": "prefill-tail02",
+      "process": "0b9d2c176f194e82b7a8f9f74d4ac87e"
+    },
+    {
+      "run": "prefill-basestate02",
+      "process": "0755f21ff24d4f7a988bf3524865a62c"
+    }
+  ],
+  "completed_restored": [
+    "prefill-v5qual01",
+    "prefill-v5screen02",
+    "prefill-longcontrol01",
+    "prefill-lookahead01"
+  ],
+  "never_acquired_hardware": [
+    {
+      "run": "prefill-basestate01",
+      "process": "1d272d42314e4d728273b33f9479b5b0",
+      "reason": "cancelled waiting on lock, replaced bybasestate02"
+    },
+    {
+      "run": "prefill-prodlongstate01",
+      "process": "60ae2339c82842098f2db4c68d0452b3",
+      "reason": "storage guard du race before run directory; retry needed"
+    }
+  ],
+  "immutable_build": "build-prefill-pipe01",
+  "manifest_sha256": "3ec911d4ca347ab31e3fbac2e0d69e430bc0914c002445db6a13544755125f1b",
+  "next": "Selectshape1/3aftertails and numericalcontrols; lookaheadoff; complete requiredmatrices, nativepause/vision,finalprofiles,commitpush/restoration"
+}

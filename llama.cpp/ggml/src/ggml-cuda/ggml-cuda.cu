@@ -18,6 +18,8 @@
 #include "ggml-cuda/conv2d-dw.cuh"
 #include "ggml-cuda/conv2d-transpose.cuh"
 #include "ggml-cuda/convert.cuh"
+
+void ggml_cuda_gp100_q6k_to_fp16_nn(const void * x, half * y, int m, int k, cudaStream_t stream);
 #include "ggml-cuda/count-equal.cuh"
 #include "ggml-cuda/cpy.cuh"
 #include "ggml-cuda/cross-entropy-loss.cuh"
@@ -25,6 +27,7 @@
 #include "ggml-cuda/diagmask.cuh"
 #include "ggml-cuda/diag.cuh"
 #include "ggml-cuda/fattn.cuh"
+#include "ggml-cuda/fattn-gemm.cuh"
 #include "ggml-cuda/fwht.cuh"
 #include "ggml-cuda/getrows.cuh"
 #include "ggml-cuda/im2col.cuh"
@@ -711,8 +714,22 @@ ggml_backend_cuda_context::~ggml_backend_cuda_context() {
     if (copy_event != nullptr) {
         CUDA_CHECK(cudaEventDestroy(copy_event));
     }
+    if (gp100_attention_pv.ready) {
+        ggml_cuda_set_device(device);
+        for (int h = 0; h < 4; ++h) {
+            CUBLAS_CHECK(cublasDestroy(gp100_attention_pv.handles[h]));
+            CUDA_CHECK(cudaStreamDestroy(gp100_attention_pv.streams[h]));
+            CUDA_CHECK(cudaEventDestroy(gp100_attention_pv.joins[h]));
+            CUDA_CHECK(cudaFree(gp100_attention_pv.workspaces[h]));
+        }
+        CUDA_CHECK(cudaEventDestroy(gp100_attention_pv.fork));
+    }
     for (int i = 0; i < GGML_CUDA_MAX_DEVICES; ++i) {
         for (int j = 0; j < GGML_CUDA_MAX_STREAMS; ++j) {
+            if (gp100_act_caches[i][j].buf != nullptr) {
+                ggml_cuda_set_device(i);
+                CUDA_CHECK(cudaFree(gp100_act_caches[i][j].buf));
+            }
             if (streams[i][j] != nullptr) {
                 CUDA_CHECK(cudaStreamDestroy(streams[i][j]));
             }
@@ -1457,6 +1474,23 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
 
     float * dst_ddf = (float *) dst->data;
 
+    static const bool qwen35_proj_enabled = [] {
+        const char * value = getenv("ANDREW_GP100_PROJ_SMART");
+        return value && atoi(value) != 0;
+    }();
+    const bool measured_proj_batch = ne11 == 128 || ne11 == 512 || ne11 == 1024 || ne11 == 1170 ||
+        ne11 == 2048 || ne11 == 4096 || (ne11 == 129 && ne01 == 4096);
+    const bool qwen35_proj = qwen35_proj_enabled && compute_type == GGML_TYPE_F16 &&
+        ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
+        measured_proj_batch && ne00 == 4096 && ne10 == 4096 && (ne01 == 8192 || ne01 == 4096) &&
+        ne02 == 1 && ne03 == 1 && ne12 == 1 && ne13 == 1 && ggml_is_contiguous(src0) &&
+        (src0->type == GGML_TYPE_Q4_K || src0->type == GGML_TYPE_Q6_K);
+    // At N128 the small NN GEMM saving is less than Q4/Q6 transposition cost.
+    // The same accounting favors TN for 8192x1024 and 4096x2048.
+    const bool qwen35_proj_nn = qwen35_proj && (ne01 == 8192
+        ? (ne11 == 512 || ne11 == 1170 || ne11 == 2048 || ne11 == 4096)
+        : (ne11 == 129 || ne11 == 512 || ne11 == 1024 || ne11 == 1170 || ne11 == 4096));
+
     bool src0_nn = false;
     const cuda_t * src0_ptr = nullptr;
     const cuda_t * src1_ptr = nullptr;
@@ -1478,11 +1512,24 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
                     const char * value = getenv("GGML_CUDA_GP100_Q4K_NN");
                     return !value || atoi(value) != 0;
                 }();
-                if (nn_enabled && ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
-                    src0->type == GGML_TYPE_Q4_K && ggml_is_contiguous(src0) &&
-                    ne00 == 5120 && ne01 == 8704 && ne02 == 1 && ne03 == 1 &&
-                    ne10 == 5120 && ne11 >= 2040 && ne11 <= 2048 && ne12 == 1 && ne13 == 1) {
-                    ggml_cuda_gp100_q4k_to_fp16_nn(src0->data, src0_alloc.get(), ne01, ne00, main_stream);
+                static const bool qwen35_nn_enabled = [] {
+                    const char * value = getenv("ANDREW_GP100_GEMM_NN");
+                    return value && atoi(value) != 0;
+                }();
+                const bool old_nn_shape = nn_enabled && src0->type == GGML_TYPE_Q4_K &&
+                    ne00 == 5120 && ne01 == 8704 && ne10 == 5120 && ne11 >= 2040 && ne11 <= 2048;
+                const bool qwen35_nn_shape = qwen35_nn_enabled && ne00 == ne10 &&
+                    ((ne11 >= 128 && ne11 <= 2048) || ne11 == 4096) &&
+                    ((ne00 == 4096 && ne01 == 12288) || (ne00 == 12288 && ne01 == 4096)) &&
+                    (src0->type == GGML_TYPE_Q4_K || src0->type == GGML_TYPE_Q6_K);
+                if ((old_nn_shape || qwen35_nn_shape || qwen35_proj_nn) &&
+                    ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
+                    ggml_is_contiguous(src0) && ne02 == 1 && ne03 == 1 && ne12 == 1 && ne13 == 1) {
+                    if (src0->type == GGML_TYPE_Q6_K) {
+                        ggml_cuda_gp100_q6k_to_fp16_nn(src0->data, src0_alloc.get(), ne01, ne00, main_stream);
+                    } else {
+                        ggml_cuda_gp100_q4k_to_fp16_nn(src0->data, src0_alloc.get(), ne01, ne00, main_stream);
+                    }
                     src0_nn = true;
                     s01 = ne01;
                 }
@@ -1518,13 +1565,19 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
                 const char * value = getenv("GGML_CUDA_GP100_PREFILL_ACT_CACHE");
                 return value && atoi(value) != 0;
             }();
+            static const bool qwen35_act_cache_enabled = [] {
+                const char * value = getenv("ANDREW_GP100_ACT_REUSE");
+                return value && atoi(value) != 0;
+            }();
+            const bool old_act_shape = act_cache_enabled && ne01 == 8704 && ne10 == 5120;
+            const bool qwen35_act_shape = qwen35_act_cache_enabled && ne01 == 12288 && ne10 == 4096;
             ggml_backend_buffer_t buffer = src1->buffer;
             if (buffer == nullptr && src1->view_src != nullptr) {
                 buffer = src1->view_src->buffer;
             }
-            if (act_cache_enabled && ctx.curr_stream_no == 0 &&
+            if ((old_act_shape || qwen35_act_shape) && ctx.curr_stream_no == 0 &&
                 ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
-                ne01 == 8704 && ne10 == 5120 && ne11 >= 128 && ne11 <= 8192 &&
+                ne11 >= 128 && ne11 <= 8192 &&
                 ne12 == 1 && ne13 == 1 && src1->type == GGML_TYPE_F32 &&
                 ggml_is_contiguous(src1) && buffer != nullptr && ggml_backend_buffer_is_cuda(buffer) &&
                 static_cast<ggml_backend_cuda_buffer_context *>(buffer->context)->device == ctx.device &&
@@ -1640,9 +1693,56 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
          (ne01 == 5120 && ne10 == 5120) ||
          (ne01 == 5120 && ne10 == 3072) ||
          (ne01 == 24 && ne10 == 5120));
-    const cublasGemmAlgo_t gemm_algo = p100_fp16_gemm && (matched_2048 || matched_4096)
+    cublasGemmAlgo_t gemm_algo = p100_fp16_gemm && (matched_2048 || matched_4096)
         ? ((ne01 == 512 || ne01 == 24) ? CUBLAS_GEMM_ALGO5 : CUBLAS_GEMM_ALGO3)
         : CUBLAS_GEMM_DEFAULT_TENSOR_OP;
+    static const int qwen35_algo = [] {
+        const char * value = getenv("ANDREW_GP100_GEMM_ALGO");
+        return value ? atoi(value) : 0;
+    }();
+    const bool qwen35_explicit_algo = qwen35_algo && p100_fp16_gemm && ne12 == 1 && ne13 == 1 &&
+        ((ne11 >= 128 && ne11 <= 2048) || (ne11 == 4096 && src0_nn)) &&
+        ((ne01 == 12288 && ne10 == 4096) || (ne01 == 4096 && ne10 == 12288));
+    if (qwen35_explicit_algo) {
+        if (ne11 == 4096) {
+            gemm_algo = CUBLAS_GEMM_DEFAULT_TENSOR_OP;
+        } else if (ne01 == 12288) {
+            // These ragged batches select different library tiles. Specialize only
+            // the measured shapes; all choices matched the original half output.
+            if (src0_nn && ne11 == 129) {
+                gemm_algo = CUBLAS_GEMM_DEFAULT_TENSOR_OP;
+            } else if (src0_nn && (ne11 == 513 || ne11 == 1170)) {
+                gemm_algo = CUBLAS_GEMM_ALGO1;
+            } else if (src0_nn && ne11 == 1025) {
+                gemm_algo = CUBLAS_GEMM_ALGO3;
+            } else {
+                gemm_algo = src0_nn && ne11 > 512 && ne11 < 2040 ? CUBLAS_GEMM_DEFAULT_TENSOR_OP : CUBLAS_GEMM_ALGO3;
+            }
+        } else {
+            if (src0_nn && ne11 == 129) {
+                // N129's original output family is already the ALGO4 family.
+                gemm_algo = CUBLAS_GEMM_ALGO4;
+            } else if (qwen35_algo == 1) {
+                const bool measured_ragged = src0_nn && (ne11 == 513 || ne11 == 1025 || ne11 == 1170);
+                gemm_algo = measured_ragged ? CUBLAS_GEMM_ALGO4 : CUBLAS_GEMM_ALGO5;
+            } else if (!src0_nn && ne11 > 256) {
+                gemm_algo = ne11 <= 512 ? CUBLAS_GEMM_ALGO2 : CUBLAS_GEMM_ALGO3;
+            }
+        }
+    }
+
+    if (qwen35_proj && p100_fp16_gemm) {
+        // These selections matched original half outputs for every measured value.
+        if (ne11 == 128) {
+            gemm_algo = ne01 == 8192 ? CUBLAS_GEMM_ALGO6 : CUBLAS_GEMM_ALGO5;
+        } else if (ne01 == 8192 && ne11 == 1170) {
+            gemm_algo = CUBLAS_GEMM_ALGO1;
+        } else if (src0_nn) {
+            gemm_algo = CUBLAS_GEMM_DEFAULT_TENSOR_OP;
+        } else {
+            gemm_algo = CUBLAS_GEMM_ALGO3;
+        }
+    }
 
     // Theoretically cublasGemmStridedBatchedEx would always work, even for a single matrix.
     // However, for some old NVIDIA and AMD GPUs the strided/Ex GEMM is much slower,
@@ -1655,14 +1755,20 @@ static void ggml_cuda_mul_mat_cublas_impl(ggml_backend_cuda_context & ctx, const
                                            (const float *) src1_ptr, s11,
                     (const float *) beta,  (float       *)  dst_ptr, ne0));
     } else if (ne12 == 1 && ne13 == 1) {
-        CUBLAS_CHECK(
-            cublasGemmEx(cublas_h, src0_nn ? CUBLAS_OP_N : CUBLAS_OP_T, CUBLAS_OP_N,
+        const auto call_gemm = [&](cublasGemmAlgo_t algo) {
+            return cublasGemmEx(cublas_h, src0_nn ? CUBLAS_OP_N : CUBLAS_OP_T, CUBLAS_OP_N,
                     ne01, ne11, ne10,
                     alpha, src0_ptr, cu_data_type_a, s01,
                            src1_ptr, cu_data_type_b, s11,
                     beta,   dst_ptr, cu_data_type,   ne0,
-                    cu_compute_type,
-                    gemm_algo));
+                    cu_compute_type, algo);
+        };
+        cublasStatus_t status = call_gemm(gemm_algo);
+        if (status == CUBLAS_STATUS_NOT_SUPPORTED && (qwen35_explicit_algo || qwen35_proj) &&
+            gemm_algo != CUBLAS_GEMM_DEFAULT_TENSOR_OP) {
+            status = call_gemm(CUBLAS_GEMM_DEFAULT_TENSOR_OP);
+        }
+        CUBLAS_CHECK(status);
     } else if (r2 == 1 && r3 == 1 && is_src0_cont_2 && is_src1_cont_2) {
         // with a [0, 2, 1, 3] perm. and ne02==1 the matrix strides need to be determined from dim 3:
         const int64_t sma = ne02 == 1 ? s03 : s02;
@@ -1891,10 +1997,21 @@ static bool ggml_cuda_gp100_fuse_prefill_ffn(
         gate->op_params[0] == GGML_PREC_F32 || up->op_params[0] == GGML_PREC_F32 ||
         getenv("GGML_CUDA_CUBLAS_COMPUTE_TYPE") != nullptr) return false;
     const ggml_tensor * activation = up->src[1];
+    static const bool qwen35_enabled = [] {
+        const char * value = getenv("ANDREW_GP100_FFN_REUSE");
+        return value && atoi(value) != 0;
+    }();
+    static const bool pair_enabled = [] {
+        const char * value = getenv("ANDREW_GP100_FFN_PAIR");
+        return value && atoi(value) != 0;
+    }();
+    const bool measured_pair = pair_enabled &&
+        (activation->ne[1] == 128 || activation->ne[1] == 512 || activation->ne[1] == 1024);
+    const bool old_shape = activation->ne[0] == 5120 && up->ne[0] == 8704 && gate->ne[0] == 8704;
+    const bool qwen35_shape = (qwen35_enabled || measured_pair) && activation->ne[0] == 4096 && up->ne[0] == 12288 && gate->ne[0] == 12288;
     if (gate->src[1] != activation || activation->type != GGML_TYPE_F32 ||
-        activation->ne[0] != 5120 || activation->ne[1] < 128 || activation->ne[1] > 8192 ||
+        !(old_shape || qwen35_shape) || activation->ne[1] < 128 || activation->ne[1] > 8192 ||
         activation->ne[2] != 1 || activation->ne[3] != 1 ||
-        up->ne[0] != 8704 || gate->ne[0] != 8704 ||
         gate->src[0]->type != GGML_TYPE_Q4_K || up->src[0]->type != GGML_TYPE_Q4_K ||
         !ggml_are_same_shape(gate, up) || !ggml_are_same_shape(gate, glu) ||
         gate->type != GGML_TYPE_F32 || up->type != GGML_TYPE_F32 || glu->type != GGML_TYPE_F32 ||
@@ -1917,17 +2034,76 @@ static bool ggml_cuda_gp100_fuse_prefill_ffn(
             (out_begin < up_begin + input_bytes && up_begin < out_end) ||
             (gate_begin < up_begin + input_bytes && up_begin < gate_begin + input_bytes)) return false;
     }
+    bool use_pair = qwen35_shape && measured_pair;
+    if (use_pair) {
+        // Both half outputs exactly fit one original F32 output allocation.
+        // Prove its FULL range is private before using its second half.
+        const uintptr_t begin = reinterpret_cast<uintptr_t>(gate->data);
+        const uintptr_t end = begin + ggml_nbytes(gate);
+        for (const ggml_tensor * tensor : std::array<const ggml_tensor *, 5>{
+                glu, activation, gate->src[0], up->src[0], up}) {
+            const uintptr_t other_begin = reinterpret_cast<uintptr_t>(tensor->data);
+            const uintptr_t other_end = other_begin + ggml_nbytes(tensor);
+            if (begin < other_end && other_begin < end) {
+                use_pair = false;
+                break;
+            }
+        }
+    }
     ggml_cuda_pool_alloc<half> converted(ctx.pool(), ggml_nelements(activation));
     half * gate_ptr = static_cast<half *>(gate->data);
     half * up_ptr = static_cast<half *>(up->data);
     ggml_get_to_fp16_cuda(GGML_TYPE_F32)(activation->data, converted.get(), ggml_nelements(activation), ctx.stream());
-    ggml_tensor local_activation = *activation;
-    local_activation.type = GGML_TYPE_F16;
-    local_activation.data = converted.get();
-    for (size_t & stride : local_activation.nb) stride /= 2;
-    ggml_cuda_mul_mat_cublas_impl<GGML_TYPE_F16>(ctx, gate->src[0], &local_activation, gate, gate_ptr);
-    ggml_cuda_mul_mat_cublas_impl<GGML_TYPE_F16>(ctx, up->src[0], &local_activation, up, up_ptr);
     const int64_t count = ggml_nelements(glu);
+    if (use_pair) {
+        const int64_t m = 12288, k = 4096, n = activation->ne[1];
+        const int64_t weight_count = m*k;
+        // Original TN dequantization wins overall at 128/512 despite the NN GEMM speed.
+        const bool nn = n == 1024;
+        ggml_cuda_pool_alloc<half> weights(ctx.pool(), 2*weight_count);
+        for (int h = 0; h < 2; ++h) {
+            const ggml_tensor * w = h == 0 ? gate->src[0] : up->src[0];
+            if (nn) {
+                ggml_cuda_gp100_q4k_to_fp16_nn(w->data, weights.get() + h*weight_count, m, k, ctx.stream());
+            } else {
+                ggml_get_to_fp16_cuda(GGML_TYPE_Q4_K)(w->data, weights.get() + h*weight_count, weight_count, ctx.stream());
+            }
+        }
+        up_ptr = gate_ptr + count;
+        const half alpha = __float2half(1.0f), beta = __float2half(0.0f);
+        const cublasGemmAlgo_t algo = CUBLAS_GEMM_ALGO2;
+        cublasStatus_t status = cublasGemmStridedBatchedEx(
+            ctx.cublas_handle(), nn ? CUBLAS_OP_N : CUBLAS_OP_T, CUBLAS_OP_N, m, n, k,
+            &alpha, weights.get(), CUDA_R_16F, nn ? m : k, weight_count,
+            converted.get(), CUDA_R_16F, k, 0,
+            &beta, gate_ptr, CUDA_R_16F, m, count, 2, CUBLAS_COMPUTE_16F, algo);
+        if (status == CUBLAS_STATUS_NOT_SUPPORTED) {
+            // Keep the same weights, inputs and output addresses. Other failures
+            // are real errors and must not be hidden by a retry.
+            for (int h = 0; h < 2; ++h) {
+                CUBLAS_CHECK(cublasGemmEx(
+                    ctx.cublas_handle(), nn ? CUBLAS_OP_N : CUBLAS_OP_T, CUBLAS_OP_N, m, n, k,
+                    &alpha, weights.get() + h*weight_count, CUDA_R_16F, nn ? m : k,
+                    converted.get(), CUDA_R_16F, k,
+                    &beta, gate_ptr + h*count, CUDA_R_16F, m, CUBLAS_COMPUTE_16F,
+                    CUBLAS_GEMM_DEFAULT_TENSOR_OP));
+            }
+        } else {
+            CUBLAS_CHECK(status);
+        }
+        static bool pair_announced = false;
+        if (!pair_announced) {
+            GGML_LOG_WARN("P100 paired prefill FFN: n=%lld layout=%s\n", (long long) n, nn ? "NN" : "TN");
+            pair_announced = true;
+        }
+    } else {
+        ggml_tensor local_activation = *activation;
+        local_activation.type = GGML_TYPE_F16;
+        local_activation.data = converted.get();
+        for (size_t & stride : local_activation.nb) stride /= 2;
+        ggml_cuda_mul_mat_cublas_impl<GGML_TYPE_F16>(ctx, gate->src[0], &local_activation, gate, gate_ptr);
+        ggml_cuda_mul_mat_cublas_impl<GGML_TYPE_F16>(ctx, up->src[0], &local_activation, up, up_ptr);
+    }
     ggml_cuda_gp100_prefill_glu_kernel<<<(count + 255) / 256, 256, 0, ctx.stream()>>>(
         gate_ptr, up_ptr, static_cast<float *>(glu->data), count);
     CUDA_CHECK(cudaGetLastError());
@@ -4930,7 +5106,12 @@ static bool ggml_cuda_graph_set_enabled(ggml_backend_cuda_context * cuda_ctx, co
     ggml_cuda_graph * graph = cuda_ctx->cuda_graph(graph_key);
 
     if (graph->graph == nullptr) {
-        if (ggml_cuda_info().devices[cuda_ctx->device].cc < GGML_CUDA_CC_VOLTA) {
+        static const bool gp100_graphs = [] {
+            const char * value = getenv("ANDREW_GP100_GRAPHS");
+            return value && atoi(value) != 0;
+        }();
+        const int cc = ggml_cuda_info().devices[cuda_ctx->device].cc;
+        if (cc < GGML_CUDA_CC_VOLTA && !(cc == GGML_CUDA_CC_PASCAL && gp100_graphs)) {
             if (!graph->disable_due_to_gpu_arch) {
                 GGML_LOG_DEBUG("%s: disabling CUDA graphs due to GPU architecture\n", __func__);
             }
@@ -4947,6 +5128,7 @@ static enum ggml_status ggml_backend_cuda_graph_compute(ggml_backend_t backend, 
 
     ggml_cuda_set_device(cuda_ctx->device);
     cuda_ctx->graph_epoch++;
+    ggml_cuda_gp100_attention_prepare(*cuda_ctx);
 
     bool use_cuda_graph             = false;
     bool cuda_graph_update_required = false;
@@ -4959,7 +5141,19 @@ static enum ggml_status ggml_backend_cuda_graph_compute(ggml_backend_t backend, 
 
     ggml_cuda_graph * graph = cuda_ctx->cuda_graph(graph_key);
     if (graph->is_enabled()) {
-        const bool graph_compatible = ggml_cuda_graph_check_compability(cgraph);
+        bool streamed_prefill = false;
+        if (cuda_ctx->gp100_attention_pv.ready) {
+            for (int i = 0; i < cgraph->n_nodes; ++i) {
+                const ggml_tensor * node = cgraph->nodes[i];
+                if (node->op == GGML_OP_FLASH_ATTN_EXT && ggml_cuda_gp100_attention_streams_eligible(node)) {
+                    streamed_prefill = true;
+                    break;
+                }
+            }
+        }
+        // Keep measured internal PV concurrency in prefill; generation remains
+        // eligible for graph capture/reuse. Cross-stream capture is a separate path.
+        const bool graph_compatible = !streamed_prefill && ggml_cuda_graph_check_compability(cgraph);
         if (graph_compatible) {
             const bool properties_changed = ggml_cuda_graph_update_required(cuda_ctx, cgraph);
 

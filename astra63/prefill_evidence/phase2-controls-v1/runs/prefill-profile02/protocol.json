@@ -1,0 +1,76 @@
+{
+  "sha256": "7d86b7a6d52b0eb8c171bb2a4d62b4ce026999dc023ffd3cbfbd151989bec0fd",
+  "variants": {
+    "prod": {
+      "binary": "production"
+    },
+    "previous": {
+      "binary": "previous",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      }
+    },
+    "profile": {
+      "binary": "production",
+      "profile": true
+    },
+    "profileprev": {
+      "binary": "previous",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      },
+      "profile": true
+    },
+    "candidate": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1"
+      }
+    },
+    "gdnprep": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GDN_PREP": "1"
+      }
+    },
+    "ffn": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_FFN_REUSE": "1"
+      }
+    },
+    "attn": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      }
+    },
+    "combined": {
+      "binary": "candidate",
+      "env": {
+        "ANDREW_GP100_HEAD": "1",
+        "ANDREW_QWEN_MEMO": "1",
+        "ANDREW_MAINTENANCE_FENCE": "1",
+        "ANDREW_GP100_GDN_PREP": "1",
+        "ANDREW_GP100_FFN_REUSE": "1",
+        "ANDREW_GP100_ATTN_REUSE": "1"
+      }
+    }
+  },
+  "git": "17685ec559a946732a594bb5fa5bcadf90ab4b05"
+}

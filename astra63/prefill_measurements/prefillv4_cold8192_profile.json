@@ -1,0 +1,2474 @@
+{
+  "profiles": [
+    {
+      "client_to_profiler_offset_median_us": 546528683218.727,
+      "cross_request_anchor_consistency_within_1ms": null,
+      "directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-ragged01/06-profilev4-profile8192",
+      "event_count": 25811,
+      "first_output_anchor_offset_spread_ms": 0.0,
+      "method": {
+        "alignment": "Cross-request client-minus-first-output-copy offsets test relative clock alignment; SSE delivery has an unknown fixed delay. Start-boundary sensitivity is explicitly tested at plus/minus1ms.",
+        "attention": "q_to_f16 through finalize spans, plus mask kernels; cuBLAS calls inside those spans count as attention.",
+        "concurrent_duration": "Existing category_ms, attention_ms, kernel/shape duration_ms and cuda_duration_sum_ms remain sums of recorded event durations. Concurrent PV streams may make those sums exceed elapsed GPU activity and even native wall time.",
+        "dense_efficiency": "Exact model tensor geometry from compute_budget.json determines dense FLOPs for actual fresh queries; measured projection-kernel interval unions determine elapsed time. Per-layer attribution requires matching model graph product counts and independent GDN/attention markers, otherwise it is explicitly unavailable. Reference peak percentages use the budget clock and do not measure hardware utilization.",
+        "end": "End of first993280-byte FP32 output-logit DtoH transfer in each generation group.",
+        "flash_attention_scope": "Existing category and attention fields retain their original attribution. Short-context flash_attn kernels were historically classified as other; flash_attention_kernel_* reports them explicitly and attention_with_flash_interval_union_ms includes them without changing the recorded baseline categories.",
+        "group_selection": "Logit transfers separated by at most100ms are grouped; exact generation counts must match unambiguously.",
+        "interval_attribution": "category_interval_union_ms and attention_interval_union_ms count each elapsed instant once within that category or attention set. Different categories can overlap, so their unions are not additive. Category exclusive_of_other_categories_ms values plus cuda_concurrency.cross_category_overlapped_active_ms form an additive accounting of overall GPU-active time; the shared interval is counted only once and is not assigned arbitrarily to one category.",
+        "limits": "Profiling overhead is included. Summed durations are not exclusive wall time; interval union and gaps are also reported. Register counts are launch metadata, not achieved occupancy. No bandwidth counter or quality conclusion is inferred.",
+        "overlap_diagnostics": "overlapped_active_ms is elapsed time with two or more trace events. sum_minus_union_ms is excess summed duration, which counts higher concurrency multiple times. Event/stream concurrency describes the recorded timeline, not achieved SM occupancy, utilization, causality, or a guaranteed speedup. Copies and kernels are included in overall activity; max_simultaneous_kernel_events separately excludes CUDA transfer/memset records. Relative sweep boundaries are rounded to one picosecond to suppress floating-point pseudo-overlaps; original sums and unions are unchanged.",
+        "start": "End minus the corresponding native prompt_ms; generation and state restore are excluded.",
+        "transfer_units": "nvprof KB/MB/GB size columns are interpreted as binary units; printed sizes are rounded."
+      },
+      "nvprof_units": {
+        "Block X": "",
+        "Block Y": "",
+        "Block Z": "",
+        "Context": "",
+        "Correlation_ID": "",
+        "Device": "",
+        "DstMemType": "",
+        "Duration": "us",
+        "Dynamic SMem": "KB",
+        "Grid X": "",
+        "Grid Y": "",
+        "Grid Z": "",
+        "Name": "",
+        "Registers Per Thread": "",
+        "Size": "GB",
+        "SrcMemType": "",
+        "Start": "us",
+        "Static SMem": "KB",
+        "Stream": "",
+        "Throughput": "GB/s"
+      },
+      "output_transfer_groups": [
+        {
+          "count": 1,
+          "first_us": 2790724.987,
+          "last_us": 2790813.882
+        },
+        {
+          "count": 1,
+          "first_us": 3239178.71,
+          "last_us": 3239258.548
+        },
+        {
+          "count": 32,
+          "first_us": 12578283.423,
+          "last_us": 13232248.890999999
+        }
+      ],
+      "results_sha256": "09e4b955f6bb48f8debe1ff90b821476977f97ac2bf6f622647aec2b22397464",
+      "summaries": [
+        {
+          "anchor_copy_correlation": "29836",
+          "anchor_offset_from_median_ms": 0.0,
+          "attention_groups": [
+            {
+              "duration_us": 13268.657000000003,
+              "end_us": 6252203.1450000005,
+              "kernels": 27,
+              "start_us": 6240714.333
+            },
+            {
+              "duration_us": 13319.852999999997,
+              "end_us": 6518842.736,
+              "kernels": 27,
+              "start_us": 6507327.973
+            },
+            {
+              "duration_us": 13314.541,
+              "end_us": 6784034.541999999,
+              "kernels": 27,
+              "start_us": 6772527.043
+            },
+            {
+              "duration_us": 13306.32,
+              "end_us": 7051720.037,
+              "kernels": 27,
+              "start_us": 7040191.738
+            },
+            {
+              "duration_us": 13213.485999999999,
+              "end_us": 7319540.3780000005,
+              "kernels": 27,
+              "start_us": 7308051.758
+            },
+            {
+              "duration_us": 13288.623999999998,
+              "end_us": 7585872.454,
+              "kernels": 27,
+              "start_us": 7574370.459
+            },
+            {
+              "duration_us": 13352.140999999998,
+              "end_us": 7852182.515000001,
+              "kernels": 27,
+              "start_us": 7840664.264
+            },
+            {
+              "duration_us": 13404.460999999998,
+              "end_us": 8120474.3040000005,
+              "kernels": 27,
+              "start_us": 8108953.525
+            },
+            {
+              "duration_us": 19614.251999999997,
+              "end_us": 8398268.537,
+              "kernels": 38,
+              "start_us": 8381446.785
+            },
+            {
+              "duration_us": 19571.058000000005,
+              "end_us": 8668960.991999999,
+              "kernels": 38,
+              "start_us": 8652138.088
+            },
+            {
+              "duration_us": 19583.979999999996,
+              "end_us": 8939456.907,
+              "kernels": 38,
+              "start_us": 8922627.668
+            },
+            {
+              "duration_us": 19641.615999999995,
+              "end_us": 9212491.918,
+              "kernels": 38,
+              "start_us": 9195634.775
+            },
+            {
+              "duration_us": 19601.389000000003,
+              "end_us": 9484406.851,
+              "kernels": 38,
+              "start_us": 9467589.995
+            },
+            {
+              "duration_us": 19559.435999999998,
+              "end_us": 9754836.239,
+              "kernels": 38,
+              "start_us": 9738006.231
+            },
+            {
+              "duration_us": 19583.754,
+              "end_us": 10026457.287999999,
+              "kernels": 38,
+              "start_us": 10009634.768
+            },
+            {
+              "duration_us": 19585.260999999995,
+              "end_us": 10299626.185,
+              "kernels": 38,
+              "start_us": 10282839.504
+            },
+            {
+              "duration_us": 25906.953000000005,
+              "end_us": 10584606.846,
+              "kernels": 49,
+              "start_us": 10562422.349
+            },
+            {
+              "duration_us": 26049.734999999993,
+              "end_us": 10863390.337000001,
+              "kernels": 49,
+              "start_us": 10841113.44
+            },
+            {
+              "duration_us": 25884.041,
+              "end_us": 11140620.766,
+              "kernels": 49,
+              "start_us": 11118418.106
+            },
+            {
+              "duration_us": 25805.960999999992,
+              "end_us": 11418962.664,
+              "kernels": 49,
+              "start_us": 11396768.644
+            },
+            {
+              "duration_us": 25898.28,
+              "end_us": 11695391.535999998,
+              "kernels": 49,
+              "start_us": 11673186.221
+            },
+            {
+              "duration_us": 25811.814,
+              "end_us": 11973341.217,
+              "kernels": 49,
+              "start_us": 11951154.973
+            },
+            {
+              "duration_us": 25886.088,
+              "end_us": 12250415.550999999,
+              "kernels": 49,
+              "start_us": 12228238.044
+            },
+            {
+              "duration_us": 25794.82799999999,
+              "end_us": 12528116.819,
+              "kernels": 49,
+              "start_us": 12505968.496
+            }
+          ],
+          "attention_interval_union_ms": 403.32494800003246,
+          "attention_ms": 471.69620100000014,
+          "attention_with_flash_interval_union_ms": 468.69272300003,
+          "boundary_sensitivity": {
+            "start_minus_1ms_added_duration_ms": 0.0,
+            "start_minus_1ms_adds_events": 0,
+            "start_plus_1ms_removed_duration_ms": 0.0,
+            "start_plus_1ms_removes_events": 0
+          },
+          "cache_correct": true,
+          "cached_tokens": 0,
+          "case": "fresh-8192",
+          "category_concurrency": {
+            "activation_conversions": {
+              "active_time_by_event_count_ms": {
+                "1": 163.12369899999823
+              },
+              "duration_sum_ms": 163.12369900002471,
+              "exclusive_of_other_categories_ms": 163.12369899999823,
+              "interval_union_ms": 163.12369900002471,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "activation_elementwise": {
+              "active_time_by_event_count_ms": {
+                "1": 94.89505100000967
+              },
+              "duration_sum_ms": 94.89505100002465,
+              "exclusive_of_other_categories_ms": 94.89505100000967,
+              "interval_union_ms": 94.89505100002465,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "attention_accumulation": {
+              "active_time_by_event_count_ms": {
+                "1": 12.54630400000047
+              },
+              "duration_sum_ms": 12.546303999998607,
+              "exclusive_of_other_categories_ms": 12.54630400000047,
+              "interval_union_ms": 12.546303999998607,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "attention_mask": {
+              "active_time_by_event_count_ms": {
+                "1": 1.4496720000011847
+              },
+              "duration_sum_ms": 1.449672000002116,
+              "exclusive_of_other_categories_ms": 1.4496720000011847,
+              "interval_union_ms": 1.449672000002116,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "attention_other": {
+              "active_time_by_event_count_ms": {
+                "1": 12.112223000005354
+              },
+              "duration_sum_ms": 12.112223000033758,
+              "exclusive_of_other_categories_ms": 11.951137000005692,
+              "interval_union_ms": 12.112223000033758,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.161085999999661,
+              "sum_minus_union_ms": 0.0
+            },
+            "attention_pv_gemm": {
+              "active_time_by_event_count_ms": {
+                "1": 89.63269100001128,
+                "2": 68.21016699999059
+              },
+              "duration_sum_ms": 226.05302499999664,
+              "exclusive_of_other_categories_ms": 157.6817720000022,
+              "interval_union_ms": 157.84285799999813,
+              "max_simultaneous_events": 2,
+              "max_simultaneous_streams": 2,
+              "mean_simultaneous_events_when_active": 1.432139710749531,
+              "overlapped_active_ms": 68.21016699999059,
+              "shared_with_other_categories_ms": 0.161085999999661,
+              "sum_minus_union_ms": 68.2101669999985
+            },
+            "attention_qk_gemm": {
+              "active_time_by_event_count_ms": {
+                "1": 160.81680000000122
+              },
+              "duration_sum_ms": 160.81680000000446,
+              "exclusive_of_other_categories_ms": 160.81680000000122,
+              "interval_union_ms": 160.81680000000446,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "attention_softmax": {
+              "active_time_by_event_count_ms": {
+                "1": 58.71817699999921
+              },
+              "duration_sum_ms": 58.718177000002,
+              "exclusive_of_other_categories_ms": 58.71817699999921,
+              "interval_union_ms": 58.718177000002,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "convolution": {
+              "active_time_by_event_count_ms": {
+                "1": 57.86245300000544
+              },
+              "duration_sum_ms": 57.86245300000301,
+              "exclusive_of_other_categories_ms": 57.86245300000544,
+              "interval_union_ms": 57.86245300000301,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "host_transfers": {
+              "active_time_by_event_count_ms": {
+                "1": 17.832200999998346
+              },
+              "duration_sum_ms": 17.832200999998488,
+              "exclusive_of_other_categories_ms": 17.832200999998346,
+              "interval_union_ms": 17.832200999998488,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "normalization": {
+              "active_time_by_event_count_ms": {
+                "1": 147.0831130000067
+              },
+              "duration_sum_ms": 147.08311299999758,
+              "exclusive_of_other_categories_ms": 147.0831130000067,
+              "interval_union_ms": 147.08311299999758,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "other": {
+              "active_time_by_event_count_ms": {
+                "1": 534.2557129999831
+              },
+              "duration_sum_ms": 534.2557130000009,
+              "exclusive_of_other_categories_ms": 534.2557129999831,
+              "interval_union_ms": 534.2557130000009,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "projection_gemm": {
+              "active_time_by_event_count_ms": {
+                "1": 6954.166191999986
+              },
+              "duration_sum_ms": 6954.166192000021,
+              "exclusive_of_other_categories_ms": 6954.166191999986,
+              "interval_union_ms": 6954.166192000021,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            },
+            "weight_dequantization": {
+              "active_time_by_event_count_ms": {
+                "1": 254.42439399998835
+              },
+              "duration_sum_ms": 254.42439400001055,
+              "exclusive_of_other_categories_ms": 254.42439399998835,
+              "interval_union_ms": 254.42439400001055,
+              "max_simultaneous_events": 1,
+              "max_simultaneous_streams": 1,
+              "mean_simultaneous_events_when_active": 1.0,
+              "overlapped_active_ms": 0.0,
+              "shared_with_other_categories_ms": 0.0,
+              "sum_minus_union_ms": 0.0
+            }
+          },
+          "category_counts": {
+            "activation_conversions": 1600,
+            "activation_elementwise": 768,
+            "attention_accumulation": 72,
+            "attention_mask": 24,
+            "attention_other": 408,
+            "attention_pv_gemm": 288,
+            "attention_qk_gemm": 72,
+            "attention_softmax": 72,
+            "convolution": 96,
+            "host_transfers": 26,
+            "normalization": 420,
+            "other": 1050,
+            "projection_gemm": 992,
+            "weight_dequantization": 992
+          },
+          "category_interval_union_ms": {
+            "activation_conversions": 163.12369900002471,
+            "activation_elementwise": 94.89505100002465,
+            "attention_accumulation": 12.546303999998607,
+            "attention_mask": 1.449672000002116,
+            "attention_other": 12.112223000033758,
+            "attention_pv_gemm": 157.84285799999813,
+            "attention_qk_gemm": 160.81680000000446,
+            "attention_softmax": 58.718177000002,
+            "convolution": 57.86245300000301,
+            "host_transfers": 17.832200999998488,
+            "normalization": 147.08311299999758,
+            "other": 534.2557130000009,
+            "projection_gemm": 6954.166192000021,
+            "weight_dequantization": 254.42439400001055
+          },
+          "category_ms": {
+            "activation_conversions": 163.12369899999976,
+            "activation_elementwise": 94.89505100000002,
+            "attention_accumulation": 12.546303999999997,
+            "attention_mask": 1.4496719999999998,
+            "attention_other": 12.112222999999966,
+            "attention_pv_gemm": 226.05302500000008,
+            "attention_qk_gemm": 160.81680000000003,
+            "attention_softmax": 58.71817700000002,
+            "convolution": 57.86245300000003,
+            "host_transfers": 17.832200999999998,
+            "normalization": 147.08311300000003,
+            "other": 534.2557130000001,
+            "projection_gemm": 6954.1661920000015,
+            "weight_dequantization": 254.42439399999986
+          },
+          "cuda_concurrency": {
+            "active_time_by_event_count_ms": {
+              "1": 8558.596510999996,
+              "2": 68.37125299999025
+            },
+            "active_time_by_kernel_count_ms": {
+              "0": 23.682231000005558,
+              "1": 8535.07536599999,
+              "2": 68.21016699999059
+            },
+            "active_time_by_stream_count_ms": {
+              "1": 8558.596510999996,
+              "2": 68.37125299999025
+            },
+            "category_union_sum_minus_overall_union_ms": 0.16108600000850856,
+            "cross_category_overlapped_active_ms": 0.161085999999661,
+            "diagnostic_boundary_rounding_us": 1e-06,
+            "duration_sum_ms": 8695.339017000117,
+            "fraction_of_active_time_with_overlap": 0.007925293668686224,
+            "interval_union_ms": 8626.967764000112,
+            "max_simultaneous_categories": 2,
+            "max_simultaneous_events": 2,
+            "max_simultaneous_kernel_events": 2,
+            "max_simultaneous_streams": 2,
+            "mean_simultaneous_events_when_active": 1.0079252936686878,
+            "overlapped_active_ms": 68.37125299999025,
+            "sum_category_interval_unions_ms": 8627.128850000121,
+            "sum_minus_union_ms": 68.37125300000422
+          },
+          "cuda_duration_sum_ms": 8695.339016999973,
+          "cuda_interval_union_ms": 8626.967764000112,
+          "dense_efficiency": {
+            "actual_fresh_queries": 8192,
+            "compute_budget_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/compute_budget.json",
+            "compute_budget_sha256": "26fbd5b66704d76882f39ae03daadf3a883616fcbdc38e8bf330fd965a3e5cb5",
+            "dense_flops_per_fresh_query": 13837008896,
+            "expected_logical_matrix_products": 992,
+            "interpretation": "Conventional exact-model dense projection FLOPs (one FMA counts as two) divided by projection-kernel interval union. This is effective arithmetic throughput, not a hardware FLOP counter or SM occupancy. Cached tokens add no projection FLOPs. Dynamic attention, GDN recurrence, output-vocabulary projection and all non-GEMM overhead are excluded. Category/layer unions must not be added across overlapping intervals.",
+            "microbatch_query_counts": [
+              2048,
+              2048,
+              2048,
+              2048
+            ],
+            "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+            "nonpaired_multiplane_grid_kernels": 192,
+            "observed_paired_ffn_kernels": 0,
+            "observed_projection_kernels": 992,
+            "overall": {
+              "dense_flops": 113352776876032,
+              "effective_dense_tflops": 16.299981010869644,
+              "kernel_count": 992,
+              "kernel_duration_sum_ms": 6954.166192000002,
+              "kernel_interval_union_ms": 6954.166192000021,
+              "percent_of_reference_fp16_peak": 85.6172020542566
+            },
+            "per_layer_attribution_available": false,
+            "per_layer_unavailable_reason": "Layer markers disagree at batch 0, layer 0: GDN=0, attention=0, flash=0.",
+            "reference_clock_mhz": 1328,
+            "reference_fp16_peak_tflops": 19.038208
+          },
+          "end_to_end_prefill_extra_ms": 7.13908900000024,
+          "event_count": 6880,
+          "first_cuda_start_us": 3897243.65,
+          "flash_attention_kernel_duration_sum_ms": 65.367775,
+          "flash_attention_kernel_interval_union_ms": 65.36777499999758,
+          "fresh_tokens": 8192,
+          "generation_tps": 47.53915846488389,
+          "kernels": [
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "projection_gemm",
+              "count": 256,
+              "duration_ms": 3030.713157999999,
+              "name": "maxwell_hgemm_256x128_nn",
+              "registers_per_thread": [
+                125
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  128,
+                  1,
+                  1
+                ]
+              ],
+              "category": "projection_gemm",
+              "count": 256,
+              "duration_ms": 2822.956231000001,
+              "name": "maxwell_hgemm_128x128_nn",
+              "registers_per_thread": [
+                125
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "projection_gemm",
+              "count": 224,
+              "duration_ms": 983.2013659999998,
+              "name": "maxwell_hgemm_256x128_tn",
+              "registers_per_thread": [
+                125
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  32,
+                  4,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 277.6857250000001,
+              "name": "void gp100_gdn_prepared_scan<int=4, bool=0>(float const *, float const *, float const *, float const *, float const *, float const *, float*, float*, long, long, long, long, uint3, uint3, float, long, int, int const *, long)",
+              "registers_per_thread": [
+                64
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  64,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_pv_gemm",
+              "count": 288,
+              "duration_ms": 226.05302500000008,
+              "name": "maxwell_hgemm_128x64_nn",
+              "registers_per_thread": [
+                125
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  512,
+                  1,
+                  1
+                ]
+              ],
+              "category": "weight_dequantization",
+              "count": 400,
+              "duration_ms": 168.594389,
+              "name": "gp100_dequantize_q4_K_nn(block_q4_K const *, __half*, int, int)",
+              "registers_per_thread": [
+                25
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  128,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_qk_gemm",
+              "count": 72,
+              "duration_ms": 160.81680000000003,
+              "name": "maxwell_hgemm_128x128_tn",
+              "registers_per_thread": [
+                125
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  64,
+                  1,
+                  1
+                ]
+              ],
+              "category": "projection_gemm",
+              "count": 256,
+              "duration_ms": 117.29543700000002,
+              "name": "maxwell_hgemm_128x64_tn",
+              "registers_per_thread": [
+                125
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_conversions",
+              "count": 864,
+              "duration_ms": 103.13607499999999,
+              "name": "void convert_unary_cont_vec<float, __half>(void const *, __half*, long)",
+              "registers_per_thread": [
+                12
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "normalization",
+              "count": 160,
+              "duration_ms": 92.21263700000004,
+              "name": "void rms_norm_f32<int=256, bool=1, bool=0>(float const *, float*, int, long, long, long, float, float const *, long, long, long, uint3, uint3, uint3, uint3, float const *, long, long, long, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": [
+                30
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 69.75720700000001,
+              "name": "void concat_non_cont<unsigned int, int=0>(char const *, char const *, char*, long, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, long, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, long, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "registers_per_thread": [
+                30
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  32,
+                  8,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 8,
+              "duration_ms": 61.886295,
+              "name": "void flash_attn_tile<int=256, int=256, int=32, int=1, bool=0, ggml_type=1, ggml_type>(char const *, char const *, char const *, char const *, char const *, int const *, float*, float2*, float, float, float, float, unsigned int, float, int, uint3, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, int, long)",
+              "registers_per_thread": [
+                128
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  1024,
+                  1,
+                  1
+                ]
+              ],
+              "category": "weight_dequantization",
+              "count": 112,
+              "duration_ms": 61.711542000000016,
+              "name": "gp100_dequantize_q6_K_nn(block_q6_K const *, __half*, int, int)",
+              "registers_per_thread": [
+                24
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  16,
+                  8,
+                  1
+                ],
+                [
+                  128,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_elementwise",
+              "count": 352,
+              "duration_ms": 61.06547500000004,
+              "name": "_Z11k_bin_bcastIXadL_ZN42_INTERNAL_62def6fb_11_binbcast_cu_6840010b6op_addEffEEfffJPKfEEvPKT0_PKT1_PT2_jjj5uint3SB_SB_SB_SB_jjjjjjjjjjjDpT3_",
+              "registers_per_thread": [
+                23
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_conversions",
+              "count": 736,
+              "duration_ms": 59.987624000000096,
+              "name": "void convert_unary_cont_vec<__half, float>(void const *, float*, long)",
+              "registers_per_thread": [
+                12
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_softmax",
+              "count": 72,
+              "duration_ms": 58.71817700000002,
+              "name": "void fattn_gemm_softmax<int=256, __half, bool=1>(__half const *, __half*, __half const *, float const *, float*, float*, float*, int, int, int, long, long)",
+              "registers_per_thread": [
+                30
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  128,
+                  1,
+                  1
+                ]
+              ],
+              "category": "convolution",
+              "count": 96,
+              "duration_ms": 57.86245300000003,
+              "name": "void ssm_conv_long_token_f32<bool=1, unsigned long=128, unsigned long=4, long=32>(float const *, float const *, float const *, int, int, int, int, float*, int, int, int, long)",
+              "registers_per_thread": [
+                40
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  1024,
+                  1,
+                  1
+                ]
+              ],
+              "category": "normalization",
+              "count": 260,
+              "duration_ms": 54.87047599999998,
+              "name": "void rms_norm_f32<int=1024, bool=1, bool=0>(float const *, float*, int, long, long, long, float, float const *, long, long, long, uint3, uint3, uint3, uint3, float const *, long, long, long, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": [
+                31
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 128,
+              "duration_ms": 51.176627999999994,
+              "name": "ggml_cuda_gp100_prefill_glu_kernel(__half const *, __half const *, float*, long)",
+              "registers_per_thread": [
+                13
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  64,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 128,
+              "duration_ms": 33.35688499999999,
+              "name": "void cpy_scalar<__operator_&__(void _INTERNAL_5f3259aa_6_cpy_cu_bfba63e2::cpy_1_scalar<float, float>(char const *, char*))>(char const , char const *, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)",
+              "registers_per_thread": [
+                32
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 24.775895999999996,
+              "name": "void unary_gated_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_silu(float)), float>(float const *, float const *, float*, long, long, long, long)",
+              "registers_per_thread": [
+                24
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "weight_dequantization",
+              "count": 272,
+              "duration_ms": 22.580792000000006,
+              "name": "gp100_dequantize_q4_K_vector(void const *, __half*, int)",
+              "registers_per_thread": [
+                28
+              ]
+            },
+            {
+              "blocks": [],
+              "category": "host_transfers",
+              "count": 25,
+              "duration_ms": 17.752329999999997,
+              "name": "[CUDA memcpy HtoD]",
+              "registers_per_thread": []
+            },
+            {
+              "blocks": [
+                [
+                  32,
+                  4,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 13.151631,
+              "name": "void gp100_gdn_prepare<bool=0>(float const *, float const *, float const *, float const *, float*, float*, float*, float*, long, long, long, long, float)",
+              "registers_per_thread": [
+                26
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_accumulation",
+              "count": 72,
+              "duration_ms": 12.546303999999997,
+              "name": "void fattn_gemm_accum_O<__half>(float const *, float*, __half const *, float const *, int, int)",
+              "registers_per_thread": [
+                14
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_elementwise",
+              "count": 32,
+              "duration_ms": 8.105793000000004,
+              "name": "void unary_gated_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_sigmoid(float)), float>(float const *, float const *, float*, long, long, long, long)",
+              "registers_per_thread": [
+                22
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  1,
+                  256,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 64,
+              "duration_ms": 7.891073000000002,
+              "name": "void rope_multi<bool=1, bool=0, float>(float const *, float*, int, int, int, int, int, int, int, int, int, int, int, int const *, float, float, float, rope_corr_dims, float, float const *, mrope_sections, bool, bool)",
+              "registers_per_thread": [
+                20
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 64,
+              "duration_ms": 6.727770000000003,
+              "name": "void k_set_rows<float, long, __half>(float const *, long const *, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, uint3, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": [
+                24
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_other",
+              "count": 24,
+              "duration_ms": 5.169198000000001,
+              "name": "fattn_gemm_finalize(float const *, float const *, float*, int, int, int, int, long, long)",
+              "registers_per_thread": [
+                23
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_other",
+              "count": 24,
+              "duration_ms": 4.916914000000001,
+              "name": "fattn_gemm_q_to_f16(char const *, __half*, int, int, long, long, int, float)",
+              "registers_per_thread": [
+                24
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 1,
+              "duration_ms": 4.29078,
+              "name": "gp100_qwen35_head(__nv_bfloat162 const *, float2 const *, float*)",
+              "registers_per_thread": [
+                31
+              ]
+            },
+            {
+              "blocks": [],
+              "category": "other",
+              "count": 208,
+              "duration_ms": 4.039784000000005,
+              "name": "[CUDA memset]",
+              "registers_per_thread": []
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 8,
+              "duration_ms": 3.280845,
+              "name": "void flash_attn_combine_results<int=256>(float const *, float2 const *, float*, int)",
+              "registers_per_thread": [
+                53
+              ]
+            },
+            {
+              "blocks": [],
+              "category": "attention_other",
+              "count": 336,
+              "duration_ms": 1.9713320000000043,
+              "name": "[CUDA memset]",
+              "registers_per_thread": []
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_mask",
+              "count": 24,
+              "duration_ms": 1.4496719999999998,
+              "name": "void fattn_gemm_mask_first_nz<int=256>(__half const *, float*, long, int)",
+              "registers_per_thread": [
+                26
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  32,
+                  1,
+                  1
+                ]
+              ],
+              "category": "weight_dequantization",
+              "count": 192,
+              "duration_ms": 0.9100989999999999,
+              "name": "void dequantize_block_q4_K<__half>(void const *, __half*)",
+              "registers_per_thread": [
+                23
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  64,
+                  1,
+                  1
+                ]
+              ],
+              "category": "weight_dequantization",
+              "count": 16,
+              "duration_ms": 0.6275719999999999,
+              "name": "void dequantize_block_q6_K<__half>(void const *, __half*)",
+              "registers_per_thread": [
+                20
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 97,
+              "duration_ms": 0.565497,
+              "name": "void k_get_rows_float<float, float>(float const *, int const *, float*, long, long, uint3, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "registers_per_thread": [
+                40
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  16,
+                  8,
+                  1
+                ]
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.46962499999999996,
+              "name": "_Z11k_bin_bcastIXadL_ZN42_INTERNAL_62def6fb_11_binbcast_cu_6840010b6op_mulEffEEfffJPKfEEvPKT0_PKT1_PT2_jjj5uint3SB_SB_SB_SB_jjjjjjjjjjjDpT3_",
+              "registers_per_thread": [
+                23
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.2453720000000002,
+              "name": "void unary_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_sigmoid(float)), float>(float const *, float*, int)",
+              "registers_per_thread": [
+                8
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 48,
+              "duration_ms": 0.24495800000000004,
+              "name": "void fill_kernel<float>(float*, long, float)",
+              "registers_per_thread": [
+                8
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.23289000000000018,
+              "name": "void unary_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_softplus(float)), float>(float const *, float*, int)",
+              "registers_per_thread": [
+                9
+              ]
+            },
+            {
+              "blocks": [
+                [
+                  128,
+                  1,
+                  1
+                ]
+              ],
+              "category": "other",
+              "count": 8,
+              "duration_ms": 0.200635,
+              "name": "void flash_attn_mask_to_KV_max<int=32>(__half2 const *, int*, int, long, long)",
+              "registers_per_thread": [
+                40
+              ]
+            },
+            {
+              "blocks": [],
+              "category": "host_transfers",
+              "count": 1,
+              "duration_ms": 0.079871,
+              "name": "[CUDA memcpy DtoH]",
+              "registers_per_thread": []
+            },
+            {
+              "blocks": [
+                [
+                  256,
+                  1,
+                  1
+                ]
+              ],
+              "category": "attention_other",
+              "count": 24,
+              "duration_ms": 0.05477900000000001,
+              "name": "fattn_gemm_fill(float*, float, long)",
+              "registers_per_thread": [
+                8
+              ]
+            }
+          ],
+          "memcpy_bytes_rounded": {
+            "[CUDA memcpy DtoH]": 993211.1872,
+            "[CUDA memcpy HtoD]": 218365801.005056
+          },
+          "native_prefill_ms": 8683.748,
+          "native_prefill_tps": 943.3714566567339,
+          "output_copies_in_response": 32,
+          "prefill_start_to_first_cuda_ms": 2.6283560000001454,
+          "profiler_window_end_us": 12578363.294,
+          "profiler_window_start_us": 3894615.2939999998,
+          "rep": 0,
+          "request_to_prefill_complete_ms": 8690.887089,
+          "shapes": [
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "projection_gemm",
+              "count": 256,
+              "duration_ms": 3030.713157999999,
+              "dynamic_smem": 0.0,
+              "grid": [
+                48,
+                16,
+                1
+              ],
+              "name": "maxwell_hgemm_256x128_nn",
+              "registers_per_thread": 125,
+              "static_smem": 12.25
+            },
+            {
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "category": "projection_gemm",
+              "count": 128,
+              "duration_ms": 1773.097899,
+              "dynamic_smem": 0.0,
+              "grid": [
+                32,
+                16,
+                1
+              ],
+              "name": "maxwell_hgemm_128x128_nn",
+              "registers_per_thread": 125,
+              "static_smem": 8.25
+            },
+            {
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "category": "projection_gemm",
+              "count": 128,
+              "duration_ms": 1049.8583319999998,
+              "dynamic_smem": 0.0,
+              "grid": [
+                64,
+                16,
+                1
+              ],
+              "name": "maxwell_hgemm_128x128_nn",
+              "registers_per_thread": 125,
+              "static_smem": 8.25
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "projection_gemm",
+              "count": 224,
+              "duration_ms": 983.2013659999998,
+              "dynamic_smem": 0.0,
+              "grid": [
+                16,
+                16,
+                1
+              ],
+              "name": "maxwell_hgemm_256x128_tn",
+              "registers_per_thread": 125,
+              "static_smem": 12.5
+            },
+            {
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 277.6857250000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                32,
+                1,
+                8
+              ],
+              "name": "void gp100_gdn_prepared_scan<int=4, bool=0>(float const *, float const *, float const *, float const *, float const *, float const *, float*, float*, long, long, long, long, uint3, uint3, float, long, int, int const *, long)",
+              "registers_per_thread": 64,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "category": "attention_pv_gemm",
+              "count": 288,
+              "duration_ms": 226.05302500000008,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2,
+                128,
+                4
+              ],
+              "name": "maxwell_hgemm_128x64_nn",
+              "registers_per_thread": 125,
+              "static_smem": 6.25
+            },
+            {
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "category": "attention_qk_gemm",
+              "count": 72,
+              "duration_ms": 160.81680000000003,
+              "dynamic_smem": 0.0,
+              "grid": [
+                16,
+                64,
+                4
+              ],
+              "name": "maxwell_hgemm_128x128_tn",
+              "registers_per_thread": 125,
+              "static_smem": 8.5
+            },
+            {
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 256,
+              "duration_ms": 115.62811699999997,
+              "dynamic_smem": 0.0,
+              "grid": [
+                768,
+                16,
+                1
+              ],
+              "name": "gp100_dequantize_q4_K_nn(block_q4_K const *, __half*, int, int)",
+              "registers_per_thread": 25,
+              "static_smem": 8.125
+            },
+            {
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "category": "projection_gemm",
+              "count": 64,
+              "duration_ms": 75.76130200000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8,
+                32,
+                1
+              ],
+              "name": "maxwell_hgemm_128x64_tn",
+              "registers_per_thread": 125,
+              "static_smem": 8.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 69.75720700000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8192,
+                1,
+                1
+              ],
+              "name": "void concat_non_cont<unsigned int, int=0>(char const *, char const *, char*, long, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, long, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long, long, long, long, long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "registers_per_thread": 30,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "normalization",
+              "count": 96,
+              "duration_ms": 69.01507500000002,
+              "dynamic_smem": 0.125,
+              "grid": [
+                32,
+                2048,
+                1
+              ],
+              "name": "void rms_norm_f32<int=256, bool=1, bool=0>(float const *, float*, int, long, long, long, float, float const *, long, long, long, uint3, uint3, uint3, uint3, float const *, long, long, long, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": 30,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_conversions",
+              "count": 736,
+              "duration_ms": 68.08725200000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8192,
+                1,
+                1
+              ],
+              "name": "void convert_unary_cont_vec<float, __half>(void const *, __half*, long)",
+              "registers_per_thread": 12,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                32,
+                8,
+                1
+              ],
+              "category": "other",
+              "count": 8,
+              "duration_ms": 61.886295,
+              "dynamic_smem": 0.0,
+              "grid": [
+                64,
+                2,
+                16
+              ],
+              "name": "void flash_attn_tile<int=256, int=256, int=32, int=1, bool=0, ggml_type=1, ggml_type>(char const *, char const *, char const *, char const *, char const *, int const *, float*, float2*, float, float, float, float, unsigned int, float, int, uint3, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, int, long)",
+              "registers_per_thread": 128,
+              "static_smem": 28.5
+            },
+            {
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 256,
+              "duration_ms": 60.68000799999998,
+              "dynamic_smem": 0.0,
+              "grid": [
+                32768,
+                1,
+                1
+              ],
+              "name": "_Z11k_bin_bcastIXadL_ZN42_INTERNAL_62def6fb_11_binbcast_cu_6840010b6op_addEffEEfffJPKfEEvPKT0_PKT1_PT2_jjj5uint3SB_SB_SB_SB_jjjjjjjjjjjDpT3_",
+              "registers_per_thread": 23,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "attention_softmax",
+              "count": 72,
+              "duration_ms": 58.71817700000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                16,
+                1
+              ],
+              "name": "void fattn_gemm_softmax<int=256, __half, bool=1>(__half const *, __half*, __half const *, float const *, float*, float*, float*, int, int, int, long, long)",
+              "registers_per_thread": 30,
+              "static_smem": 0.0625
+            },
+            {
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "category": "convolution",
+              "count": 96,
+              "duration_ms": 57.86245300000003,
+              "dynamic_smem": 17.5,
+              "grid": [
+                1,
+                64,
+                64
+              ],
+              "name": "void ssm_conv_long_token_f32<bool=1, unsigned long=128, unsigned long=4, long=32>(float const *, float const *, float const *, int, int, int, int, float*, int, int, int, long)",
+              "registers_per_thread": 40,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "category": "normalization",
+              "count": 260,
+              "duration_ms": 54.87047599999998,
+              "dynamic_smem": 0.125,
+              "grid": [
+                2048,
+                1,
+                1
+              ],
+              "name": "void rms_norm_f32<int=1024, bool=1, bool=0>(float const *, float*, int, long, long, long, float, float const *, long, long, long, uint3, uint3, uint3, uint3, float const *, long, long, long, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": 31,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 128,
+              "duration_ms": 51.176627999999994,
+              "dynamic_smem": 0.0,
+              "grid": [
+                98304,
+                1,
+                1
+              ],
+              "name": "ggml_cuda_gp100_prefill_glu_kernel(__half const *, __half const *, float*, long)",
+              "registers_per_thread": 13,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "category": "projection_gemm",
+              "count": 192,
+              "duration_ms": 41.53413500000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                1,
+                32,
+                8
+              ],
+              "name": "maxwell_hgemm_128x64_tn",
+              "registers_per_thread": 125,
+              "static_smem": 8.0
+            },
+            {
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 64,
+              "duration_ms": 40.92166100000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                256,
+                48,
+                1
+              ],
+              "name": "gp100_dequantize_q6_K_nn(block_q6_K const *, __half*, int, int)",
+              "registers_per_thread": 24,
+              "static_smem": 8.125
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_conversions",
+              "count": 128,
+              "duration_ms": 35.04882299999999,
+              "dynamic_smem": 0.0,
+              "grid": [
+                24576,
+                1,
+                1
+              ],
+              "name": "void convert_unary_cont_vec<float, __half>(void const *, __half*, long)",
+              "registers_per_thread": 12,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_conversions",
+              "count": 352,
+              "duration_ms": 33.58752600000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8192,
+                1,
+                1
+              ],
+              "name": "void convert_unary_cont_vec<__half, float>(void const *, float*, long)",
+              "registers_per_thread": 12,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 32,
+              "duration_ms": 32.523584,
+              "dynamic_smem": 0.0,
+              "grid": [
+                131072,
+                1,
+                1
+              ],
+              "name": "void cpy_scalar<__operator_&__(void _INTERNAL_5f3259aa_6_cpy_cu_bfba63e2::cpy_1_scalar<float, float>(char const *, char*))>(char const , char const *, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)",
+              "registers_per_thread": 32,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 64,
+              "duration_ms": 28.529310000000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                256,
+                48,
+                1
+              ],
+              "name": "gp100_dequantize_q4_K_nn(block_q4_K const *, __half*, int, int)",
+              "registers_per_thread": 25,
+              "static_smem": 8.125
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 24.775895999999996,
+              "dynamic_smem": 0.0,
+              "grid": [
+                32768,
+                1,
+                1
+              ],
+              "name": "void unary_gated_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_silu(float)), float>(float const *, float const *, float*, long, long, long, long)",
+              "registers_per_thread": 24,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 80,
+              "duration_ms": 24.436962,
+              "dynamic_smem": 0.0,
+              "grid": [
+                512,
+                16,
+                1
+              ],
+              "name": "gp100_dequantize_q4_K_nn(block_q4_K const *, __half*, int, int)",
+              "registers_per_thread": 25,
+              "static_smem": 8.125
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_conversions",
+              "count": 128,
+              "duration_ms": 24.43235300000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                16384,
+                1,
+                1
+              ],
+              "name": "void convert_unary_cont_vec<__half, float>(void const *, float*, long)",
+              "registers_per_thread": 12,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 224,
+              "duration_ms": 21.31166500000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8192,
+                1,
+                1
+              ],
+              "name": "gp100_dequantize_q4_K_vector(void const *, __half*, int)",
+              "registers_per_thread": 28,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 48,
+              "duration_ms": 20.789880999999994,
+              "dynamic_smem": 0.0,
+              "grid": [
+                512,
+                16,
+                1
+              ],
+              "name": "gp100_dequantize_q6_K_nn(block_q6_K const *, __half*, int, int)",
+              "registers_per_thread": 24,
+              "static_smem": 8.125
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "normalization",
+              "count": 32,
+              "duration_ms": 18.505568000000004,
+              "dynamic_smem": 0.125,
+              "grid": [
+                16,
+                2048,
+                1
+              ],
+              "name": "void rms_norm_f32<int=256, bool=1, bool=0>(float const *, float*, int, long, long, long, float, float const *, long, long, long, uint3, uint3, uint3, uint3, float const *, long, long, long, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": 30,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                0,
+                0,
+                0
+              ],
+              "category": "host_transfers",
+              "count": 25,
+              "duration_ms": 17.752329999999997,
+              "dynamic_smem": null,
+              "grid": [
+                0,
+                0,
+                0
+              ],
+              "name": "[CUDA memcpy HtoD]",
+              "registers_per_thread": null,
+              "static_smem": null
+            },
+            {
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 13.151631,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                4,
+                1
+              ],
+              "name": "void gp100_gdn_prepare<bool=0>(float const *, float const *, float const *, float const *, float*, float*, float*, float*, long, long, long, long, float)",
+              "registers_per_thread": 26,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "attention_accumulation",
+              "count": 72,
+              "duration_ms": 12.546303999999997,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                16,
+                1
+              ],
+              "name": "void fattn_gemm_accum_O<__half>(float const *, float*, __half const *, float const *, int, int)",
+              "registers_per_thread": 14,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 32,
+              "duration_ms": 8.105793000000004,
+              "dynamic_smem": 0.0,
+              "grid": [
+                32768,
+                1,
+                1
+              ],
+              "name": "void unary_gated_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_sigmoid(float)), float>(float const *, float const *, float*, long, long, long, long)",
+              "registers_per_thread": 22,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 64,
+              "duration_ms": 6.727770000000003,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8192,
+                1,
+                1
+              ],
+              "name": "void k_set_rows<float, long, __half>(float const *, long const *, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, uint3, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": 24,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                1,
+                256,
+                1
+              ],
+              "category": "other",
+              "count": 32,
+              "duration_ms": 6.28432,
+              "dynamic_smem": 0.0,
+              "grid": [
+                32768,
+                1,
+                1
+              ],
+              "name": "void rope_multi<bool=1, bool=0, float>(float const *, float*, int, int, int, int, int, int, int, int, int, int, int, int const *, float, float, float, rope_corr_dims, float, float const *, mrope_sections, bool, bool)",
+              "registers_per_thread": 20,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "attention_other",
+              "count": 24,
+              "duration_ms": 5.169198000000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                16,
+                1
+              ],
+              "name": "fattn_gemm_finalize(float const *, float const *, float*, int, int, int, int, long, long)",
+              "registers_per_thread": 23,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "attention_other",
+              "count": 24,
+              "duration_ms": 4.916914000000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                16,
+                1
+              ],
+              "name": "fattn_gemm_q_to_f16(char const *, __half*, int, int, long, long, int, float)",
+              "registers_per_thread": 24,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "normalization",
+              "count": 32,
+              "duration_ms": 4.691993999999998,
+              "dynamic_smem": 0.125,
+              "grid": [
+                4,
+                2048,
+                1
+              ],
+              "name": "void rms_norm_f32<int=256, bool=1, bool=0>(float const *, float*, int, long, long, long, float, float const *, long, long, long, uint3, uint3, uint3, uint3, float const *, long, long, long, uint3, uint3, uint3, uint3)",
+              "registers_per_thread": 30,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 1,
+              "duration_ms": 4.29078,
+              "dynamic_smem": 0.0,
+              "grid": [
+                248320,
+                1,
+                1
+              ],
+              "name": "gp100_qwen35_head(__nv_bfloat162 const *, float2 const *, float*)",
+              "registers_per_thread": 31,
+              "static_smem": 0.03125
+            },
+            {
+              "block": [
+                0,
+                0,
+                0
+              ],
+              "category": "other",
+              "count": 208,
+              "duration_ms": 4.039784000000005,
+              "dynamic_smem": null,
+              "grid": [
+                0,
+                0,
+                0
+              ],
+              "name": "[CUDA memset]",
+              "registers_per_thread": null,
+              "static_smem": null
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 8,
+              "duration_ms": 3.280845,
+              "dynamic_smem": 0.015625,
+              "grid": [
+                2048,
+                16,
+                1
+              ],
+              "name": "void flash_attn_combine_results<int=256>(float const *, float2 const *, float*, int)",
+              "registers_per_thread": 53,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                0,
+                0,
+                0
+              ],
+              "category": "attention_other",
+              "count": 336,
+              "duration_ms": 1.9713320000000043,
+              "dynamic_smem": null,
+              "grid": [
+                0,
+                0,
+                0
+              ],
+              "name": "[CUDA memset]",
+              "registers_per_thread": null,
+              "static_smem": null
+            },
+            {
+              "block": [
+                1,
+                256,
+                1
+              ],
+              "category": "other",
+              "count": 32,
+              "duration_ms": 1.6067530000000003,
+              "dynamic_smem": 0.0,
+              "grid": [
+                8192,
+                1,
+                1
+              ],
+              "name": "void rope_multi<bool=1, bool=0, float>(float const *, float*, int, int, int, int, int, int, int, int, int, int, int, int const *, float, float, float, rope_corr_dims, float, float const *, mrope_sections, bool, bool)",
+              "registers_per_thread": 20,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_conversions",
+              "count": 64,
+              "duration_ms": 1.5035650000000003,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                1,
+                1
+              ],
+              "name": "void convert_unary_cont_vec<__half, float>(void const *, float*, long)",
+              "registers_per_thread": 12,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "attention_mask",
+              "count": 24,
+              "duration_ms": 1.4496719999999998,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                1,
+                1
+              ],
+              "name": "void fattn_gemm_mask_first_nz<int=256>(__half const *, float*, long, int)",
+              "registers_per_thread": 26,
+              "static_smem": 0.03125
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 48,
+              "duration_ms": 1.2691270000000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                1,
+                1
+              ],
+              "name": "gp100_dequantize_q4_K_vector(void const *, __half*, int)",
+              "registers_per_thread": 28,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 192,
+              "duration_ms": 0.9100989999999999,
+              "dynamic_smem": 0.0,
+              "grid": [
+                512,
+                1,
+                1
+              ],
+              "name": "void dequantize_block_q4_K<__half>(void const *, __half*)",
+              "registers_per_thread": 23,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 0.8333010000000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                384,
+                1,
+                1
+              ],
+              "name": "void cpy_scalar<__operator_&__(void _INTERNAL_5f3259aa_6_cpy_cu_bfba63e2::cpy_1_scalar<float, float>(char const *, char*))>(char const , char const *, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)",
+              "registers_per_thread": 32,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "category": "weight_dequantization",
+              "count": 16,
+              "duration_ms": 0.6275719999999999,
+              "dynamic_smem": 0.0,
+              "grid": [
+                16384,
+                1,
+                1
+              ],
+              "name": "void dequantize_block_q6_K<__half>(void const *, __half*)",
+              "registers_per_thread": 20,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 96,
+              "duration_ms": 0.559033,
+              "dynamic_smem": 0.0,
+              "grid": [
+                1,
+                96,
+                1
+              ],
+              "name": "void k_get_rows_float<float, float>(float const *, int const *, float*, long, long, uint3, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "registers_per_thread": 40,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                16,
+                8,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.46962499999999996,
+              "dynamic_smem": 0.0,
+              "grid": [
+                1,
+                256,
+                1
+              ],
+              "name": "_Z11k_bin_bcastIXadL_ZN42_INTERNAL_62def6fb_11_binbcast_cu_6840010b6op_mulEffEEfffJPKfEEvPKT0_PKT1_PT2_jjj5uint3SB_SB_SB_SB_jjjjjjjjjjjDpT3_",
+              "registers_per_thread": 23,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_conversions",
+              "count": 192,
+              "duration_ms": 0.4641799999999998,
+              "dynamic_smem": 0.0,
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "name": "void convert_unary_cont_vec<__half, float>(void const *, float*, long)",
+              "registers_per_thread": 12,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                16,
+                8,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.38546700000000017,
+              "dynamic_smem": 0.0,
+              "grid": [
+                1,
+                256,
+                1
+              ],
+              "name": "_Z11k_bin_bcastIXadL_ZN42_INTERNAL_62def6fb_11_binbcast_cu_6840010b6op_addEffEEfffJPKfEEvPKT0_PKT1_PT2_jjj5uint3SB_SB_SB_SB_jjjjjjjjjjjDpT3_",
+              "registers_per_thread": 23,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.2453720000000002,
+              "dynamic_smem": 0.0,
+              "grid": [
+                256,
+                1,
+                1
+              ],
+              "name": "void unary_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_sigmoid(float)), float>(float const *, float*, int)",
+              "registers_per_thread": 8,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "activation_elementwise",
+              "count": 96,
+              "duration_ms": 0.23289000000000018,
+              "dynamic_smem": 0.0,
+              "grid": [
+                256,
+                1,
+                1
+              ],
+              "name": "void unary_op_kernel<__operator_&__(_INTERNAL_a9274680_8_unary_cu_eb6d5366::op_softplus(float)), float>(float const *, float*, int)",
+              "registers_per_thread": 9,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 8,
+              "duration_ms": 0.200635,
+              "dynamic_smem": 0.0,
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "name": "void flash_attn_mask_to_KV_max<int=32>(__half2 const *, int*, int, long, long)",
+              "registers_per_thread": 40,
+              "static_smem": 0.125
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 24,
+              "duration_ms": 0.18499199999999996,
+              "dynamic_smem": 0.0,
+              "grid": [
+                2048,
+                1,
+                1
+              ],
+              "name": "void fill_kernel<float>(float*, long, float)",
+              "registers_per_thread": 8,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                0,
+                0,
+                0
+              ],
+              "category": "host_transfers",
+              "count": 1,
+              "duration_ms": 0.079871,
+              "dynamic_smem": null,
+              "grid": [
+                0,
+                0,
+                0
+              ],
+              "name": "[CUDA memcpy DtoH]",
+              "registers_per_thread": null,
+              "static_smem": null
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 24,
+              "duration_ms": 0.059966000000000005,
+              "dynamic_smem": 0.0,
+              "grid": [
+                96,
+                1,
+                1
+              ],
+              "name": "void fill_kernel<float>(float*, long, float)",
+              "registers_per_thread": 8,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "attention_other",
+              "count": 24,
+              "duration_ms": 0.05477900000000001,
+              "dynamic_smem": 0.0,
+              "grid": [
+                128,
+                1,
+                1
+              ],
+              "name": "fattn_gemm_fill(float*, float, long)",
+              "registers_per_thread": 8,
+              "static_smem": 0.0
+            },
+            {
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "category": "other",
+              "count": 1,
+              "duration_ms": 0.006464,
+              "dynamic_smem": 0.0,
+              "grid": [
+                1,
+                16,
+                1
+              ],
+              "name": "void k_get_rows_float<float, float>(float const *, int const *, float*, long, long, uint3, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "registers_per_thread": 40,
+              "static_smem": 0.0
+            }
+          ],
+          "stream_activity": [
+            {
+              "duration_sum_ms": 21.363507000000215,
+              "event_count": 41,
+              "interval_union_ms": 21.363507000000215,
+              "stream": "13"
+            },
+            {
+              "duration_sum_ms": 8447.453502000091,
+              "event_count": 6263,
+              "interval_union_ms": 8447.453502000091,
+              "stream": "14"
+            },
+            {
+              "duration_sum_ms": 55.73403300000262,
+              "event_count": 144,
+              "interval_union_ms": 55.73403300000262,
+              "stream": "15"
+            },
+            {
+              "duration_sum_ms": 56.866756000008436,
+              "event_count": 144,
+              "interval_union_ms": 56.866756000008436,
+              "stream": "16"
+            },
+            {
+              "duration_sum_ms": 56.64173900000658,
+              "event_count": 144,
+              "interval_union_ms": 56.64173900000658,
+              "stream": "17"
+            },
+            {
+              "duration_sum_ms": 57.27948000000883,
+              "event_count": 144,
+              "interval_union_ms": 57.27948000000883,
+              "stream": "18"
+            }
+          ],
+          "ttft_ms": 8692.651871,
+          "wall_minus_cuda_sum_ms": -11.591016999973363,
+          "wall_without_traced_cuda_ms": 56.780235999887736,
+          "warnings": []
+        }
+      ],
+      "trace_sha256": "2e71c1193afbf49a2dc4d90be7a2cac7c0d893e4ba061893c70d72384562ca61"
+    }
+  ]
+}

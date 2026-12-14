@@ -279,6 +279,9 @@ public:
     // used in view offsets, need to match for valid graph reuse
     uint32_t head;
     int32_t rs_z;
+
+    ggml_tensor * s_copy_history = nullptr; // I32 [n_rs * history_slots]
+    uint32_t history_n_tokens = 0;
 };
 
 class llm_graph_input_cross_embd : public llm_graph_input_i {

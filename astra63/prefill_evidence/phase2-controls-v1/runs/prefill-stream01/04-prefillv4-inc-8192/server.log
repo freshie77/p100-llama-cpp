@@ -1,0 +1,103 @@
+0.02.129.852 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.02.130.149 I srv          init: The UI is disabled
+0.02.130.155 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.02.130.329 W srv  llama_server: -----------------
+0.02.130.333 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.02.130.334 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.02.130.335 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.02.130.336 W srv  llama_server: -----------------
+0.02.131.992 I srv    load_model: loading model '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf'
+0.04.576.673 I cmn          init: llama threadpool init, n_threads = 32
+0.04.668.414 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.04.668.419 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.04.668.420 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.05.070.753 I srv    load_model: loaded multimodal model, '/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf'
+0.05.108.127 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 65536, kv_unified = 'false'
+0.05.114.164 I srv  llama_server: model loaded
+0.05.114.174 I srv  llama_server: listening on http://127.0.0.1:18963
+0.05.799.295 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.05.799.413 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.799.421 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.05.884.010 W P100 local prefill FFN fusion with elided storage: n=2048
+0.10.752.170 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.75, t =   4.95 s / 1240.56 tokens per second
+0.14.436.267 I slot print_timing: id  0 | task 0 | prompt eval time =    8636.80 ms /  8192 tokens (    1.05 ms per token,   948.50 tokens per second)
+0.14.436.273 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     0 tokens (    0.00 ms per token,     0.00 tokens per second)
+0.14.436.274 I slot print_timing: id  0 | task 0 |       total time =    8636.80 ms /  8192 tokens
+0.14.436.280 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.14.436.627 I slot      release: id  0 | task 0 | stop processing: n_tokens = 8192, truncated = 0
+0.14.436.656 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.14.754.742 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.14.754.828 I slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+0.14.754.830 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.14.761.638 W P100 paired prefill FFN: n=128 layout=TN
+0.15.613.070 I slot print_timing: id  0 | task 8 | prompt eval time =     230.29 ms /   128 tokens (    1.80 ms per token,   555.81 tokens per second)
+0.15.613.075 I slot print_timing: id  0 | task 8 |        eval time =     627.90 ms /    32 tokens (   20.25 ms per token,    49.37 tokens per second)
+0.15.613.076 I slot print_timing: id  0 | task 8 |       total time =     858.20 ms /   160 tokens
+0.15.613.077 I slot print_timing: id  0 | task 8 |    graphs reused =         31
+0.15.613.370 I slot      release: id  0 | task 8 | stop processing: n_tokens = 8351, truncated = 0
+0.15.613.381 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.15.740.972 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.15.741.049 I slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+0.15.741.051 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.17.003.893 I slot print_timing: id  0 | task 42 | prompt eval time =     655.27 ms /   512 tokens (    1.28 ms per token,   781.35 tokens per second)
+0.17.003.898 I slot print_timing: id  0 | task 42 |        eval time =     607.54 ms /    32 tokens (   19.60 ms per token,    51.03 tokens per second)
+0.17.003.913 I slot print_timing: id  0 | task 42 |       total time =    1262.82 ms /   544 tokens
+0.17.003.914 I slot print_timing: id  0 | task 42 |    graphs reused =         61
+0.17.004.161 I slot      release: id  0 | task 42 | stop processing: n_tokens = 8735, truncated = 0
+0.17.004.172 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.17.117.036 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.17.117.164 I slot launch_slot_: id  0 | task 76 | processing task, is_child = 0
+0.17.117.172 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.18.942.407 I slot print_timing: id  0 | task 76 | prompt eval time =    1215.02 ms /  1024 tokens (    1.19 ms per token,   842.79 tokens per second)
+0.18.942.412 I slot print_timing: id  0 | task 76 |        eval time =     610.18 ms /    32 tokens (   19.68 ms per token,    50.80 tokens per second)
+0.18.942.413 I slot print_timing: id  0 | task 76 |       total time =    1825.19 ms /  1056 tokens
+0.18.942.425 I slot print_timing: id  0 | task 76 |    graphs reused =         91
+0.18.942.701 I slot      release: id  0 | task 76 | stop processing: n_tokens = 9247, truncated = 0
+0.18.942.712 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.19.057.811 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.19.057.902 I slot launch_slot_: id  0 | task 110 | processing task, is_child = 0
+0.19.057.908 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.21.966.318 I slot print_timing: id  0 | task 110 | prompt eval time =    2295.99 ms /  2048 tokens (    1.12 ms per token,   891.99 tokens per second)
+0.21.966.322 I slot print_timing: id  0 | task 110 |        eval time =     612.38 ms /    32 tokens (   19.75 ms per token,    50.62 tokens per second)
+0.21.966.323 I slot print_timing: id  0 | task 110 |       total time =    2908.37 ms /  2080 tokens
+0.21.966.336 I slot print_timing: id  0 | task 110 |    graphs reused =        121
+0.21.966.643 I slot      release: id  0 | task 110 | stop processing: n_tokens = 10271, truncated = 0
+0.21.966.654 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.22.077.529 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.22.077.605 I slot launch_slot_: id  0 | task 144 | processing task, is_child = 0
+0.22.077.606 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.22.915.453 I slot print_timing: id  0 | task 144 | prompt eval time =     229.44 ms /   128 tokens (    1.79 ms per token,   557.88 tokens per second)
+0.22.915.457 I slot print_timing: id  0 | task 144 |        eval time =     608.38 ms /    32 tokens (   19.63 ms per token,    50.95 tokens per second)
+0.22.915.458 I slot print_timing: id  0 | task 144 |       total time =     837.82 ms /   160 tokens
+0.22.915.459 I slot print_timing: id  0 | task 144 |    graphs reused =        151
+0.22.915.708 I slot      release: id  0 | task 144 | stop processing: n_tokens = 8351, truncated = 0
+0.22.915.723 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.23.025.394 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.23.025.483 I slot launch_slot_: id  0 | task 178 | processing task, is_child = 0
+0.23.025.485 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.24.286.222 I slot print_timing: id  0 | task 178 | prompt eval time =     651.48 ms /   512 tokens (    1.27 ms per token,   785.91 tokens per second)
+0.24.286.226 I slot print_timing: id  0 | task 178 |        eval time =     609.23 ms /    32 tokens (   19.65 ms per token,    50.88 tokens per second)
+0.24.286.228 I slot print_timing: id  0 | task 178 |       total time =    1260.70 ms /   544 tokens
+0.24.286.229 I slot print_timing: id  0 | task 178 |    graphs reused =        181
+0.24.286.485 I slot      release: id  0 | task 178 | stop processing: n_tokens = 8735, truncated = 0
+0.24.286.496 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.24.392.938 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.24.393.014 I slot launch_slot_: id  0 | task 212 | processing task, is_child = 0
+0.24.393.016 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.26.220.737 I slot print_timing: id  0 | task 212 | prompt eval time =    1215.71 ms /  1024 tokens (    1.19 ms per token,   842.31 tokens per second)
+0.26.220.741 I slot print_timing: id  0 | task 212 |        eval time =     611.99 ms /    32 tokens (   19.74 ms per token,    50.65 tokens per second)
+0.26.220.747 I slot print_timing: id  0 | task 212 |       total time =    1827.70 ms /  1056 tokens
+0.26.220.748 I slot print_timing: id  0 | task 212 |    graphs reused =        211
+0.26.221.025 I slot      release: id  0 | task 212 | stop processing: n_tokens = 9247, truncated = 0
+0.26.221.036 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.26.332.975 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.26.333.044 I slot launch_slot_: id  0 | task 246 | processing task, is_child = 0
+0.26.333.048 I slot schedule_cog: id  1 | task -1 | cognitive scheduler suspended at retained state boundary
+0.29.243.292 I slot print_timing: id  0 | task 246 | prompt eval time =    2297.28 ms /  2048 tokens (    1.12 ms per token,   891.49 tokens per second)
+0.29.243.297 I slot print_timing: id  0 | task 246 |        eval time =     612.95 ms /    32 tokens (   19.77 ms per token,    50.58 tokens per second)
+0.29.243.298 I slot print_timing: id  0 | task 246 |       total time =    2910.22 ms /  2080 tokens
+0.29.243.300 I slot print_timing: id  0 | task 246 |    graphs reused =        241
+0.29.243.610 I slot      release: id  0 | task 246 | stop processing: n_tokens = 10271, truncated = 0
+0.29.243.621 I slot schedule_cog: id  1 | task -1 | cognitive scheduler resumed at retained state boundary
+0.29.320.288 I srv    operator(): operator(): cleaning up before exit...

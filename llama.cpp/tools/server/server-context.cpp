@@ -3394,6 +3394,16 @@ private:
         // process in chunks of params.n_batch
         int32_t n_batch  = llama_n_batch(ctx_tgt);
         int32_t n_ubatch = llama_n_ubatch(ctx_tgt);
+        // Optional measured batch shaping; bit 1 handles large tails and bit 2
+        // enables a separately qualified one-token tail experiment.
+        static const int32_t gp100_prefill_shape = [] {
+            const char * value = std::getenv("ANDREW_GP100_PREFILL_SHAPE");
+            return value ? std::max(0, std::atoi(value)) : 0;
+        }();
+        static const int32_t maintenance_max_tokens = [] {
+            const char * value = std::getenv("ANDREW_MAINTENANCE_MAX_BATCH");
+            return value ? std::max(0, std::atoi(value)) : 0;
+        }();
         if (cognitive_scheduler && slots.size() == 2) {
             // Check queued work between physical microbatches. A prefill must
             // not monopolize several microbatches before the server can observe
@@ -3506,7 +3516,14 @@ private:
             bool add_ok = true; // false means the batch is full, skip remaining slots
 
             iterate(prefill_order, [&](server_slot & slot) {
-                const int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
+                int slot_batch_limit = shared_maintenance && slot.id == foreground ? cognitive_normal_limit : n_batch;
+                if (maintenance_max_tokens > 0 && cognitive_scheduler && slots.size() == 2 &&
+                    slot.task && slot.task->params.cognitive_maintenance) {
+                    // Bound only this maintenance admission. Foreground prefill
+                    // retains the larger configured batch and microbatch.
+                    const int remaining = std::max(0, slot_batch_limit - (int) batch.size());
+                    slot_batch_limit = (int) batch.size() + std::min(remaining, maintenance_max_tokens);
+                }
                 if (!add_ok || batch.size() >= slot_batch_limit) {
                     return; // batch is full, skip remaining slots
                 }
@@ -3918,6 +3935,24 @@ private:
 
                     const auto & spans = slot.task->params.message_spans;
                     const auto last_user_pos = spans.last_user_message_pos();
+
+                    // Preserve full 4096-token foreground admissions, while
+                    // avoiding measured slow generic shapes at the final tail.
+                    // This changes batch geometry, never token coverage or state.
+                    // Shared scheduling, media chunks, and maintenance keep their
+                    // existing admission rules.
+                    if (gp100_prefill_shape && n_ubatch == 4096 && cognitive_scheduler && slots.size() == 2 &&
+                        !shared_maintenance && batch.size() == 0 && !has_mtmd && slot.can_split() &&
+                        !slot.task->params.cognitive_maintenance) {
+                        const int remaining = slot.task->n_tokens() - (int) slot.prompt.n_tokens();
+                        int shaped = remaining;
+                        if ((gp100_prefill_shape & 1) && remaining > 2048 && remaining < 4096) {
+                            shaped = 2048;
+                        } else if ((gp100_prefill_shape & 2) && (remaining == 513 || remaining == 1025)) {
+                            shaped = remaining - 1;
+                        }
+                        slot_batch_limit = std::min(slot_batch_limit, shaped);
+                    }
 
                     // add prompt tokens for processing in the current batch
                     while (slot.prompt.n_tokens() < slot.task->n_tokens() && batch.size() < slot_batch_limit) {

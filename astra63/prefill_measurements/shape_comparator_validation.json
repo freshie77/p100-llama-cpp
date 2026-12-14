@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "raw_remaining_before_cap",
+    "mask1_and_mask3",
+    "legacy_batch_admission_inference",
+    "all_actual_chunks_validated",
+    "incorrect_actual_chunk_plan_rejected"
+  ],
+  "companion_sha256": "53792f8f610797a6e63fb6640d29bae32001e11c646b852159ef1e39f8bada03",
+  "frozen_comparator_sha256": "801fb90c7484ec938cc089532692baf99858ae1d1c84c31fc293aab2b85df4b3",
+  "status": "pass"
+}

@@ -1,0 +1,20 @@
+{
+  "seconds": 5.056817276054062,
+  "config": {
+    "context_per_slot": 65536,
+    "parallel": 2,
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
+    "batch": 4096,
+    "microbatch": 2048,
+    "checkpoints": 0,
+    "checkpoint_min_step": 8192,
+    "kv_unified": false,
+    "vision_projector": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf",
+    "vision_projector_on_gpu": true,
+    "slot_save_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-batchcontrol01/04-prod-vision/states/",
+    "cognitive_scheduler": true
+  },
+  "revision": "c8a8ce8b4f2a3d76a7f43021a594e16114bca2c0e0520ed0bddf3cdb65e4d709",
+  "pid": 671429
+}

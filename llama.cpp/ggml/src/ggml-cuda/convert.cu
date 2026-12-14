@@ -237,6 +237,28 @@ static __global__ void dequantize_block_q6_K(const void * __restrict__ vx, dst_t
     dequantize_q6_K(vx, i, yy + i*QK_K, threadIdx.x);
 }
 
+static __global__ void gp100_dequantize_q6_K_nn(
+        const block_q6_K * __restrict__ x, half * __restrict__ y, int m, int k) {
+    __shared__ __align__(8) half tile[16][260];
+    const int row_local = threadIdx.x / 64;
+    const int row = 16*blockIdx.x + row_local;
+    const int ib = row*(k/QK_K) + blockIdx.y;
+    dequantize_q6_K(x, ib, tile[row_local], threadIdx.x % 64);
+    __syncthreads();
+    for (int i = threadIdx.x; i < 16*256/2; i += blockDim.x) {
+        const int pair = i % 8, col = i / 8;
+        const uint32_t bits = uint32_t(__half_as_ushort(tile[2*pair][col])) |
+            (uint32_t(__half_as_ushort(tile[2*pair+1][col])) << 16);
+        *reinterpret_cast<uint32_t *>(y + (256*blockIdx.y + col)*m + 16*blockIdx.x + 2*pair) = bits;
+    }
+}
+
+void ggml_cuda_gp100_q6k_to_fp16_nn(const void * vx, half * y, int m, int k, cudaStream_t stream) {
+    GGML_ASSERT(m > 0 && m % 16 == 0 && k > 0 && k % QK_K == 0);
+    GGML_ASSERT(ggml_cuda_info().devices[ggml_cuda_get_device()].cc == GGML_CUDA_CC_PASCAL);
+    gp100_dequantize_q6_K_nn<<<dim3(m/16, k/QK_K), 1024, 0, stream>>>(static_cast<const block_q6_K *>(vx), y, m, k);
+}
+
 static __device__ __forceinline__ uint32_t gp100_q6k_pair(
         uint32_t ql, uint32_t qh, int low_shift, int high_shift, float ds) {
     const int a = static_cast<int8_t>(((ql >> low_shift) & 15) | (((qh >> high_shift) & 3) << 4)) - 32;

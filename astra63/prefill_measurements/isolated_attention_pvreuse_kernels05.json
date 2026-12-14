@@ -1,0 +1,504 @@
+{
+  "all_shape_timing_medians": [
+    {
+      "baseline_ms": 3.22192,
+      "batched_ms": 1.767104,
+      "context": 8192,
+      "mask": 0,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 3.305984,
+      "batched_ms": 1.803776,
+      "context": 8192,
+      "mask": 1,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 3.525664,
+      "batched_ms": 1.91568,
+      "context": 8320,
+      "mask": 0,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 3.666432,
+      "batched_ms": 1.950496,
+      "context": 8320,
+      "mask": 1,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 22.611937,
+      "batched_ms": 12.73552,
+      "context": 60000,
+      "mask": 0,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 23.734079,
+      "batched_ms": 13.077856,
+      "context": 60000,
+      "mask": 1,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 22.636065,
+      "batched_ms": 12.719808,
+      "context": 60128,
+      "mask": 0,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 23.685024,
+      "batched_ms": 13.02896,
+      "context": 60128,
+      "mask": 1,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 22.955105,
+      "batched_ms": 12.940736,
+      "context": 61440,
+      "mask": 0,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 23.85984,
+      "batched_ms": 13.277792,
+      "context": 61440,
+      "mask": 1,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 23.28896,
+      "batched_ms": 13.060096,
+      "context": 61568,
+      "mask": 0,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 24.254688,
+      "batched_ms": 13.44608,
+      "context": 61568,
+      "mask": 1,
+      "queries": 128
+    },
+    {
+      "baseline_ms": 7.461408,
+      "batched_ms": 5.94336,
+      "context": 8192,
+      "mask": 0,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 7.858336,
+      "batched_ms": 6.19152,
+      "context": 8192,
+      "mask": 1,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 8.161856,
+      "batched_ms": 6.417376,
+      "context": 8704,
+      "mask": 0,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 8.619104,
+      "batched_ms": 6.7432,
+      "context": 8704,
+      "mask": 1,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 52.779202,
+      "batched_ms": 42.44928,
+      "context": 60000,
+      "mask": 0,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 56.616898,
+      "batched_ms": 44.82032,
+      "context": 60000,
+      "mask": 1,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 53.289215,
+      "batched_ms": 42.975105,
+      "context": 60512,
+      "mask": 0,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 57.156864,
+      "batched_ms": 45.065536,
+      "context": 60512,
+      "mask": 1,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 53.917023,
+      "batched_ms": 43.472446,
+      "context": 61440,
+      "mask": 0,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 57.748352,
+      "batched_ms": 45.649216,
+      "context": 61440,
+      "mask": 1,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 54.454655,
+      "batched_ms": 43.842079,
+      "context": 61952,
+      "mask": 0,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 58.401215,
+      "batched_ms": 46.098946,
+      "context": 61952,
+      "mask": 1,
+      "queries": 512
+    },
+    {
+      "baseline_ms": 13.258112,
+      "batched_ms": 11.329344,
+      "context": 8192,
+      "mask": 0,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 14.068064,
+      "batched_ms": 11.758624,
+      "context": 8192,
+      "mask": 1,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 14.937216,
+      "batched_ms": 12.8816,
+      "context": 9216,
+      "mask": 0,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 15.981088,
+      "batched_ms": 13.390048,
+      "context": 9216,
+      "mask": 1,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 93.932129,
+      "batched_ms": 81.101341,
+      "context": 60000,
+      "mask": 0,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 101.764099,
+      "batched_ms": 85.160416,
+      "context": 60000,
+      "mask": 1,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 95.296547,
+      "batched_ms": 82.294785,
+      "context": 61024,
+      "mask": 0,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 103.325729,
+      "batched_ms": 86.313919,
+      "context": 61024,
+      "mask": 1,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 95.944962,
+      "batched_ms": 82.746399,
+      "context": 61440,
+      "mask": 0,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 103.502914,
+      "batched_ms": 86.807777,
+      "context": 61440,
+      "mask": 1,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 97.494972,
+      "batched_ms": 84.287331,
+      "context": 62464,
+      "mask": 0,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 105.406204,
+      "batched_ms": 88.404671,
+      "context": 62464,
+      "mask": 1,
+      "queries": 1024
+    },
+    {
+      "baseline_ms": 24.762016,
+      "batched_ms": 21.962721,
+      "context": 8192,
+      "mask": 0,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 26.298241,
+      "batched_ms": 22.786913,
+      "context": 8192,
+      "mask": 1,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 30.692575,
+      "batched_ms": 27.29344,
+      "context": 10240,
+      "mask": 0,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 32.751007,
+      "batched_ms": 28.346815,
+      "context": 10240,
+      "mask": 1,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 175.869186,
+      "batched_ms": 157.239838,
+      "context": 60000,
+      "mask": 0,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 190.880508,
+      "batched_ms": 165.28157,
+      "context": 60000,
+      "mask": 1,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 181.759811,
+      "batched_ms": 162.648071,
+      "context": 62048,
+      "mask": 0,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 197.624512,
+      "batched_ms": 171.309402,
+      "context": 62048,
+      "mask": 1,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 179.352066,
+      "batched_ms": 160.368774,
+      "context": 61440,
+      "mask": 0,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 193.920639,
+      "batched_ms": 168.299652,
+      "context": 61440,
+      "mask": 1,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 185.246277,
+      "batched_ms": 165.754272,
+      "context": 63488,
+      "mask": 0,
+      "queries": 2048
+    },
+    {
+      "baseline_ms": 200.883621,
+      "batched_ms": 174.13353,
+      "context": 63488,
+      "mask": 1,
+      "queries": 2048
+    }
+  ],
+  "by_queries_and_mask": [
+    {
+      "baseline_ms_median": 22.624001,
+      "candidate_ms_median": 12.727664,
+      "mask": 0,
+      "median_paired_speedup": 1.7814033950172052,
+      "median_paired_time_saving_percent": 43.86442525747218,
+      "paired_shapes": 6,
+      "queries": 128
+    },
+    {
+      "baseline_ms_median": 23.7095515,
+      "candidate_ms_median": 13.053408000000001,
+      "mask": 1,
+      "median_paired_speedup": 1.816352383316294,
+      "median_paired_time_saving_percent": 44.9445651548554,
+      "paired_shapes": 6,
+      "queries": 128
+    },
+    {
+      "baseline_ms_median": 53.0342085,
+      "candidate_ms_median": 42.7121925,
+      "mask": 0,
+      "median_paired_speedup": 1.2427055525583273,
+      "median_paired_time_saving_percent": 19.53039360716449,
+      "paired_shapes": 6,
+      "queries": 512
+    },
+    {
+      "baseline_ms_median": 56.886881,
+      "candidate_ms_median": 44.942928,
+      "mask": 1,
+      "median_paired_speedup": 1.267586015026028,
+      "median_paired_time_saving_percent": 21.109864714847376,
+      "paired_shapes": 6,
+      "queries": 512
+    },
+    {
+      "baseline_ms_median": 94.614338,
+      "candidate_ms_median": 81.698063,
+      "mask": 0,
+      "median_paired_speedup": 1.1588565228713308,
+      "median_paired_time_saving_percent": 13.708013498654703,
+      "paired_shapes": 6,
+      "queries": 1024
+    },
+    {
+      "baseline_ms_median": 102.544914,
+      "candidate_ms_median": 85.7371675,
+      "mask": 1,
+      "median_paired_speedup": 1.1942371994924281,
+      "median_paired_time_saving_percent": 16.26450956102097,
+      "paired_shapes": 6,
+      "queries": 1024
+    },
+    {
+      "baseline_ms_median": 177.61062600000002,
+      "candidate_ms_median": 158.804306,
+      "mask": 0,
+      "median_paired_speedup": 1.118425011531011,
+      "median_paired_time_saving_percent": 10.588551590508473,
+      "paired_shapes": 6,
+      "queries": 2048
+    },
+    {
+      "baseline_ms_median": 192.4005735,
+      "candidate_ms_median": 166.790611,
+      "mask": 1,
+      "median_paired_speedup": 1.153856164535635,
+      "median_paired_time_saving_percent": 13.334081556756434,
+      "paired_shapes": 6,
+      "queries": 2048
+    }
+  ],
+  "different": 0,
+  "fp32_reference_errors_identical": true,
+  "mask_semantics": {
+    "0": "causal only",
+    "1": "causal plus negative3 bias every97th key and irregular negative-infinity holes every31st query"
+  },
+  "masked_context60000": [
+    {
+      "baseline_ms": 23.734079,
+      "batched_ms": 13.077856,
+      "context": 60000,
+      "mask": 1,
+      "queries": 128,
+      "speedup": 1.8148295102805843
+    },
+    {
+      "baseline_ms": 56.616898,
+      "batched_ms": 44.82032,
+      "context": 60000,
+      "mask": 1,
+      "queries": 512,
+      "speedup": 1.263197094532123
+    },
+    {
+      "baseline_ms": 101.764099,
+      "batched_ms": 85.160416,
+      "context": 60000,
+      "mask": 1,
+      "queries": 1024,
+      "speedup": 1.1949694914595064
+    },
+    {
+      "baseline_ms": 190.880508,
+      "batched_ms": 165.28157,
+      "context": 60000,
+      "mask": 1,
+      "queries": 2048,
+      "speedup": 1.1548807770884557
+    }
+  ],
+  "median_paired_speedup": 1.2185471434664175,
+  "median_paired_time_saving_percent": 17.909610293427896,
+  "metadata": {
+    "candidate_mode": 4,
+    "score_reuse": true,
+    "strict_bitwise": true
+  },
+  "metadata_rows": 1,
+  "nonfinite": 0,
+  "numerical_comparison_rows": 144,
+  "pure_causal_context60000": [
+    {
+      "baseline_ms": 22.611937,
+      "batched_ms": 12.73552,
+      "context": 60000,
+      "mask": 0,
+      "queries": 128,
+      "speedup": 1.775501667776424
+    },
+    {
+      "baseline_ms": 52.779202,
+      "batched_ms": 42.44928,
+      "context": 60000,
+      "mask": 0,
+      "queries": 512,
+      "speedup": 1.2433474018876174
+    },
+    {
+      "baseline_ms": 93.932129,
+      "batched_ms": 81.101341,
+      "context": 60000,
+      "mask": 0,
+      "queries": 1024,
+      "speedup": 1.1582068538176207
+    },
+    {
+      "baseline_ms": 175.869186,
+      "batched_ms": 157.239838,
+      "context": 60000,
+      "mask": 0,
+      "queries": 2048,
+      "speedup": 1.11847727800381
+    }
+  ],
+  "source": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-kernels05/01-previous-attentionstreamreuse/results.jsonl",
+  "source_rows": 193,
+  "source_sha256": "167d33ad0b6c396bd4da3f8f4bdb1408a33f3a8c2a7196e124f5aab34dec28ab",
+  "timing_method": "Each timing row is the median of three measured baseline/candidate alternating runs after a warm-up pair. Medians of same-shape ratios are unweighted summaries across synthetic attention shapes, not model prefill throughput.",
+  "timing_rows": 48,
+  "values_compared_bitwise": 182452224
+}

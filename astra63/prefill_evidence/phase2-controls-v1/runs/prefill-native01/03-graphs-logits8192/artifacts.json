@@ -1,0 +1,12 @@
+{
+  "binary_sha256": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+  "libraries": {
+    "libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+    "libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+    "libggml-cuda.so.0.22.0": "4f2ae42f34b6a297e5eab1a966d522716376d18aa7b54880ae21ff60467abf68",
+    "libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+    "libllama.so.0.3.0": "274098ccc0f0fe463477b5aaa1d9347ea164da9f697d1faa8ac01698e671d6f8",
+    "libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+    "libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd"
+  }
+}

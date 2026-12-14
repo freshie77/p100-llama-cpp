@@ -1,0 +1,14 @@
+{
+  "bin/libllama.so.0.3.0": "274098ccc0f0fe463477b5aaa1d9347ea164da9f697d1faa8ac01698e671d6f8",
+  "bin/libggml-base.so.0.22.0": "648490279ceb8ee71deb63cdb11986e08aaa713ccf9decbb5739c31f56e45500",
+  "bin/libggml-cpu.so.0.22.0": "e82ea4657ab1fb5c8dce52387b8f13e3c0fc0472c3424eec0b0866a06e1f38d1",
+  "bin/libllama-common.so.0.3.0": "9bf5b977d458598b4c3b1d9a530ccc208463632059213032f8fe620388d574e7",
+  "bin/libmtmd.so.0.3.0": "11cbd3bedcfa3f35b7ca40a23a6f9a74d7c739ea02fc28377935daf5d78203bd",
+  "bin/libllama-server-impl.so": "6ed972c1cda1168fae6a43514c5a20cb9a0cb12c7b83144436095a8cc40e1c5e",
+  "bin/llama-server": "002b2d433434306c415ca8443ca534e215b50a99109f41c58cf9c8b14aeb296e",
+  "bin/llama-resident-prompt-check": "a918c3ee7472ff5d7260ebda04f2f94f4c8899155c3d774087a1abcfb3fb17b0",
+  "bin/llama-tokenize": "142c6636a0a6deeb8ca20747e4fe6479852d28673a6d95bb0a5a6d6081610019",
+  "bin/libggml.so.0.22.0": "ea8fa08c931cc6d2d0f5b3ab65a0c6538bd1ac7d4a60bae49f45218944f7a0f1",
+  "bin/libggml-cuda.so.0.22.0": "dc297e51ab1e808fc8b2ff7016b8b020344c73b6e6348a6f570c5cf9fc9b20a3",
+  "source.patch": "d9219905b6ee916bb5dd9ce2f8255cdcdb49235ff38ca63bc7eb74ff5484ce9c"
+}

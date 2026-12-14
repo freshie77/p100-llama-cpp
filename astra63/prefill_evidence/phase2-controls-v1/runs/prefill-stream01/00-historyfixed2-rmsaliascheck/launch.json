@@ -1,0 +1,15 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/rms-alias-check"
+  ],
+  "variant": {
+    "binary": "stream01",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1",
+      "ANDREW_GP100_TRACE_NORM_ALIAS": "1"
+    }
+  },
+  "binary_sha256": "689446d6d7b5c47968c3d9e836d8906801697f975347f4719b947db51b710b0d"
+}

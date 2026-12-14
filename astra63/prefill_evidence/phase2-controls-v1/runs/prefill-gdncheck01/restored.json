@@ -1,0 +1,75 @@
+{
+  "state": {
+    "MainPID": "358696",
+    "NRestarts": "0",
+    "ExecMainStartTimestamp": "Sun 2026-12-13 19:15:31 EST",
+    "BoundBy": "andrew-memory3-dual06b-primary.service",
+    "ConsistsOf": "andrew-memory3-dual06b-primary.service",
+    "ActiveState": "active",
+    "SubState": "running",
+    "FragmentPath": "/etc/systemd/system/andrew-qwen35-9b-only.service",
+    "DropInPaths": "/etc/systemd/system/andrew-qwen35-9b-only.service.d/70-context-checkpoints.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/90-prefill-tuning.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/95-native-vision.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/96-unified-capacity.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/97-unified-backend-candidate.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/storage-mount.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/zzzz-resident-idle-cache-policy.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/zzzzz-resident-native-source.conf /etc/systemd/system/andrew-qwen35-9b-only.service.d/~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.conf"
+  },
+  "secondary": [
+    "2401, /home/j/llama.cpp/build-p100/bin/llama-server",
+    "3458307, /home/j/whisper.cpp/build/bin/whisper-server",
+    "3645519, /mnt/archive-disks/disk13/andrew-runtime-storage/engineering/builds/aux-p100-audio-priority-01/bin/llama-server",
+    "555640, /usr/bin/python3"
+  ],
+  "config": {
+    "context_per_slot": 65536,
+    "parallel": 2,
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
+    "batch": 4096,
+    "microbatch": 2048,
+    "checkpoints": 0,
+    "checkpoint_min_step": 8192,
+    "kv_unified": false,
+    "vision_projector": "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/mmproj-BF16.gguf",
+    "vision_projector_on_gpu": true,
+    "slot_save_path": "/dev/shm/andrew-cognitive-inference/",
+    "cognitive_scheduler": true
+  },
+  "time": 1797207337.0952778,
+  "question": "What is the sum of twenty and twenty two? Reply with only the number.",
+  "reply": "42",
+  "usage": {
+    "completion_tokens": 3,
+    "prompt_tokens": 28,
+    "total_tokens": 31,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "secondary_unchanged": true,
+  "followup": "41",
+  "followup_usage": {
+    "completion_tokens": 3,
+    "prompt_tokens": 58,
+    "total_tokens": 61,
+    "prompt_tokens_details": {
+      "cached_tokens": 30
+    }
+  },
+  "snapshots": [
+    {
+      "id_slot": 0,
+      "filename": "astra63-37e68fc16e74439f04f429d1.bin",
+      "n_restored": 0,
+      "n_read": 652,
+      "timings": {
+        "restore_ms": 3.977
+      }
+    },
+    {
+      "id_slot": 1,
+      "filename": "astra63-fabd66350e1e7d17e88d1e74.bin",
+      "n_restored": 81,
+      "n_read": 55348280,
+      "timings": {
+        "restore_ms": 24.478
+      }
+    }
+  ]
+}

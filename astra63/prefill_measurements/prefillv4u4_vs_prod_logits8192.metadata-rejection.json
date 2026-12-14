@@ -1,0 +1,30 @@
+{
+  "case": "frozen-comparator-metadata-rejection",
+  "process_id": "31adaddcf0f04e7d8127a5888fb36153",
+  "exit_code": 1,
+  "comparator": "astra63/compare-prefill-logits.py",
+  "left": "runs/prefill-native01/00-prod-logits8192/numerical",
+  "right": "runs/prefill-batches01/03-prefillv4u4-logits8192/numerical",
+  "empty_stdout_retained": "astra63/prefill_measurements/prefillv4u4_vs_prod_logits8192.json",
+  "failure": "Metadata equality assertion before any logits were compared.",
+  "differences": {
+    "batch": {
+      "left": 4096,
+      "right": 8192
+    },
+    "microbatch": {
+      "left": 2048,
+      "right": 4096
+    },
+    "deltas": {
+      "left": "Absent in original capture metadata; actual captures are 128/512/1024/2048.",
+      "right": [
+        128,
+        512,
+        1024,
+        2048
+      ]
+    }
+  },
+  "followup": "Separate compare-prefill-configurations.py requires exact non-batch metadata and verifies actual slot/depth/delta layout, explicitly records batch differences, and applies unchanged full-vocabulary numerical metrics. Frozen comparator was not modified."
+}

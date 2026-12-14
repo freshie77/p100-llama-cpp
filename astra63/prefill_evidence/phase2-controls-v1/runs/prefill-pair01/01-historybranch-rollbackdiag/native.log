@@ -1,0 +1,17 @@
+0.05.195.146 I cmn          init: llama threadpool init, n_threads = 32
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/llama.cpp/ggml/src/ggml-backend.cpp:196: GGML_ASSERT(buffer) failed
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libggml-base.so.0(+0x1c85b)[0x7fe5c1b0e85b]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libggml-base.so.0(ggml_print_backtrace+0x21f)[0x7fe5c1b0ecdf]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libggml-base.so.0(ggml_abort+0x152)[0x7fe5c1b0eeb2]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libggml-base.so.0(ggml_backend_buffer_name+0x0)[0x7fe5c1b27740]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libggml-base.so.0(ggml_backend_buffer_is_host+0xd)[0x7fe5c1b277cd]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libllama.so.0(_ZN26llm_graph_input_mem_hybrid9set_inputEPK12llama_ubatch+0xf0)[0x7fe5c1cff760]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libllama.so.0(_ZN16llm_graph_result10set_inputsEPK12llama_ubatch+0x30)[0x7fe5c1d03e40]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libllama.so.0(_ZN13llama_context14process_ubatchERK12llama_ubatch14llm_graph_typeP22llama_memory_context_iR11ggml_status+0x101)[0x7fe5c1ccec41]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libllama.so.0(_ZN13llama_context6decodeERK11llama_batch+0x4b7)[0x7fe5c1cd5fc7]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/build-prefill-pair01/bin/libllama.so.0(llama_decode+0x10)[0x7fe5c1cd7370]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/rollback-diagnostic(+0x6418)[0x563b10922418]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/rollback-diagnostic(+0x3f6b)[0x563b1091ff6b]
+/lib/x86_64-linux-gnu/libc.so.6(+0x29d90)[0x7fe5c15afd90]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x80)[0x7fe5c15afe40]
+/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/rollback-diagnostic(+0x5675)[0x563b10921675]

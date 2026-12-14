@@ -1,0 +1,26 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/prefill-logits",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-stream01/03-prefillv4-logits8192/numerical",
+    "8192"
+  ],
+  "variant": {
+    "binary": "stream01",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1",
+      "ANDREW_GP100_GEMM_NN": "1",
+      "ANDREW_GP100_GEMM_ALGO": "2",
+      "ANDREW_GP100_GDN_PREP": "1",
+      "ANDREW_GP100_FFN_REUSE": "1",
+      "ANDREW_GP100_ATTN_BATCH": "2",
+      "ANDREW_GP100_ATTN_REUSE": "1",
+      "ANDREW_GP100_FFN_PAIR": "1",
+      "ANDREW_GP100_PROJ_SMART": "1",
+      "ANDREW_GP100_ATTN_PV_STREAMS": "1"
+    }
+  },
+  "binary_sha256": "521a0c2e7209e8e8c9ed0b0945468c70a1de7a9eeeb34eb49b489183f87886ee"
+}

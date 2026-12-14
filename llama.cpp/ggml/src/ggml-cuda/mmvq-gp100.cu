@@ -1325,24 +1325,16 @@ static void gp100_dispatch_nc(const ggml_type type, const void * W, const half *
 
 // Several matmuls in a row often read the same activations (qkv, ssm_alpha and ssm_beta; the four attention
 // projections; ffn gate and up when they are not fused). The converted activations are kept in a persistent
-// per-(device, stream) buffer and reused when the next matmul has the same src1 tensor, data pointer and K
-// within the same graph evaluation: between a tensor's producer and its last consumer its data cannot change.
-struct gp100_act_cache {
-    char *                buf   = nullptr;
-    const ggml_tensor *   src1  = nullptr;
-    const void *          data  = nullptr;
-    int64_t               K     = 0;
-    int64_t               ncols = 0;
-    uint64_t              epoch = 0;
-};
+// per-(backend context, device, stream) buffer and reused when the next matmul has the same src1 tensor,
+// data pointer and K within the same graph evaluation. The context owns the allocation so independently
+// executing contexts cannot overwrite each other's conversions, and destruction releases its storage.
 static constexpr int64_t GP100_ACT_CACHE_MAX_K = 8 * 17408; // up to 8 columns of the widest K in this model
 static constexpr size_t  GP100_OFF_YS  = GGML_PAD(GP100_ACT_CACHE_MAX_K * sizeof(half), 256);
 static constexpr size_t  GP100_OFF_S16 = GP100_OFF_YS + GGML_PAD(GP100_ACT_CACHE_MAX_K / 32 * sizeof(float2), 256);
 static constexpr size_t  GP100_ACT_BYTES = GP100_OFF_S16 + GP100_ACT_CACHE_MAX_K / 16 * sizeof(float);
 
 static gp100_act_cache & gp100_cache(ggml_backend_cuda_context & ctx) {
-    static gp100_act_cache caches[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS];
-    gp100_act_cache & c = caches[ctx.device][ctx.curr_stream_no];
+    gp100_act_cache & c = ctx.gp100_act_caches[ctx.device][ctx.curr_stream_no];
     if (c.buf == nullptr) {
         CUDA_CHECK(cudaMalloc(&c.buf, GP100_ACT_BYTES));
     }
@@ -1460,6 +1452,12 @@ static __global__ void gp100_rms_norm_mul_prep(const float * __restrict__ x, con
 #endif // __CUDA_ARCH__ == GGML_CUDA_CC_PASCAL
 }
 
+static bool gp100_byte_ranges_overlap(const void * a, size_t a_bytes, const void * b, size_t b_bytes) {
+    const uintptr_t a_begin = reinterpret_cast<uintptr_t>(a);
+    const uintptr_t b_begin = reinterpret_cast<uintptr_t>(b);
+    return a_begin < b_begin + b_bytes && b_begin < a_begin + a_bytes;
+}
+
 bool ggml_cuda_gp100_rms_norm_mul(ggml_backend_cuda_context & ctx, ggml_tensor * rms_norm, ggml_tensor * mul, const bool multi_row) {
     static const bool disabled = getenv("GGML_CUDA_GP100_NO_NORM_FUSION") != nullptr;
     const int cc = ggml_cuda_info().devices[ctx.device].cc;
@@ -1477,6 +1475,18 @@ bool ggml_cuda_gp100_rms_norm_mul(ggml_backend_cuda_context & ctx, ggml_tensor *
         !ggml_is_contiguous_rows(x) || x->ne[3] != 1 || gp100_ncols(x) != nrows || !ggml_is_contiguous(w) || !ggml_is_contiguous(mul) ||
         gp100_ncols(mul) != nrows || K % QK_K != 0 || K * nrows > GP100_ACT_CACHE_MAX_K ||
         (uintptr_t) x->data % 16 != 0 || gp100_col_stride(x) % 4 != 0) {
+        return false;
+    }
+    // Each block rereads the entire input row before writing its own segment.
+    // Unlike the generic one-block norm, this is unsafe for in-place output:
+    // another block may still be reading values that have already been replaced.
+    if (gp100_byte_ranges_overlap(mul->data, ggml_nbytes(mul), x->data, ggml_nbytes(x)) ||
+        gp100_byte_ranges_overlap(mul->data, ggml_nbytes(mul), w->data, ggml_nbytes(w))) {
+        static const bool trace_alias = getenv("ANDREW_GP100_TRACE_NORM_ALIAS") != nullptr;
+        if (trace_alias) {
+            fprintf(stderr, "GP100 RMS alias fallback: input=%s output=%s K=%lld rows=%lld\n",
+                    x->name, mul->name, (long long) K, (long long) nrows);
+        }
         return false;
     }
     float eps;

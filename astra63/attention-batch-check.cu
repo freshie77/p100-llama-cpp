@@ -1,0 +1,153 @@
+// Actual attention device functions precede this independent pipeline check.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+#include <stdexcept>
+#define CUDA(op) do { auto e=(op); if(e!=cudaSuccess)throw std::runtime_error(cudaGetErrorString(e)); } while(0)
+#define BLAS(op) do { auto e=(op); if(e!=CUBLAS_STATUS_SUCCESS)throw std::runtime_error("cuBLAS failure"); } while(0)
+template<class T> T * alloc(size_t n) { T * p; CUDA(cudaMalloc(&p,n*sizeof(T)));return p; }
+template<class T> __global__ void fill_attn(T * p,size_t n,unsigned seed) {
+    for(size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;i<n;i+=size_t(gridDim.x)*blockDim.x) {
+        unsigned v=unsigned(i)+seed;v^=v>>16;v*=0x7feb352du;v^=v>>15;v*=0x846ca68bu;v^=v>>16;
+        p[i]=fattn_gemm_store<T>((float(v>>8)*(1.0f/8388608.0f)-1.0f)*1.7320508f);
+    }
+}
+__global__ void mask_attn(half * p,int nt,int nkv,int mode) {
+    for(size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;i<size_t(nt)*nkv;i+=size_t(gridDim.x)*blockDim.x) {
+        const int j=i%nkv,t=i/nkv;
+        float x=j>nkv-nt+t?-INFINITY:0;
+        if(mode && j%97==0)x=-3;
+        if(mode && t%31==0 && j%11==0)x=-INFINITY;
+        p[i]=__float2half(x);
+    }
+}
+__global__ void v_float(const half * a,float * b,size_t n) {
+    for(size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;i<n;i+=size_t(gridDim.x)*blockDim.x)b[i]=__half2float(a[i]);
+}
+struct Diff {double e2,r2;unsigned maxabs,different,nonfinite;};
+__global__ void diff_attn(const float*a,const float*b,size_t n,Diff*o) {
+    double e2=0,r2=0;float mx=0;unsigned diff=0,nf=0;
+    for(size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;i<n;i+=size_t(gridDim.x)*blockDim.x){
+        double e=double(a[i])-b[i];e2+=e*e;r2+=double(b[i])*b[i];mx=fmaxf(mx,fabsf(a[i]-b[i]));
+        diff+=__float_as_uint(a[i])!=__float_as_uint(b[i]);nf+=!isfinite(a[i]);
+    }
+    for(int d=16;d;d/=2){e2+=__shfl_down_sync(0xffffffffu,e2,d);r2+=__shfl_down_sync(0xffffffffu,r2,d);mx=fmaxf(mx,__shfl_down_sync(0xffffffffu,mx,d));diff+=__shfl_down_sync(0xffffffffu,diff,d);nf+=__shfl_down_sync(0xffffffffu,nf,d);}
+    if((threadIdx.x&31)==0){atomicAdd(&o->e2,e2);atomicAdd(&o->r2,r2);atomicMax(&o->maxabs,__float_as_uint(mx));atomicAdd(&o->different,diff);atomicAdd(&o->nonfinite,nf);}
+}
+Diff compare_attn(const char*label,const float*a,const float*b,size_t count,int nt,int nkv,int mask_mode){
+    Diff* d=alloc<Diff>(1);CUDA(cudaMemset(d,0,sizeof(Diff)));diff_attn<<<256,256>>>(a,b,count,d);
+    Diff h{};CUDA(cudaMemcpy(&h,d,sizeof(h),cudaMemcpyDeviceToHost));CUDA(cudaFree(d));
+    float mx;std::memcpy(&mx,&h.maxabs,4);
+    std::printf("{\"comparison\":\"%s\",\"queries\":%d,\"context\":%d,\"mask\":%d,\"values\":%zu,\"different\":%u,\"nonfinite\":%u,\"nrmse\":%.9g,\"maxabs\":%.9g}\n",
+        label,nt,nkv,mask_mode,count,h.different,h.nonfinite,std::sqrt(h.e2/std::max(h.r2,1e-100)),mx);
+    if(h.nonfinite)throw std::runtime_error("nonfinite attention output");
+    return h;
+}
+float attention_run(cublasHandle_t blas,const float*Q,const half*K,const half*V,const float*V32,const half*mask,float*dst,int nt,int nkv,int mode,bool reuse=false){
+    constexpr int D=256,nh=16,nhkv=4,gqa=4,chunk=2048;
+    const int groups=(mode==1||mode==3)?4:1,heads=groups*gqa;
+    const bool fp32=mode==2;
+    half* q=alloc<half>(size_t(D)*nt*heads);
+    half* S=fp32?nullptr:alloc<half>(size_t(chunk)*nt*heads);
+    float* S32=fp32?alloc<float>(size_t(chunk)*nt*heads):nullptr;
+    half* P=fp32?nullptr:alloc<half>(size_t(chunk)*nt*heads);
+    float* P32=fp32?alloc<float>(size_t(chunk)*nt*heads):nullptr;
+    float* O[2]={alloc<float>(size_t(D)*nt*heads),alloc<float>(size_t(D)*nt*heads)};
+    half* tmp=fp32?nullptr:alloc<half>(size_t(D)*nt*heads);
+    float* tmp32=fp32?alloc<float>(size_t(D)*nt*heads):nullptr;
+    float *m=alloc<float>(nt*heads),*l=alloc<float>(nt*heads),*corr=alloc<float>(nt*heads),*first=alloc<float>(nt);
+    cudaEvent_t start,stop;CUDA(cudaEventCreate(&start));CUDA(cudaEventCreate(&stop));CUDA(cudaEventRecord(start));
+    fattn_gemm_mask_first_nz<256><<<nt,256>>>(mask,first,nkv,nkv);
+    const half one=__float2half(1),zero=__float2half(0);const float fone=1,fzero=0;
+    for(int kvh=0;kvh<nhkv;kvh+=groups){
+        const dim3 grid(nt,heads,1);
+        fattn_gemm_q_to_f16<<<grid,256>>>((const char*)Q,q,D,nt,nh*D*sizeof(float),D*sizeof(float),kvh*gqa,1.0f/64);
+        float *cur=O[0],*next=O[1];CUDA(cudaMemsetAsync(cur,0,size_t(D)*nt*heads*4));CUDA(cudaMemsetAsync(l,0,nt*heads*4));
+        fattn_gemm_fill<<<(nt*heads+255)/256,256>>>(m,-INFINITY,nt*heads);
+        for(int c=0;c<nkv;c+=chunk){
+            const int kc=std::min(chunk,nkv-c);
+            const half *kp=K+size_t(c)*D*nhkv+kvh*D,*vp=V+size_t(c)*D*nhkv+kvh*D;
+            if(mode==1||mode==3){
+                BLAS(cublasGemmStridedBatchedEx(blas,CUBLAS_OP_T,CUBLAS_OP_N,kc,nt*gqa,D,
+                    &one,kp,CUDA_R_16F,D*nhkv,D,q,CUDA_R_16F,D,int64_t(D)*nt*gqa,
+                    &zero,S,CUDA_R_16F,kc,int64_t(kc)*nt*gqa,groups,CUBLAS_COMPUTE_16F,mode==3?CUBLAS_GEMM_ALGO4:CUBLAS_GEMM_DEFAULT));
+            }else if(fp32){
+                BLAS(cublasGemmEx(blas,CUBLAS_OP_T,CUBLAS_OP_N,kc,nt*gqa,D,
+                    &fone,kp,CUDA_R_16F,D*nhkv,q,CUDA_R_16F,D,&fzero,S32,CUDA_R_32F,kc,CUBLAS_COMPUTE_32F,CUBLAS_GEMM_DEFAULT));
+            }else{
+                BLAS(cublasGemmEx(blas,CUBLAS_OP_T,CUBLAS_OP_N,kc,nt*gqa,D,
+                    &one,kp,CUDA_R_16F,D*nhkv,q,CUDA_R_16F,D,&zero,S,CUDA_R_16F,kc,CUBLAS_COMPUTE_16F,CUBLAS_GEMM_DEFAULT));
+            }
+            if(fp32)fattn_gemm_softmax<256,float><<<grid,256>>>(S32,P32,mask,first,m,l,corr,kc,c,nt,nkv,int64_t(kc)*nt);
+            else if(reuse)fattn_gemm_softmax<256,half,true><<<grid,256>>>(S,P,mask,first,m,l,corr,kc,c,nt,nkv,int64_t(kc)*nt);
+            else fattn_gemm_softmax<256,half><<<grid,256>>>(S,P,mask,first,m,l,corr,kc,c,nt,nkv,int64_t(kc)*nt);
+            if(mode==3){
+                for(int h=0;h<groups;++h){
+                    BLAS(cublasGemmEx(blas,CUBLAS_OP_N,CUBLAS_OP_N,D,nt*gqa,kc,
+                        &one,vp+h*D,CUDA_R_16F,D*nhkv,P+size_t(h)*kc*nt*gqa,CUDA_R_16F,kc,
+                        &zero,tmp+size_t(h)*D*nt*gqa,CUDA_R_16F,D,CUBLAS_COMPUTE_16F,CUBLAS_GEMM_ALGO4));
+                }
+            }else if(mode==1){
+                BLAS(cublasGemmStridedBatchedEx(blas,CUBLAS_OP_N,CUBLAS_OP_N,D,nt*gqa,kc,
+                    &one,vp,CUDA_R_16F,D*nhkv,D,P,CUDA_R_16F,kc,int64_t(kc)*nt*gqa,
+                    &zero,tmp,CUDA_R_16F,D,int64_t(D)*nt*gqa,groups,CUBLAS_COMPUTE_16F,CUBLAS_GEMM_ALGO4));
+            }else if(fp32){
+                const float *v=V32+size_t(c)*D*nhkv+kvh*D;
+                BLAS(cublasGemmEx(blas,CUBLAS_OP_N,CUBLAS_OP_N,D,nt*gqa,kc,
+                    &fone,v,CUDA_R_32F,D*nhkv,P32,CUDA_R_32F,kc,&fzero,tmp32,CUDA_R_32F,D,CUBLAS_COMPUTE_32F,CUBLAS_GEMM_DEFAULT));
+            }else{
+                BLAS(cublasGemmEx(blas,CUBLAS_OP_N,CUBLAS_OP_N,D,nt*gqa,kc,
+                    &one,vp,CUDA_R_16F,D*nhkv,P,CUDA_R_16F,kc,&zero,tmp,CUDA_R_16F,D,CUBLAS_COMPUTE_16F,CUBLAS_GEMM_ALGO4));
+            }
+            if(fp32)fattn_gemm_accum_O<float><<<grid,256>>>(cur,next,tmp32,corr,D,nt);
+            else fattn_gemm_accum_O<half><<<grid,256>>>(cur,next,tmp,corr,D,nt);
+            std::swap(cur,next);
+        }
+        fattn_gemm_finalize<<<grid,256>>>(cur,l,dst,D,nt,nh,kvh*gqa,D,D*nh);
+    }
+    CUDA(cudaEventRecord(stop));CUDA(cudaEventSynchronize(stop));float ms;CUDA(cudaEventElapsedTime(&ms,start,stop));
+    CUDA(cudaEventDestroy(stop));CUDA(cudaEventDestroy(start));
+    CUDA(cudaFree(first));CUDA(cudaFree(corr));CUDA(cudaFree(l));CUDA(cudaFree(m));
+    CUDA(cudaFree(tmp32));CUDA(cudaFree(tmp));CUDA(cudaFree(O[1]));CUDA(cudaFree(O[0]));
+    CUDA(cudaFree(P32));CUDA(cudaFree(P));CUDA(cudaFree(S32));CUDA(cudaFree(S));CUDA(cudaFree(q));
+    return ms;
+}
+int main(int argc,char**argv){
+    try{
+        const int candidate_mode=argc>1?std::atoi(argv[1]):3;
+        const bool reuse=argc>2?std::atoi(argv[2])!=0:false;
+        if(candidate_mode!=1 && candidate_mode!=3)throw std::runtime_error("candidate mode must be 1 (old all-head) or 3 (QK-only)");
+        std::printf("{\"candidate_mode\":%d,\"score_reuse\":%s,\"strict_bitwise\":%s}\n",candidate_mode,reuse?"true":"false",candidate_mode==3?"true":"false");
+        int count;CUDA(cudaGetDeviceCount(&count));cudaDeviceProp prop{};CUDA(cudaGetDeviceProperties(&prop,0));
+        if(count!=1||prop.pciBusID!=4||prop.major!=6||prop.minor!=0)throw std::runtime_error("primary SM60 only");
+        cublasHandle_t h;BLAS(cublasCreate(&h));BLAS(cublasSetMathMode(h,CUBLAS_TF32_TENSOR_OP_MATH));
+        void* workspace=alloc<unsigned char>(4<<20);BLAS(cublasSetWorkspace(h,workspace,4<<20));
+        for(int nt:{128,512,1024,2048})for(int nkv:{8192,8192+nt,60000,60000+nt,61440,61440+nt}){
+            constexpr int D=256,nh=16,nhkv=4;const size_t nq=size_t(D)*nt*nh,nk=size_t(D)*nkv*nhkv;
+            float* Q=alloc<float>(nq);half*K=alloc<half>(nk),*V=alloc<half>(nk);float*V32=alloc<float>(nk);
+            half*mask=alloc<half>(size_t(nt)*nkv);float*out[3]={alloc<float>(nq),alloc<float>(nq),alloc<float>(nq)};
+            fill_attn<<<256,256>>>(Q,nq,71);fill_attn<<<256,256>>>(K,nk,13);fill_attn<<<256,256>>>(V,nk,103);
+            v_float<<<256,256>>>(V,V32,nk);
+            for(int mask_mode:{0,1}){
+                mask_attn<<<256,256>>>(mask,nt,nkv,mask_mode);
+                std::vector<float> times[2];
+                for(int rep=0;rep<4;++rep)for(int step=0;step<2;++step){
+                    const int mode=(rep+step)&1;
+                    float ms=attention_run(h,Q,K,V,V32,mask,out[mode],nt,nkv,mode?candidate_mode:0,mode&&reuse);if(rep)times[mode].push_back(ms);
+                }
+                attention_run(h,Q,K,V,V32,mask,out[2],nt,nkv,2);
+                const Diff candidate=compare_attn("batched-vs-baseline",out[1],out[0],nq,nt,nkv,mask_mode);
+                compare_attn("baseline-vs-fp32",out[0],out[2],nq,nt,nkv,mask_mode);
+                compare_attn("batched-vs-fp32",out[1],out[2],nq,nt,nkv,mask_mode);
+                for(auto&t:times)std::sort(t.begin(),t.end());
+                std::printf("{\"queries\":%d,\"context\":%d,\"mask\":%d,\"baseline_ms\":%.6f,\"batched_ms\":%.6f}\n",nt,nkv,mask_mode,times[0][1],times[1][1]);std::fflush(stdout);
+                if(candidate_mode==3 && candidate.different)throw std::runtime_error("QK-only candidate must match original attention bitwise");
+            }
+            for(auto*p:out)CUDA(cudaFree(p));CUDA(cudaFree(mask));CUDA(cudaFree(V32));CUDA(cudaFree(V));CUDA(cudaFree(K));CUDA(cudaFree(Q));
+        }
+        BLAS(cublasDestroy(h));CUDA(cudaFree(workspace));return 0;
+    }catch(const std::exception&e){std::fprintf(stderr,"%s\n",e.what());return 1;}
+}

@@ -1,0 +1,72 @@
+diff --git a/llama.cpp/ggml/src/ggml-cuda/common.cuh b/llama.cpp/ggml/src/ggml-cuda/common.cuh
+--- a/llama.cpp/ggml/src/ggml-cuda/common.cuh
++++ b/llama.cpp/ggml/src/ggml-cuda/common.cuh
+@@ -1413,5 +1413,16 @@
+ };
+ 
++// Activation conversions belong to the backend that owns the CUDA stream.
++// Different backend contexts use the same numeric stream indices concurrently.
++struct gp100_act_cache {
++    char *                buf   = nullptr;
++    const ggml_tensor *   src1  = nullptr;
++    const void *          data  = nullptr;
++    int64_t               K     = 0;
++    int64_t               ncols = 0;
++    uint64_t              epoch = 0;
++};
++
+ struct ggml_backend_cuda_context {
+     int device;
+     std::string name;
+@@ -1421,5 +1433,6 @@
+     cublasHandle_t cublas_handles[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS] = {nullptr};
+     void * cublas_workspaces[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS] = {nullptr};
+     size_t cublas_workspace_sizes[GGML_CUDA_MAX_DEVICES] = {0};
++    gp100_act_cache gp100_act_caches[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS];
+ 
+     int curr_stream_no = 0;
+diff --git a/llama.cpp/ggml/src/ggml-cuda/mmvq-gp100.cu b/llama.cpp/ggml/src/ggml-cuda/mmvq-gp100.cu
+--- a/llama.cpp/ggml/src/ggml-cuda/mmvq-gp100.cu
++++ b/llama.cpp/ggml/src/ggml-cuda/mmvq-gp100.cu
+@@ -1327,14 +1327,7 @@
+ // Several matmuls in a row often read the same activations (qkv, ssm_alpha and ssm_beta; the four attention
+ // projections; ffn gate and up when they are not fused). The converted activations are kept in a persistent
+-// per-(device, stream) buffer and reused when the next matmul has the same src1 tensor, data pointer and K
+-// within the same graph evaluation: between a tensor's producer and its last consumer its data cannot change.
+-struct gp100_act_cache {
+-    char *                buf   = nullptr;
+-    const ggml_tensor *   src1  = nullptr;
+-    const void *          data  = nullptr;
+-    int64_t               K     = 0;
+-    int64_t               ncols = 0;
+-    uint64_t              epoch = 0;
+-};
++// per-(backend context, device, stream) buffer and reused when the next matmul has the same src1 tensor,
++// data pointer and K within the same graph evaluation. The context owns the allocation so independently
++// executing contexts cannot overwrite each other's conversions, and destruction releases its storage.
+ static constexpr int64_t GP100_ACT_CACHE_MAX_K = 8 * 17408; // up to 8 columns of the widest K in this model
+ static constexpr size_t  GP100_OFF_YS  = GGML_PAD(GP100_ACT_CACHE_MAX_K * sizeof(half), 256);
+@@ -1343,8 +1336,7 @@
+ static constexpr size_t  GP100_ACT_BYTES = GP100_OFF_S16 + GP100_ACT_CACHE_MAX_K / 16 * sizeof(float);
+ 
+ static gp100_act_cache & gp100_cache(ggml_backend_cuda_context & ctx) {
+-    static gp100_act_cache caches[GGML_CUDA_MAX_DEVICES][GGML_CUDA_MAX_STREAMS];
+-    gp100_act_cache & c = caches[ctx.device][ctx.curr_stream_no];
++    gp100_act_cache & c = ctx.gp100_act_caches[ctx.device][ctx.curr_stream_no];
+     if (c.buf == nullptr) {
+         CUDA_CHECK(cudaMalloc(&c.buf, GP100_ACT_BYTES));
+     }
+diff --git a/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu b/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu
+--- a/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -715,6 +715,10 @@
+     }
+     for (int i = 0; i < GGML_CUDA_MAX_DEVICES; ++i) {
+         for (int j = 0; j < GGML_CUDA_MAX_STREAMS; ++j) {
++            if (gp100_act_caches[i][j].buf != nullptr) {
++                ggml_cuda_set_device(i);
++                CUDA_CHECK(cudaFree(gp100_act_caches[i][j].buf));
++            }
+             if (streams[i][j] != nullptr) {
+                 CUDA_CHECK(cudaStreamDestroy(streams[i][j]));
+             }

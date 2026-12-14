@@ -34,6 +34,10 @@ llama_memory_recurrent::llama_memory_recurrent(
 
     this->n_rs_seq = n_rs_seq;
     rs_idx.assign(n_seq_max, 0);
+    rolling_snapshots = n_rs_seq > 0 && model.arch == LLM_ARCH_QWEN35;
+    if (rolling_snapshots) {
+        rs_valid.assign(n_seq_max, 0);
+    }
 
     cells.clear();
     cells.resize(mem_size);
@@ -156,6 +160,7 @@ void llama_memory_recurrent::clear(bool data) {
     }
 
     std::fill(rs_idx.begin(), rs_idx.end(), 0);
+    std::fill(rs_valid.begin(), rs_valid.end(), 0);
 }
 
 bool llama_memory_recurrent::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos p1) {
@@ -177,6 +182,13 @@ bool llama_memory_recurrent::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos
     const bool rm_all = p0 == 0 && p1 == std::numeric_limits<llama_pos>::max();
     if (rm_all) {
         set_rs_idx(seq_id, 0);
+        if (rolling_snapshots) {
+            if (seq_id < 0) {
+                std::fill(rs_valid.begin(), rs_valid.end(), 0);
+            } else {
+                rs_valid[seq_id] = 0;
+            }
+        }
     }
 
     // models like Mamba or RWKV can't have a state partially erased at the end
@@ -195,8 +207,12 @@ bool llama_memory_recurrent::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos
                 const llama_pos rollback = cell.pos - (p0 - 1);
                 // pending rollback is single-use
                 const bool pending = rs_idx[seq_id] != 0;
-                if (!pending && rollback >= 1 && rollback <= (llama_pos) n_rs_seq) {
+                const uint32_t available = rolling_snapshots ? rs_valid[seq_id] : n_rs_seq;
+                if (!pending && rollback >= 1 && rollback <= (llama_pos) available) {
                     set_rs_idx(seq_id, (uint32_t) rollback);
+                    if (rolling_snapshots) {
+                        rs_valid[seq_id] -= rollback;
+                    }
                     cell.pos = p0 - 1;
                     return true;
                 }
@@ -218,8 +234,18 @@ bool llama_memory_recurrent::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos
     for (uint32_t i = 0; i < size; ++i) {
         if (cells[i].pos >= p0 && cells[i].pos < p1) {
             if (seq_id < 0) {
+                if (rolling_snapshots) {
+                    for (llama_seq_id id : cells[i].seq_id) {
+                        rs_valid[id] = 0;
+                        rs_idx[id] = 0;
+                    }
+                }
                 cells[i].seq_id.clear();
             } else if (cells[i].has_seq_id(seq_id)) {
+                if (rolling_snapshots) {
+                    rs_valid[seq_id] = 0;
+                    rs_idx[seq_id] = 0;
+                }
                 cells[i].seq_id.erase(seq_id);
             } else {
                 continue;
@@ -280,11 +306,24 @@ void llama_memory_recurrent::seq_cp(llama_seq_id seq_id_src, llama_seq_id seq_id
             cell_src.seq_id.insert(seq_id_dst);
             tail_dst.tail = tail_src.tail;
         }
+        if (rolling_snapshots) {
+            rs_idx[seq_id_dst] = tail_src.tail >= 0 ? rs_idx[seq_id_src] : 0;
+            rs_valid[seq_id_dst] = tail_src.tail >= 0 ? rs_valid[seq_id_src] : 0;
+        }
     }
 }
 
 void llama_memory_recurrent::seq_keep(llama_seq_id seq_id) {
     uint32_t new_head = size;
+
+    if (rolling_snapshots) {
+        for (uint32_t id = 0; id < n_seq_max; ++id) {
+            if ((llama_seq_id) id != seq_id) {
+                rs_idx[id] = 0;
+                rs_valid[id] = 0;
+            }
+        }
+    }
 
     for (uint32_t i = 0; i < size; ++i) {
         if ((llama_seq_id) i != seq_id) {
@@ -484,6 +523,7 @@ bool llama_memory_recurrent::prepare(const std::vector<llama_ubatch> & ubatches)
     auto org_cells = cells;
     auto org_used = used;
     auto org_head = head;
+    auto org_rs_valid = rs_valid;
 
     bool success = true;
 
@@ -498,6 +538,7 @@ bool llama_memory_recurrent::prepare(const std::vector<llama_ubatch> & ubatches)
     cells = std::move(org_cells);
     used = org_used;
     head = org_head;
+    rs_valid = std::move(org_rs_valid);
 
     return success;
 }
@@ -662,12 +703,22 @@ bool llama_memory_recurrent::find_slot(const llama_ubatch & ubatch) {
             LLAMA_LOG_WARN("%s: non-consecutive token position %d after %d for sequence %d with %u new tokens\n",
                 __func__, last_pos, cell.pos, ubatch.seq_id[i][0], n_seq_tokens);
         }
+        uint32_t history_valid = 0;
+        if (rolling_snapshots) {
+            const bool consecutive = cell.pos >= 0 && last_pos == cell.pos + (llama_pos) n_seq_tokens;
+            history_valid = consecutive
+                ? std::min(n_rs_seq, rs_valid[ubatch.seq_id[i][0]] + n_seq_tokens)
+                : std::min(n_rs_seq, n_seq_tokens - 1);
+        }
         cell.pos = last_pos;
         cell.seq_id.clear();
         for (int32_t j = 0; j < ubatch.n_seq_id[i]; ++j) {
             const llama_seq_id seq_id = ubatch.seq_id[i][j];
             cell.seq_id.insert(seq_id);
             cells[seq_id].tail = cell_id;
+            if (rolling_snapshots) {
+                rs_valid[seq_id] = history_valid;
+            }
         }
     }
 
@@ -872,6 +923,13 @@ void llama_memory_recurrent::state_read(llama_io_read_i & io, llama_seq_id seq_i
 
     if (n_rs_seq != 0) {
         set_rs_idx(seq_id, 0);
+    }
+    if (rolling_snapshots) {
+        if (seq_id < 0) {
+            std::fill(rs_valid.begin(), rs_valid.end(), 0);
+        } else {
+            rs_valid[seq_id] = 0;
+        }
     }
 }
 
@@ -1289,6 +1347,10 @@ int32_t llama_memory_recurrent_context::get_rs_z() const {
 
 uint32_t llama_memory_recurrent_context::get_size() const {
     return mem->size;
+}
+
+uint32_t llama_memory_recurrent_context::get_history_slots() const {
+    return mem->rolling_snapshots ? mem->n_rs_seq + 1 : 0;
 }
 
 ggml_tensor * llama_memory_recurrent_context::get_r_l(int32_t il) const {

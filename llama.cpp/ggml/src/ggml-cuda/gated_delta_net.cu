@@ -3,7 +3,7 @@
 
 // CPW (GP100, prefill): columns per warp. Each column's arithmetic is unchanged (bit-identical); the shared k/q
 // loads and l2 norms are paid once per warp, and 1/CPW the blocks fit a 2048-token scan in one wave.
-template <int S_v, bool KDA, bool keep_rs_t, bool gather_t, bool l2_qk_t, bool ab_t, bool ms_t = false, int CPW = 1>
+template <int S_v, bool KDA, bool keep_rs_t, bool gather_t, bool l2_qk_t, bool ab_t, bool ms_t = false, int CPW = 1, bool pregate_t = false>
 static __device__ __forceinline__ void gated_delta_net_body(const float * q,
                                      const float * k,
                                      const float * v,
@@ -132,7 +132,7 @@ static __device__ __forceinline__ void gated_delta_net_body(const float * q,
         }
 
         if constexpr (!KDA) {
-            const float g_val = expf(*g_t);
+            const float g_val = pregate_t ? *g_t : expf(*g_t);
 
             // kv[col] = (S^T @ k)[col] = sum_i S[i][col] * k[i]
             float kv_col[CPW];
@@ -365,6 +365,88 @@ static void launch_gated_delta_net_sv(
     }
 }
 
+// Prefill reuses these values across all state columns and both grouped value heads.
+template <bool AB>
+static __global__ void __launch_bounds__(128) gp100_gdn_prepare(
+        const float * q, const float * k, const float * g, const float * beta,
+        float * qo, float * ko, float * go, float * bo,
+        int64_t sq1, int64_t sq2, int64_t sb1, int64_t sb2, float l2_eps) {
+#if __CUDA_ARCH__ == GGML_CUDA_CC_PASCAL
+    const int t = blockIdx.x;
+    const int h = blockIdx.y * 4 + threadIdx.y;
+    const int lane = threadIdx.x;
+    float qr[4], kr[4];
+    float qq = 0.0f, kk = 0.0f;
+#pragma unroll
+    for (int r = 0; r < 4; ++r) {
+        const int i = r * 32 + lane;
+        qr[r] = q[t * sq2 + h * sq1 + i];
+        kr[r] = k[t * sq2 + h * sq1 + i];
+        kk += kr[r] * kr[r];
+        qq += qr[r] * qr[r];
+    }
+    const float ks = rsqrtf(fmaxf(warp_reduce_sum<32>(kk), l2_eps * l2_eps));
+    const float qs = rsqrtf(fmaxf(warp_reduce_sum<32>(qq), l2_eps * l2_eps));
+#pragma unroll
+    for (int r = 0; r < 4; ++r) {
+        const int i = (t * 16 + h) * 128 + r * 32 + lane;
+        ko[i] = ks * kr[r];
+        qo[i] = qs * qr[r];
+    }
+    if (lane == 0) {
+#pragma unroll
+        for (int j = 0; j < 2; ++j) {
+            const int hv = h + j * 16;
+            const int64_t src = t * sb2 + hv * sb1;
+            go[t * 32 + hv] = expf(g[src]);
+            bo[t * 32 + hv] = AB ? 1.0f / (1.0f + expf(-beta[src])) : beta[src];
+        }
+    }
+#else
+    GGML_UNUSED_VARS(q, k, g, beta, qo, ko, go, bo, sq1, sq2, sb1, sb2, l2_eps);
+    NO_DEVICE_CODE;
+#endif
+}
+
+template <int CPW, bool keep_rs_t>
+__global__ void __launch_bounds__(128, 2) gp100_gdn_prepared_scan(
+        const float * q, const float * k, const float * v, const float * g, const float * beta,
+        const float * curr_state, float * dst, float * state, int64_t n_tokens,
+        int64_t sv1, int64_t sv2, int64_t sv3, const uint3 neqk1_magic, const uint3 rq3_magic,
+        float scale, int64_t state_slot_stride, int K, const int32_t * s_ids, int64_t s_row) {
+#if __CUDA_ARCH__ == GGML_CUDA_CC_PASCAL
+    gated_delta_net_body<128, false, keep_rs_t, true, false, false, false, CPW, true>(
+        q, k, v, g, beta, curr_state, dst, state, 32, n_tokens, 1,
+        128, 2048, 2048 * n_tokens, sv1, sv2, sv3, 1, 32, 32 * n_tokens,
+        neqk1_magic, rq3_magic, scale, state_slot_stride, K, s_ids, s_row, 0.0f);
+#else
+    GGML_UNUSED_VARS(q, k, v, g, beta, curr_state, dst, state, n_tokens, sv1, sv2, sv3,
+        neqk1_magic, rq3_magic, scale, state_slot_stride, K, s_ids, s_row);
+    NO_DEVICE_CODE;
+#endif
+}
+
+template <bool keep_rs_t>
+static void launch_gp100_gdn_prepared(
+        const float * q, const float * k, const float * v, const float * g, const float * beta,
+        const float * curr_state, float * dst, float * state, int64_t n_tokens,
+        int64_t sv1, int64_t sv2, int64_t sv3, float scale, int64_t state_slot_stride,
+        int K, const int32_t * s_ids, int64_t s_row, cudaStream_t stream) {
+    static const int cpw_env = getenv("GP100_GDN_CPW") ? atoi(getenv("GP100_GDN_CPW")) : 4;
+    const int cpw = cpw_env == 1 || cpw_env == 2 || cpw_env == 8 ? cpw_env : 4;
+    const ggml_cuda_kernel_launch_params lp(dim3(32, 1, 32 / cpw), dim3(32, 4, 1), 0, stream);
+    const uint3 neqk1_magic = init_fastdiv_values(16);
+    const uint3 rq3_magic = init_fastdiv_values(1);
+#define GDN_PREP(C) ggml_cuda_kernel_launch(gp100_gdn_prepared_scan<C, keep_rs_t>, lp, \
+        q, k, v, g, beta, curr_state, dst, state, n_tokens, sv1, sv2, sv3, neqk1_magic, rq3_magic, \
+        scale, state_slot_stride, K, s_ids, s_row)
+    if (cpw == 1) { GDN_PREP(1); }
+    else if (cpw == 2) { GDN_PREP(2); }
+    else if (cpw == 8) { GDN_PREP(8); }
+    else { GDN_PREP(4); }
+#undef GDN_PREP
+}
+
 template <bool KDA, bool keep_rs_t>
 static void launch_gated_delta_net(
         const float * q_d, const float * k_d, const float * v_d,
@@ -530,6 +612,34 @@ static void ggml_cuda_op_gated_delta_net_impl(
     if (cache != nullptr) {
         state_d           = cache->data;
         state_slot_stride = cache->slot_stride;
+    }
+
+    static const bool prep = getenv("ANDREW_GP100_GDN_PREP") != nullptr && atoi(getenv("ANDREW_GP100_GDN_PREP"));
+    if (prep && ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_PASCAL &&
+            !kda && S_v == 128 && H == 32 && neqk1 == 16 && n_seqs == 1 && neq3 == 1 &&
+            n_tokens >= 32 && rq3 == 1 && s_ids != nullptr && l2_qk) {
+        const size_t qk_count = size_t(n_tokens) * 2048;
+        const size_t gb_count = size_t(n_tokens) * 32;
+        ggml_cuda_pool_alloc<float> scratch(ctx.pool(), 2 * qk_count + 2 * gb_count);
+        float * qp = scratch.get();
+        float * kp = qp + qk_count;
+        float * gp = kp + qk_count;
+        float * bp = gp + gb_count;
+        if (ab) {
+            gp100_gdn_prepare<true><<<dim3(n_tokens, 4, 1), dim3(32, 4, 1), 0, stream>>>(
+                q_d, k_d, g_d, b_d, qp, kp, gp, bp, sq1, sq2, sb1, sb2, l2_eps);
+        } else {
+            gp100_gdn_prepare<false><<<dim3(n_tokens, 4, 1), dim3(32, 4, 1), 0, stream>>>(
+                q_d, k_d, g_d, b_d, qp, kp, gp, bp, sq1, sq2, sb1, sb2, l2_eps);
+        }
+        if (keep_rs) {
+            launch_gp100_gdn_prepared<true>(qp, kp, v_d, gp, bp, s_d, dst_d, state_d,
+                n_tokens, sv1, sv2, sv3, scale, state_slot_stride, K, s_ids, s_row, stream);
+        } else {
+            launch_gp100_gdn_prepared<false>(qp, kp, v_d, gp, bp, s_d, dst_d, state_d,
+                n_tokens, sv1, sv2, sv3, scale, state_slot_stride, K, s_ids, s_row, stream);
+        }
+        return;
     }
 
     if (kda) {

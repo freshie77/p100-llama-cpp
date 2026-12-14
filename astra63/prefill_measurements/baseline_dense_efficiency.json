@@ -1,0 +1,2189 @@
+{
+  "baseline_profiles_sha256": "003c95a681f8f2176ee10eac339453545005ef8c519d8c43590d19475f2dde8d",
+  "profile_summary_script_sha256": "f3964f5fe72b3e96d5d12f848fa89b683a918139a628e79c7723bb8d2b6c231a",
+  "profiles": [
+    {
+      "directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-profile02/00-profile-profile8192",
+      "results_sha256": "036f492c0eeb3236f978e4fa33ecedb61c767b05c28a2fb028b347ebcf9e6052",
+      "summaries": [
+        {
+          "attention_with_flash_interval_union_ms": 507.14729599999265,
+          "cached_tokens": 0,
+          "case": "fresh-8192",
+          "dense_efficiency": {
+            "actual_fresh_queries": 8192,
+            "compute_budget_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/compute_budget.json",
+            "compute_budget_sha256": "26fbd5b66704d76882f39ae03daadf3a883616fcbdc38e8bf330fd965a3e5cb5",
+            "dense_flops_per_fresh_query": 13837008896,
+            "dense_operation_categories": {
+              "attention_projections": {
+                "dense_flops": 7696581394432,
+                "effective_dense_tflops": 15.287350141298033,
+                "kernel_count": 128,
+                "kernel_duration_sum_ms": 503.4607909999997,
+                "kernel_interval_union_ms": 503.46079100000856,
+                "percent_of_reference_fp16_peak": 80.29826200710714
+              },
+              "ffn": {
+                "dense_flops": 79164837199872,
+                "effective_dense_tflops": 15.680373688983442,
+                "kernel_count": 384,
+                "kernel_duration_sum_ms": 5048.657562,
+                "kernel_interval_union_ms": 5048.657561999994,
+                "percent_of_reference_fp16_peak": 82.3626556080459
+              },
+              "recurrent_projections": {
+                "dense_flops": 26491358281728,
+                "effective_dense_tflops": 14.79024962355945,
+                "kernel_count": 480,
+                "kernel_duration_sum_ms": 1791.1366579999992,
+                "kernel_interval_union_ms": 1791.1366579999979,
+                "percent_of_reference_fp16_peak": 77.68719421260367
+              }
+            },
+            "expected_logical_matrix_products": 992,
+            "interpretation": "Conventional exact-model dense projection FLOPs (one FMA counts as two) divided by projection-kernel interval union. This is effective arithmetic throughput, not a hardware FLOP counter or SM occupancy. Cached tokens add no projection FLOPs. Dynamic attention, GDN recurrence, output-vocabulary projection and all non-GEMM overhead are excluded. Category/layer unions must not be added across overlapping intervals.",
+            "layer_types": {
+              "full_attention": {
+                "dense_flops": 27487790694400,
+                "effective_dense_tflops": 15.573474285649752,
+                "kernel_count": 224,
+                "kernel_duration_sum_ms": 1765.0390779999987,
+                "kernel_interval_union_ms": 1765.0390780000034,
+                "percent_of_reference_fp16_peak": 81.8011563149733
+              },
+              "gated_delta_net": {
+                "dense_flops": 85864986181632,
+                "effective_dense_tflops": 15.392911858012871,
+                "kernel_count": 768,
+                "kernel_duration_sum_ms": 5578.215933000004,
+                "kernel_interval_union_ms": 5578.215932999998,
+                "percent_of_reference_fp16_peak": 80.85273497386346
+              }
+            },
+            "layers": [
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.526706687272162,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 230.42283399999997,
+                "kernel_interval_union_ms": 230.4228339999998,
+                "layer": 0,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.555505052115,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.530538926321386,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 230.365976,
+                "kernel_interval_union_ms": 230.36597599999885,
+                "layer": 1,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.57563425255877,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.358601720283588,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.94488800000005,
+                "kernel_interval_union_ms": 232.94488799999561,
+                "layer": 2,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.6725177090385,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.538582831472748,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 221.12530300000006,
+                "kernel_interval_union_ms": 221.12530299999938,
+                "layer": 3,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 81.61788563016407,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.361132224786093,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.906514,
+                "kernel_interval_union_ms": 232.90651400000044,
+                "layer": 4,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.6858094248476,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.36389929846238,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.864567,
+                "kernel_interval_union_ms": 232.864566999997,
+                "layer": 5,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.7003437427639,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.387924766170295,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.50099100000006,
+                "kernel_interval_union_ms": 232.50099099999758,
+                "layer": 6,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.82653979917802,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.592538476061458,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 220.360132,
+                "kernel_interval_union_ms": 220.36013200000116,
+                "layer": 7,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 81.90129279006437,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.44464263288,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 231.64717,
+                "kernel_interval_union_ms": 231.64716999999993,
+                "layer": 8,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.12445579373856,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.362993674146391,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.87829399999995,
+                "kernel_interval_union_ms": 232.87829399999976,
+                "layer": 9,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.69558686482672,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.504013456190767,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 230.76010399999996,
+                "kernel_interval_union_ms": 230.7601040000012,
+                "layer": 10,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.43630669541359,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.535211001534156,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 221.17329700000005,
+                "kernel_interval_union_ms": 221.17329700000118,
+                "layer": 11,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 81.60017477240586,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.322728055414526,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 233.49026000000006,
+                "kernel_interval_union_ms": 233.4902599999979,
+                "layer": 12,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.4840878690606,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.331488117445373,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 233.35684900000004,
+                "kernel_interval_union_ms": 233.3568490000004,
+                "layer": 13,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.53010092885512,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.444606762817578,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 231.647708,
+                "kernel_interval_union_ms": 231.64770800000056,
+                "layer": 14,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.12426738282078,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.628949807859488,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 219.846751,
+                "kernel_interval_union_ms": 219.8467510000011,
+                "layer": 15,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 82.09254677677377,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.359979895793233,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.92398699999995,
+                "kernel_interval_union_ms": 232.92398699999973,
+                "layer": 16,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.67975670710831,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.386936498886746,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.51592399999998,
+                "kernel_interval_union_ms": 232.51592400000152,
+                "layer": 17,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.82134883118593,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.361216778367554,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.90523200000004,
+                "kernel_interval_union_ms": 232.90523200000078,
+                "layer": 18,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.68625355058393,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.496897722961533,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 221.72010800000007,
+                "kernel_interval_union_ms": 221.72010800000095,
+                "layer": 19,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 81.39893062919332,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.439935544560804,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 231.717791,
+                "kernel_interval_union_ms": 231.71779099999927,
+                "layer": 20,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.09973136421665,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.354963446807037,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 233.000083,
+                "kernel_interval_union_ms": 233.00008299999965,
+                "layer": 21,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.65340733123115,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.363363577146098,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.87268700000004,
+                "kernel_interval_union_ms": 232.87268700000365,
+                "layer": 22,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.69752981554826,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.626463610353113,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 219.881729,
+                "kernel_interval_union_ms": 219.88172899999842,
+                "layer": 23,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 82.07948778767997,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.443721198481894,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 231.66099100000002,
+                "kernel_interval_union_ms": 231.66099099999852,
+                "layer": 24,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 81.1196158718399,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.36156067436603,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.900018,
+                "kernel_interval_union_ms": 232.90001800000388,
+                "layer": 25,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.6880598970556,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.306586177258131,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 233.73649199999997,
+                "kernel_interval_union_ms": 233.73649199999963,
+                "layer": 26,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.39930111730122,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.54075343865071,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 221.09441800000002,
+                "kernel_interval_union_ms": 221.09441800000147,
+                "layer": 27,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 81.62928695101297,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.363230312375633,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.87470699999997,
+                "kernel_interval_union_ms": 232.8747070000004,
+                "layer": 28,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.6968298296543,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.389077452800217,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.48357599999994,
+                "kernel_interval_union_ms": 232.48357600000222,
+                "layer": 29,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.83259439544004,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3577707757568,
+                "effective_dense_tflops": 15.365633193612673,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 232.83829000000003,
+                "kernel_interval_union_ms": 232.83828999999912,
+                "layer": 30,
+                "logical_matrix_products": 32,
+                "percent_of_reference_fp16_peak": 80.70945119211153,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 15.629618866385494,
+                "kernel_count": 28,
+                "kernel_duration_sum_ms": 219.83733999999998,
+                "kernel_interval_union_ms": 219.83733999999984,
+                "layer": 31,
+                "logical_matrix_products": 28,
+                "percent_of_reference_fp16_peak": 82.0960610703775,
+                "type": "full_attention"
+              }
+            ],
+            "microbatch_query_counts": [
+              2048,
+              2048,
+              2048,
+              2048
+            ],
+            "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+            "nonpaired_multiplane_grid_kernels": 192,
+            "observed_paired_ffn_kernels": 0,
+            "observed_projection_kernels": 992,
+            "overall": {
+              "dense_flops": 113352776876032,
+              "effective_dense_tflops": 15.436312194828117,
+              "kernel_count": 992,
+              "kernel_duration_sum_ms": 7343.255011000006,
+              "kernel_interval_union_ms": 7343.255011000001,
+              "percent_of_reference_fp16_peak": 81.0806993747947
+            },
+            "per_layer_attribution_available": true,
+            "per_layer_mapping": "Chronological model graph and exact tensor-product counts, with grid-Z=2 recognized only for enabled measured FFN gate/up pairs; each layer independently checked against GDN/full-attention markers.",
+            "reference_clock_mhz": 1328,
+            "reference_fp16_peak_tflops": 19.038208
+          },
+          "flash_attention_kernel_interval_union_ms": 65.06106099999603,
+          "fresh_tokens": 8192,
+          "native_prefill_ms": 9195.737
+        }
+      ],
+      "trace_sha256": "9f7f85a75632f8bd2e1ba16d97115dcd6e518df97e4a4ccdf7efb82cb4667fc8"
+    },
+    {
+      "directory": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/runs/prefill-incremental01/01-profile-inc-60000",
+      "results_sha256": "829cdb563e43c9ddff7c45b54f0cc328581461666cc555e4359ed2ff2ebfb4ce",
+      "summaries": [
+        {
+          "attention_with_flash_interval_union_ms": 168.2248979983628,
+          "cached_tokens": 60000,
+          "case": "incremental-60000-128",
+          "dense_efficiency": {
+            "actual_fresh_queries": 128,
+            "compute_budget_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/compute_budget.json",
+            "compute_budget_sha256": "26fbd5b66704d76882f39ae03daadf3a883616fcbdc38e8bf330fd965a3e5cb5",
+            "dense_flops_per_fresh_query": 13837008896,
+            "dense_operation_categories": {
+              "attention_projections": {
+                "dense_flops": 120259084288,
+                "effective_dense_tflops": 7.651047744604641,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 15.717989,
+                "kernel_interval_union_ms": 15.717988999977708,
+                "percent_of_reference_fp16_peak": 40.187856675400546
+              },
+              "ffn": {
+                "dense_flops": 1236950581248,
+                "effective_dense_tflops": 11.620075001490111,
+                "kernel_count": 96,
+                "kernel_duration_sum_ms": 106.44944900000006,
+                "kernel_interval_union_ms": 106.44944900006055,
+                "percent_of_reference_fp16_peak": 61.035550202467114
+              },
+              "recurrent_projections": {
+                "dense_flops": 413927473152,
+                "effective_dense_tflops": 7.360919694880356,
+                "kernel_count": 120,
+                "kernel_duration_sum_ms": 56.23311900000002,
+                "kernel_interval_union_ms": 56.233119000047445,
+                "percent_of_reference_fp16_peak": 38.66393147338424
+              }
+            },
+            "expected_logical_matrix_products": 248,
+            "interpretation": "Conventional exact-model dense projection FLOPs (one FMA counts as two) divided by projection-kernel interval union. This is effective arithmetic throughput, not a hardware FLOP counter or SM occupancy. Cached tokens add no projection FLOPs. Dynamic attention, GDN recurrence, output-vocabulary projection and all non-GEMM overhead are excluded. Category/layer unions must not be added across overlapping intervals.",
+            "layer_types": {
+              "full_attention": {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.145525013427196,
+                "kernel_count": 56,
+                "kernel_duration_sum_ms": 42.333613000000014,
+                "kernel_interval_union_ms": 42.33361299997568,
+                "percent_of_reference_fp16_peak": 53.290336009708454
+              },
+              "gated_delta_net": {
+                "dense_flops": 1341640409088,
+                "effective_dense_tflops": 9.8601494944056,
+                "kernel_count": 192,
+                "kernel_duration_sum_ms": 136.06694400000006,
+                "kernel_interval_union_ms": 136.06694400011003,
+                "percent_of_reference_fp16_peak": 51.79137392765958
+              }
+            },
+            "layers": [
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.85141269444514,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.674484,
+                "kernel_interval_union_ms": 5.674483999997378,
+                "layer": 0,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.74548305410435,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.832117466838552,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.685620000000001,
+                "kernel_interval_union_ms": 5.68562000001967,
+                "layer": 1,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.644133034151906,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.833174179991738,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.685009,
+                "kernel_interval_union_ms": 5.685009000018239,
+                "layer": 2,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.64968352059048,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.180864967205373,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.273333000000001,
+                "kernel_interval_union_ms": 5.273332999989391,
+                "layer": 3,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.475962481371,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.877482917152866,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.659507,
+                "kernel_interval_union_ms": 5.659506999999285,
+                "layer": 4,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.882419380820224,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.856142336052951,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.671761,
+                "kernel_interval_union_ms": 5.67176099999249,
+                "layer": 5,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.770325946921844,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.916618423580093,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.6371720000000005,
+                "kernel_interval_union_ms": 5.63717199999094,
+                "layer": 6,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 52.08798235411701,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.119335310788319,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.305397,
+                "kernel_interval_union_ms": 5.305397000014782,
+                "layer": 7,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.15277210327946,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.851025561668239,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.674707,
+                "kernel_interval_union_ms": 5.674707000002265,
+                "layer": 8,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.743449602337776,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.88541988906948,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.654963,
+                "kernel_interval_union_ms": 5.654962999984622,
+                "layer": 9,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.92410908142972,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.78026791736743,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.715762000000001,
+                "kernel_interval_union_ms": 5.715762000009417,
+                "layer": 10,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.371788339361714,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.19106698604449,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.268054,
+                "kernel_interval_union_ms": 5.268053999990225,
+                "layer": 11,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.52954955657848,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.80342939796606,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.7022580000000005,
+                "kernel_interval_union_ms": 5.7022580000013114,
+                "layer": 12,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.4934462212308,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.865324501501787,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.666482,
+                "kernel_interval_union_ms": 5.666482000008226,
+                "layer": 13,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.81855614510455,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.878769363615557,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.658769999999999,
+                "kernel_interval_union_ms": 5.65877000002563,
+                "layer": 14,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.88917656333809,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.142269845513622,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.293399999999999,
+                "kernel_interval_union_ms": 5.293399999976158,
+                "layer": 15,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.273237930343136,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.771950471855689,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.720627,
+                "kernel_interval_union_ms": 5.720627000004053,
+                "layer": 16,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.32810016497187,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.892194906109196,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.65109,
+                "kernel_interval_union_ms": 5.651090000003577,
+                "layer": 17,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.95969550342761,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.805848935868076,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.700850999999999,
+                "kernel_interval_union_ms": 5.700851000010967,
+                "layer": 18,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.50615507440656,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.132599332801302,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.298452,
+                "kernel_interval_union_ms": 5.298451999992132,
+                "layer": 19,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.22244264166723,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.904084525521666,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.644305999999999,
+                "kernel_interval_union_ms": 5.644306000009179,
+                "layer": 20,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 52.022146861309984,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.86716159470229,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.665426999999999,
+                "kernel_interval_union_ms": 5.665427000001073,
+                "layer": 21,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.82820565203558,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.819851331572472,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.692722,
+                "kernel_interval_union_ms": 5.692722000002861,
+                "layer": 22,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.579703990903305,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.095585344368303,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.317877999999999,
+                "kernel_interval_union_ms": 5.31787800000608,
+                "layer": 23,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.02802314360838,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.902286280847871,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.6453310000000005,
+                "kernel_interval_union_ms": 5.645330999985338,
+                "layer": 24,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 52.01270140996396,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.896566067924935,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.648594,
+                "kernel_interval_union_ms": 5.648594000011682,
+                "layer": 25,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.982655447009165,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.885472332238738,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.654933,
+                "kernel_interval_union_ms": 5.65493299998343,
+                "layer": 26,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.92438454416896,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.15516956209504,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.286676000000001,
+                "kernel_interval_union_ms": 5.286676000013948,
+                "layer": 27,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.34099491976892,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.886316743772289,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.65445,
+                "kernel_interval_union_ms": 5.6544500000178815,
+                "layer": 28,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.9288198961388,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.882960929324922,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.656370000000001,
+                "kernel_interval_union_ms": 5.6563700000196695,
+                "layer": 29,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 51.911193161272955,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 55901683712,
+                "effective_dense_tflops": 9.901554889076273,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 5.645748,
+                "kernel_interval_union_ms": 5.645748000010848,
+                "layer": 30,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 52.0088597050535,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 53687091200,
+                "effective_dense_tflops": 10.147977052132008,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 5.2904230000000005,
+                "kernel_interval_union_ms": 5.290422999992967,
+                "layer": 31,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 53.303215576445055,
+                "type": "full_attention"
+              }
+            ],
+            "microbatch_query_counts": [
+              128
+            ],
+            "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+            "nonpaired_multiplane_grid_kernels": 184,
+            "observed_paired_ffn_kernels": 0,
+            "observed_projection_kernels": 248,
+            "overall": {
+              "dense_flops": 1771137138688,
+              "effective_dense_tflops": 9.927867762695096,
+              "kernel_count": 248,
+              "kernel_duration_sum_ms": 178.40055700000005,
+              "kernel_interval_union_ms": 178.4005570000857,
+              "percent_of_reference_fp16_peak": 52.14707057878081
+            },
+            "per_layer_attribution_available": true,
+            "per_layer_mapping": "Chronological model graph and exact tensor-product counts, with grid-Z=2 recognized only for enabled measured FFN gate/up pairs; each layer independently checked against GDN/full-attention markers.",
+            "reference_clock_mhz": 1328,
+            "reference_fp16_peak_tflops": 19.038208
+          },
+          "flash_attention_kernel_interval_union_ms": 0.0,
+          "fresh_tokens": 128,
+          "native_prefill_ms": 444.622
+        },
+        {
+          "attention_with_flash_interval_union_ms": 408.40265799593925,
+          "cached_tokens": 60000,
+          "case": "incremental-60000-512",
+          "dense_efficiency": {
+            "actual_fresh_queries": 512,
+            "compute_budget_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/compute_budget.json",
+            "compute_budget_sha256": "26fbd5b66704d76882f39ae03daadf3a883616fcbdc38e8bf330fd965a3e5cb5",
+            "dense_flops_per_fresh_query": 13837008896,
+            "dense_operation_categories": {
+              "attention_projections": {
+                "dense_flops": 481036337152,
+                "effective_dense_tflops": 9.647086828973787,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 49.863378,
+                "kernel_interval_union_ms": 49.86337800000608,
+                "percent_of_reference_fp16_peak": 50.672241993436494
+              },
+              "ffn": {
+                "dense_flops": 4947802324992,
+                "effective_dense_tflops": 12.406442614610858,
+                "kernel_count": 96,
+                "kernel_duration_sum_ms": 398.809109,
+                "kernel_interval_union_ms": 398.8091089999527,
+                "percent_of_reference_fp16_peak": 65.16602095434013
+              },
+              "recurrent_projections": {
+                "dense_flops": 1655709892608,
+                "effective_dense_tflops": 10.065270384505782,
+                "kernel_count": 120,
+                "kernel_duration_sum_ms": 164.49730899999994,
+                "kernel_interval_union_ms": 164.49730899994074,
+                "percent_of_reference_fp16_peak": 52.86879093087848
+              }
+            },
+            "expected_logical_matrix_products": 248,
+            "interpretation": "Conventional exact-model dense projection FLOPs (one FMA counts as two) divided by projection-kernel interval union. This is effective arithmetic throughput, not a hardware FLOP counter or SM occupancy. Cached tokens add no projection FLOPs. Dynamic attention, GDN recurrence, output-vocabulary projection and all non-GEMM overhead are excluded. Category/layer unions must not be added across overlapping intervals.",
+            "layer_types": {
+              "full_attention": {
+                "dense_flops": 1717986918400,
+                "effective_dense_tflops": 11.408128419794377,
+                "kernel_count": 56,
+                "kernel_duration_sum_ms": 150.59323100000003,
+                "kernel_interval_union_ms": 150.5932310000211,
+                "percent_of_reference_fp16_peak": 59.922280604321465
+              },
+              "gated_delta_net": {
+                "dense_flops": 5366561636352,
+                "effective_dense_tflops": 11.601455937036954,
+                "kernel_count": 192,
+                "kernel_duration_sum_ms": 462.5765649999998,
+                "kernel_interval_union_ms": 462.5765649998784,
+                "percent_of_reference_fp16_peak": 60.93775179385031
+              }
+            },
+            "layers": [
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.946145600749466,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 18.717898,
+                "kernel_interval_union_ms": 18.717898000001906,
+                "layer": 0,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 62.74826706772752,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.468120628484423,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.498115,
+                "kernel_interval_union_ms": 19.498114999994634,
+                "layer": 1,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.23739539185843,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.391803357715157,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.628739000000003,
+                "kernel_interval_union_ms": 19.62873900000751,
+                "layer": 2,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 59.83653166156792,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.371852166600116,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 18.884203000000003,
+                "kernel_interval_union_ms": 18.88420299999416,
+                "layer": 3,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 59.73173613083813,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.643540659068966,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.204359,
+                "kernel_interval_union_ms": 19.20435900001228,
+                "layer": 4,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.158805802883165,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.750029891685404,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.030312,
+                "kernel_interval_union_ms": 19.030311999991536,
+                "layer": 5,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.718150635214215,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.514834034990608,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.419014999999998,
+                "kernel_interval_union_ms": 19.419015000000595,
+                "layer": 6,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.482762006752985,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.426591389089111,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 18.793738,
+                "kernel_interval_union_ms": 18.793738000035287,
+                "layer": 7,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 60.01925910825805,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.5163338437235,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.416485999999995,
+                "kernel_interval_union_ms": 19.41648600000143,
+                "layer": 8,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.49063989490764,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.976714606971179,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 18.670123,
+                "kernel_interval_union_ms": 18.670122999995947,
+                "layer": 9,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 62.908833683144856,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.740770074080674,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.045321,
+                "kernel_interval_union_ms": 19.045320999994875,
+                "layer": 10,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.66951256169001,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.31439406835667,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 18.980103,
+                "kernel_interval_union_ms": 18.98010300000012,
+                "layer": 11,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 59.429931999674906,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.356810793157235,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.689218999999998,
+                "kernel_interval_union_ms": 19.689218999996783,
+                "layer": 12,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 59.652729884856996,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.496554060460483,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.449892,
+                "kernel_interval_union_ms": 19.44989199998975,
+                "layer": 13,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.38674470023903,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.64319083636218,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.204936,
+                "kernel_interval_union_ms": 19.20493599998951,
+                "layer": 14,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.15696832581186,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.422370389417187,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 18.800682999999996,
+                "kernel_interval_union_ms": 18.80068299999833,
+                "layer": 15,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 59.99708790563265,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.4439861564609,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.539235,
+                "kernel_interval_union_ms": 19.539235000014305,
+                "layer": 16,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.11062677989914,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.387253964814848,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.636581000000003,
+                "kernel_interval_union_ms": 19.63658100003004,
+                "layer": 17,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 59.81263554224666,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.694202817915613,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.121161,
+                "kernel_interval_union_ms": 19.12116099999845,
+                "layer": 18,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.424913615376056,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.96559570009976,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 17.947152,
+                "kernel_interval_union_ms": 17.94715199998021,
+                "layer": 19,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 62.850430566257906,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.697257868077031,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.116167,
+                "kernel_interval_union_ms": 19.11616699998081,
+                "layer": 20,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.44096055719651,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.512863350203355,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.422339,
+                "kernel_interval_union_ms": 19.422338999971746,
+                "layer": 21,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.472410797294344,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.676090100567091,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.150823,
+                "kernel_interval_union_ms": 19.150822999998926,
+                "layer": 22,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.32977484313172,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.291378342603538,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 19.018791,
+                "kernel_interval_union_ms": 19.018791000008584,
+                "layer": 23,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 59.309039709008005,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.726014446580745,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.069287,
+                "kernel_interval_union_ms": 19.069287000000475,
+                "layer": 24,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.592007223477886,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.592642400936068,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.288677,
+                "kernel_interval_union_ms": 19.288676999986173,
+                "layer": 25,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.891457856412046,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.448372918204125,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.531748,
+                "kernel_interval_union_ms": 19.531747999966143,
+                "layer": 26,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.133668663584956,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.330668832187499,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 18.952841,
+                "kernel_interval_union_ms": 18.952840999990702,
+                "layer": 27,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 59.51541674609027,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.528057542052615,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.39674,
+                "kernel_interval_union_ms": 19.396739999979733,
+                "layer": 28,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 60.55221973650364,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.644472005401811,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.202823,
+                "kernel_interval_union_ms": 19.202822999984026,
+                "layer": 29,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.16369778816268,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 223606734848,
+                "effective_dense_tflops": 11.690896304930975,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 19.126569,
+                "kernel_interval_union_ms": 19.12656899999082,
+                "layer": 30,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 61.4075458411368,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 214748364800,
+                "effective_dense_tflops": 11.175660594546903,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 19.21572,
+                "kernel_interval_union_ms": 19.215720000013707,
+                "layer": 31,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 58.70122122075198,
+                "type": "full_attention"
+              }
+            ],
+            "microbatch_query_counts": [
+              512
+            ],
+            "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+            "nonpaired_multiplane_grid_kernels": 64,
+            "observed_paired_ffn_kernels": 0,
+            "observed_projection_kernels": 248,
+            "overall": {
+              "dense_flops": 7084548554752,
+              "effective_dense_tflops": 11.553975099505978,
+              "kernel_count": 248,
+              "kernel_duration_sum_ms": 613.1697959999997,
+              "kernel_interval_union_ms": 613.1697959998995,
+              "percent_of_reference_fp16_peak": 60.68835417443689
+            },
+            "per_layer_attribution_available": true,
+            "per_layer_mapping": "Chronological model graph and exact tensor-product counts, with grid-Z=2 recognized only for enabled measured FFN gate/up pairs; each layer independently checked against GDN/full-attention markers.",
+            "reference_clock_mhz": 1328,
+            "reference_fp16_peak_tflops": 19.038208
+          },
+          "flash_attention_kernel_interval_union_ms": 0.0,
+          "fresh_tokens": 512,
+          "native_prefill_ms": 1181.084
+        },
+        {
+          "attention_with_flash_interval_union_ms": 739.6594599954188,
+          "cached_tokens": 60000,
+          "case": "incremental-60000-1024",
+          "dense_efficiency": {
+            "actual_fresh_queries": 1024,
+            "compute_budget_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/compute_budget.json",
+            "compute_budget_sha256": "26fbd5b66704d76882f39ae03daadf3a883616fcbdc38e8bf330fd965a3e5cb5",
+            "dense_flops_per_fresh_query": 13837008896,
+            "dense_operation_categories": {
+              "attention_projections": {
+                "dense_flops": 962072674304,
+                "effective_dense_tflops": 12.528544389923592,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 76.79045899999997,
+                "kernel_interval_union_ms": 76.79045899999142,
+                "percent_of_reference_fp16_peak": 65.80737215353248
+              },
+              "ffn": {
+                "dense_flops": 9895604649984,
+                "effective_dense_tflops": 10.345698461923433,
+                "kernel_count": 96,
+                "kernel_duration_sum_ms": 956.494594,
+                "kernel_interval_union_ms": 956.4945940000117,
+                "percent_of_reference_fp16_peak": 54.341766104895136
+              },
+              "recurrent_projections": {
+                "dense_flops": 3311419785216,
+                "effective_dense_tflops": 11.487514655275595,
+                "kernel_count": 120,
+                "kernel_duration_sum_ms": 288.262508,
+                "kernel_interval_union_ms": 288.2625079999566,
+                "percent_of_reference_fp16_peak": 60.3392643639338
+              }
+            },
+            "expected_logical_matrix_products": 248,
+            "interpretation": "Conventional exact-model dense projection FLOPs (one FMA counts as two) divided by projection-kernel interval union. This is effective arithmetic throughput, not a hardware FLOP counter or SM occupancy. Cached tokens add no projection FLOPs. Dynamic attention, GDN recurrence, output-vocabulary projection and all non-GEMM overhead are excluded. Category/layer unions must not be added across overlapping intervals.",
+            "layer_types": {
+              "full_attention": {
+                "dense_flops": 3435973836800,
+                "effective_dense_tflops": 10.84465982711669,
+                "kernel_count": 56,
+                "kernel_duration_sum_ms": 316.835557,
+                "kernel_interval_union_ms": 316.8355569999963,
+                "percent_of_reference_fp16_peak": 56.96260817781112
+              },
+              "gated_delta_net": {
+                "dense_flops": 10733123272704,
+                "effective_dense_tflops": 10.68278594261166,
+                "kernel_count": 192,
+                "kernel_duration_sum_ms": 1004.7120040000004,
+                "kernel_interval_union_ms": 1004.7120039999634,
+                "percent_of_reference_fp16_peak": 56.112350188692446
+              }
+            },
+            "layers": [
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.405204420762717,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.979786999999995,
+                "kernel_interval_union_ms": 42.97978700001538,
+                "layer": 0,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 54.654326818798886,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.588110125815568,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.23732700000001,
+                "kernel_interval_union_ms": 42.237326999992135,
+                "layer": 1,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.61505644762136,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.915229024262185,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 40.971515,
+                "kernel_interval_union_ms": 40.97151500000059,
+                "layer": 2,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 57.333279604163295,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.741886058961603,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 39.983363,
+                "kernel_interval_union_ms": 39.98336299999058,
+                "layer": 3,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 56.422779176283825,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.344567816210494,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 43.23172099999999,
+                "kernel_interval_union_ms": 43.23172100000083,
+                "layer": 4,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 54.33582728064792,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.628379234913693,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.077297,
+                "kernel_interval_union_ms": 42.07729699999094,
+                "layer": 5,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.826573776868564,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.61389039428145,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.134736,
+                "kernel_interval_union_ms": 42.13473600000143,
+                "layer": 6,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.75046976207766,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.840322439834388,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 39.620290999999995,
+                "kernel_interval_union_ms": 39.620290999993685,
+                "layer": 7,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 56.939825638181844,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.595269409092351,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.208786999999994,
+                "kernel_interval_union_ms": 42.20878700000048,
+                "layer": 8,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.652661264612455,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.52780372772591,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.479274999999994,
+                "kernel_interval_union_ms": 42.47927499999106,
+                "layer": 9,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.2982913503514,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.672809433566929,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.902131999999995,
+                "kernel_interval_union_ms": 41.902131999984384,
+                "layer": 10,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.05994762514901,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.939678119872015,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 39.260453999999996,
+                "kernel_interval_union_ms": 39.26045399999619,
+                "layer": 11,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 57.46170080646253,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.777610056848623,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.494679000000005,
+                "kernel_interval_union_ms": 41.49467899999023,
+                "layer": 12,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.610422876189936,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.716799786207424,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.730132,
+                "kernel_interval_union_ms": 41.73013199999929,
+                "layer": 13,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.291011140373215,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.974525969624397,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 40.75014,
+                "kernel_interval_union_ms": 40.7501400000155,
+                "layer": 14,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 57.64474245488019,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.779552005435617,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 39.843652999999996,
+                "kernel_interval_union_ms": 39.84365299999714,
+                "layer": 15,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 56.62062314602097,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.531293641819621,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.465198,
+                "kernel_interval_union_ms": 42.46519799999893,
+                "layer": 16,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.31662245637625,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.837904742678823,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.263830999999996,
+                "kernel_interval_union_ms": 41.26383100000024,
+                "layer": 17,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.92712645370206,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.489014945244511,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.636365,
+                "kernel_interval_union_ms": 42.63636500000953,
+                "layer": 18,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.09454957758898,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.674014858588508,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 40.237599,
+                "kernel_interval_union_ms": 40.23759900000692,
+                "layer": 19,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 56.06627923483402,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.879541623491008,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.105911,
+                "kernel_interval_union_ms": 41.10591099999845,
+                "layer": 20,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 57.145828134092284,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.69225226672365,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.825936999999996,
+                "kernel_interval_union_ms": 41.825936999991534,
+                "layer": 21,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.1620729573059,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.812129405205177,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.362201,
+                "kernel_interval_union_ms": 41.36220099999011,
+                "layer": 22,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.79173903975193,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.816655650970052,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 39.70698,
+                "kernel_interval_union_ms": 39.70698000000417,
+                "layer": 23,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 56.81551357654067,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.624476609930781,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.092752999999995,
+                "kernel_interval_union_ms": 42.09275299999118,
+                "layer": 24,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 55.80607486760718,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 11.111596517278118,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 40.247454,
+                "kernel_interval_union_ms": 40.24745400002599,
+                "layer": 25,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 58.36471855585419,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.42507474080632,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 42.897867,
+                "kernel_interval_union_ms": 42.89786699998379,
+                "layer": 26,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 54.75869756652684,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 11.05861943555524,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 38.838187000000005,
+                "kernel_interval_union_ms": 38.838187000006435,
+                "layer": 27,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 58.08645139056806,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.925229626192316,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 40.934011,
+                "kernel_interval_union_ms": 40.93401099999249,
+                "layer": 28,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 57.385808717880984,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.67719705413098,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.884913,
+                "kernel_interval_union_ms": 41.884912999987606,
+                "layer": 29,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.08299401987298,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 447213469696,
+                "effective_dense_tflops": 10.699389808537145,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 41.798035,
+                "kernel_interval_union_ms": 41.798035000011325,
+                "layer": 30,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 56.199563575191235,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 429496729600,
+                "effective_dense_tflops": 10.91616220905123,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 39.34503,
+                "kernel_interval_union_ms": 39.345030000001195,
+                "layer": 31,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 57.33818124610902,
+                "type": "full_attention"
+              }
+            ],
+            "microbatch_query_counts": [
+              1024
+            ],
+            "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+            "nonpaired_multiplane_grid_kernels": 64,
+            "observed_paired_ffn_kernels": 0,
+            "observed_projection_kernels": 248,
+            "overall": {
+              "dense_flops": 14169097109504,
+              "effective_dense_tflops": 10.721594536319856,
+              "kernel_count": 248,
+              "kernel_duration_sum_ms": 1321.5475609999992,
+              "kernel_interval_union_ms": 1321.5475609999596,
+              "percent_of_reference_fp16_peak": 56.316196021809695
+            },
+            "per_layer_attribution_available": true,
+            "per_layer_mapping": "Chronological model graph and exact tensor-product counts, with grid-Z=2 recognized only for enabled measured FFN gate/up pairs; each layer independently checked against GDN/full-attention markers.",
+            "reference_clock_mhz": 1328,
+            "reference_fp16_peak_tflops": 19.038208
+          },
+          "flash_attention_kernel_interval_union_ms": 0.0,
+          "fresh_tokens": 1024,
+          "native_prefill_ms": 2308.625
+        },
+        {
+          "attention_with_flash_interval_union_ms": 1422.9982269966304,
+          "cached_tokens": 60000,
+          "case": "incremental-60000-2048",
+          "dense_efficiency": {
+            "actual_fresh_queries": 2048,
+            "compute_budget_path": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/compute_budget.json",
+            "compute_budget_sha256": "26fbd5b66704d76882f39ae03daadf3a883616fcbdc38e8bf330fd965a3e5cb5",
+            "dense_flops_per_fresh_query": 13837008896,
+            "dense_operation_categories": {
+              "attention_projections": {
+                "dense_flops": 1924145348608,
+                "effective_dense_tflops": 15.123823463734187,
+                "kernel_count": 32,
+                "kernel_duration_sum_ms": 127.22611799999994,
+                "kernel_interval_union_ms": 127.22611799998582,
+                "percent_of_reference_fp16_peak": 79.43932256509744
+              },
+              "ffn": {
+                "dense_flops": 19791209299968,
+                "effective_dense_tflops": 15.645489726945865,
+                "kernel_count": 96,
+                "kernel_duration_sum_ms": 1264.9785750000005,
+                "kernel_interval_union_ms": 1264.9785749999285,
+                "percent_of_reference_fp16_peak": 82.17942427641228
+              },
+              "recurrent_projections": {
+                "dense_flops": 6622839570432,
+                "effective_dense_tflops": 14.728659660442863,
+                "kernel_count": 120,
+                "kernel_duration_sum_ms": 449.6566369999997,
+                "kernel_interval_union_ms": 449.65663699997964,
+                "percent_of_reference_fp16_peak": 77.3636870678315
+              }
+            },
+            "expected_logical_matrix_products": 248,
+            "interpretation": "Conventional exact-model dense projection FLOPs (one FMA counts as two) divided by projection-kernel interval union. This is effective arithmetic throughput, not a hardware FLOP counter or SM occupancy. Cached tokens add no projection FLOPs. Dynamic attention, GDN recurrence, output-vocabulary projection and all non-GEMM overhead are excluded. Category/layer unions must not be added across overlapping intervals.",
+            "layer_types": {
+              "full_attention": {
+                "dense_flops": 6871947673600,
+                "effective_dense_tflops": 15.524265213561561,
+                "kernel_count": 56,
+                "kernel_duration_sum_ms": 442.65848200000005,
+                "kernel_interval_union_ms": 442.6584819999635,
+                "percent_of_reference_fp16_peak": 81.54268097901631
+              },
+              "gated_delta_net": {
+                "dense_flops": 21466246545408,
+                "effective_dense_tflops": 15.341768762186701,
+                "kernel_count": 192,
+                "kernel_duration_sum_ms": 1399.2028480000001,
+                "kernel_interval_union_ms": 1399.2028479999303,
+                "percent_of_reference_fp16_peak": 80.58410099409934
+              }
+            },
+            "layers": [
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.312145118334815,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.412909,
+                "kernel_interval_union_ms": 58.4129089999944,
+                "layer": 0,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.42849998453013,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.0452577021918,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 59.449093999999995,
+                "kernel_interval_union_ms": 59.449094000011684,
+                "layer": 1,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 79.02664842295977,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.142291596815232,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 59.068135999999996,
+                "kernel_interval_union_ms": 59.06813599997759,
+                "layer": 2,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 79.53632819231322,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.516668799094784,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.359398999999996,
+                "kernel_interval_union_ms": 55.35939900000393,
+                "layer": 3,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 81.5027800888339,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.699811158443705,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 56.97055400000001,
+                "kernel_interval_union_ms": 56.97055400000512,
+                "layer": 4,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 82.4647527668765,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.473772691486246,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 57.802771,
+                "kernel_interval_union_ms": 57.802770999997854,
+                "layer": 5,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 81.27746419981463,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.361863426397576,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.223856999999995,
+                "kernel_interval_union_ms": 58.22385699999332,
+                "layer": 6,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.68965013092397,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.538099034232697,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.28304699999999,
+                "kernel_interval_union_ms": 55.28304699999094,
+                "layer": 7,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 81.61534443910213,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.360301907942722,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.229776,
+                "kernel_interval_union_ms": 58.22977600000799,
+                "layer": 8,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.68144810657978,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.360023353126145,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.23083199999999,
+                "kernel_interval_union_ms": 58.230832000002266,
+                "layer": 9,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.67998497088668,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.360386848072775,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.229454,
+                "kernel_interval_union_ms": 58.22945399999619,
+                "layer": 10,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.68189426269937,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.42910655398913,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.673571,
+                "kernel_interval_union_ms": 55.67357099999487,
+                "layer": 11,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 81.0428510602948,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.355753971288536,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.247021999999994,
+                "kernel_interval_union_ms": 58.24702199998498,
+                "layer": 12,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.65755963632994,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.365106721700728,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.211566999999995,
+                "kernel_interval_union_ms": 58.211566999971865,
+                "layer": 13,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.70668584827274,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.359204893026588,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.233934999999995,
+                "kernel_interval_union_ms": 58.23393499998748,
+                "layer": 14,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.67568593129451,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.53947552876026,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.27815,
+                "kernel_interval_union_ms": 55.27814999999106,
+                "layer": 15,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 81.62257460765352,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.365377014122783,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.210543,
+                "kernel_interval_union_ms": 58.210543000012635,
+                "layer": 16,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.70810558495202,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.3611297185289,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.226637999999994,
+                "kernel_interval_union_ms": 58.22663800001144,
+                "layer": 17,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.6857962604931,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.188889556510215,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.886921,
+                "kernel_interval_union_ms": 58.88692100000382,
+                "layer": 18,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 79.78108841184114,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.518696118980609,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.352167,
+                "kernel_interval_union_ms": 55.35216699999571,
+                "layer": 19,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 81.51342877953958,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.359778570871745,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.23176,
+                "kernel_interval_union_ms": 58.231759999990466,
+                "layer": 20,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.67869922879161,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.356277297785283,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.245036999999996,
+                "kernel_interval_union_ms": 58.24503700001538,
+                "layer": 21,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.66030845857594,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.364034356276866,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.21563,
+                "kernel_interval_union_ms": 58.21562999998033,
+                "layer": 22,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.7010531467923,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.416647755257062,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.71856300000001,
+                "kernel_interval_union_ms": 55.718562999993566,
+                "layer": 23,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 80.9774100338491,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.69832070046815,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 56.975963,
+                "kernel_interval_union_ms": 56.975962999999524,
+                "layer": 24,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 82.45692399446497,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.357483061814293,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.240463999999996,
+                "kernel_interval_union_ms": 58.24046399998665,
+                "layer": 25,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.66664184892974,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.366500518951907,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.206287,
+                "kernel_interval_union_ms": 58.20628700001538,
+                "layer": 26,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.71400690102716,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.89810542001068,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 54.031184,
+                "kernel_interval_union_ms": 54.03118400000036,
+                "layer": 27,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 83.50631225381443,
+                "type": "full_attention"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.365258496066826,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.210992,
+                "kernel_interval_union_ms": 58.21099199996889,
+                "layer": 28,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.70748305757992,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 15.308018370163278,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 58.428656,
+                "kernel_interval_union_ms": 58.428656000003215,
+                "layer": 29,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 80.40682384688348,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 894426939392,
+                "effective_dense_tflops": 14.953458917960274,
+                "kernel_count": 8,
+                "kernel_duration_sum_ms": 59.81405,
+                "kernel_interval_union_ms": 59.81405000001192,
+                "layer": 30,
+                "logical_matrix_products": 8,
+                "percent_of_reference_fp16_peak": 78.54446656933402,
+                "type": "gated_delta_net"
+              },
+              {
+                "dense_flops": 858993459200,
+                "effective_dense_tflops": 15.349474716070636,
+                "kernel_count": 7,
+                "kernel_duration_sum_ms": 55.962401,
+                "kernel_interval_union_ms": 55.962400999993086,
+                "layer": 31,
+                "logical_matrix_products": 7,
+                "percent_of_reference_fp16_peak": 80.62457725049876,
+                "type": "full_attention"
+              }
+            ],
+            "microbatch_query_counts": [
+              2048
+            ],
+            "model_sha256": "d33db5e583b9c9251402e876443791bc979f12af934bfb0630eadfb456279f84",
+            "nonpaired_multiplane_grid_kernels": 48,
+            "observed_paired_ffn_kernels": 0,
+            "observed_projection_kernels": 248,
+            "overall": {
+              "dense_flops": 28338194219008,
+              "effective_dense_tflops": 15.38562852557941,
+              "kernel_count": 248,
+              "kernel_duration_sum_ms": 1841.8613300000004,
+              "kernel_interval_union_ms": 1841.861329999894,
+              "percent_of_reference_fp16_peak": 80.81447857686716
+            },
+            "per_layer_attribution_available": true,
+            "per_layer_mapping": "Chronological model graph and exact tensor-product counts, with grid-Z=2 recognized only for enabled measured FFN gate/up pairs; each layer independently checked against GDN/full-attention markers.",
+            "reference_clock_mhz": 1328,
+            "reference_fp16_peak_tflops": 19.038208
+          },
+          "flash_attention_kernel_interval_union_ms": 0.0,
+          "fresh_tokens": 2048,
+          "native_prefill_ms": 3692.896
+        }
+      ],
+      "trace_sha256": "10cb5ca80626fe4ed5b295c04112242b8441dc34ae7f13883f1ea0b2ce6a22ef"
+    }
+  ],
+  "source_baseline_profiles": "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/src/astra63/prefill_measurements/baseline_profiles.json"
+}

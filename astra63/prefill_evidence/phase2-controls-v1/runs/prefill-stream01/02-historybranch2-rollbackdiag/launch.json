@@ -1,0 +1,29 @@
+{
+  "native": [
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/engineering/qwen35-9b-astra63-20261213/rollback-diagnostic",
+    "-m",
+    "/mnt/archive-disks/disk13/andrew-runtime-storage/models/qwen3.5-9b-defiant-fable-uncensored/Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q4_K_M.gguf",
+    "-ngl",
+    "99",
+    "-c",
+    "256",
+    "-b",
+    "256",
+    "-ub",
+    "16",
+    "-fa",
+    "on"
+  ],
+  "variant": {
+    "binary": "stream01",
+    "env": {
+      "ANDREW_GP100_HEAD": "1",
+      "ANDREW_QWEN_MEMO": "1",
+      "ANDREW_MAINTENANCE_FENCE": "1",
+      "ANDREW_ROLLBACK_HISTORY": "1",
+      "ANDREW_ROLLBACK_BRANCH": "1",
+      "ANDREW_GP100_TRACE_NORM_ALIAS": "1"
+    }
+  },
+  "binary_sha256": "76b4515d3dda245f66c1e58ff39d0ad921efe9eb8044383a864077bcb425dd67"
+}

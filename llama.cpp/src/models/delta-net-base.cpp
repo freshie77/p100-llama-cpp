@@ -496,13 +496,16 @@ ggml_tensor * llm_build_delta_net_base::build_conv_state(
         ggml_build_forward_expand(gf, ggml_cpy(ctx0, conv_state_last, conv_state_update));
     } else {
         // [TAG_RECURRENT_ROLLBACK_SPLITS]
-        // this logic assumes that the last (n_rs_seq + 1) tokens of a sequence in a batch are inside
-        //   the same ubatch, which `split_equal()` guarantees via its n_keep_tail argument
-
+        // With rolling snapshots build_rs has already retained the old planes.
+        // Write only states produced by this batch, just as the GDN S update
+        // does; duplicating the incoming window into older R planes corrupts
+        // rollback across short decode calls.
         const int64_t K = (int64_t) cparams.n_rs_seq + 1;
+        const int64_t n_tokens = conv_input->ne[0] - conv_states->ne[0];
+        const int64_t first = inp->s_copy_history ? std::max<int64_t>(1, K - n_tokens + 1) : 1;
 
-        for (int64_t t = 1; t <= K; ++t) {
-            const int64_t s_idx  = std::max<int64_t>(0, conv_input->ne[0] - conv_states->ne[0] - K + t);
+        for (int64_t t = first; t <= K; ++t) {
+            const int64_t s_idx  = std::max<int64_t>(0, n_tokens - K + t);
             const int64_t s_slot = K - t;
 
             ggml_tensor * conv_state_last =
