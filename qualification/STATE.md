@@ -20,3 +20,5 @@ See REPORT.md and run directories listed there.
 - Ran three 512-token background maintenance-generation trials: static median foreground TTFT 2116 ms and background completion 29.69 s; adaptive 2000 ms 1432 ms and 31.18 s. Foreground IDs identical, background generation 49.87-49.88 t/s. Background text/token sequences vary with batch geometry, but all six summaries retained Cedar=Amber, Willow=Violet, 531 records, and original-report/correction facts.
 - Exact helper scripts and full JSONL evidence retained in qualification/harness/, qualification/PREFILL_BUDGET_SWEEP.md, and runs combined-20261214-m / -n.
 - Proposed experimental default: 2000 ms. No production deployment. Primary 9B and secondary 2B services restored and healthy after supervised runs.
+
+Owner decision: use 1000 ms for integrated qualification, prioritizing foreground latency; revisit only if actual sister compaction backlog warrants it. Supersedes the 2000 ms experimental selection. Production unchanged pending integrated qualification.

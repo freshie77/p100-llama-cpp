@@ -63,3 +63,7 @@ This is a benchmark-qualified setting, not a production deployment decision.
 Keep static scheduling and the other adaptive targets configurable. Do not
 change production services until full Runtime/broker integration qualification
 is complete.
+
+## Superseding owner decision
+
+Use 1000 ms for integrated qualification. The measured 370 ms foreground improvement outweighs the 1.14 s background penalty unless actual compaction backlog develops. Retain 2000 ms as a configurable fallback.
