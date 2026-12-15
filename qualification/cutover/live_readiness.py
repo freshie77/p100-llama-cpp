@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Bounded live DMP readiness and disposable conversation smoke; no credentials logged."""
+"""Bounded DMP readiness and attributed durable participant smoke; no credentials logged."""
 from __future__ import annotations
 
 import argparse
 import asyncio
 import dataclasses
+import hashlib
 import json
 import os
 import re
@@ -13,7 +14,8 @@ import subprocess
 import sys
 import time
 import uuid
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 RUNTIME = Path("/home/j/Andrew/deploy/current")
 sys.path.insert(0, str(RUNTIME))
@@ -97,6 +99,146 @@ async def ready_once(progress: dict) -> dict:
     }
 
 
+
+PARTICIPANT_CONVERSATION = "dave-engineering-latency-20261204"
+PARTICIPANT_BASE = "http://127.0.0.1:8766"
+
+
+def require(condition, code):
+    if not condition:
+        raise RuntimeError(code)
+
+
+def participant_client():
+    # Existing owner-authorized engineering grant; never return or persist its value.
+    credential_value = Path("/home/j/.config/andrew-engineering/dave-work.token").read_text().strip()
+    require(bool(credential_value), "participant_credential_unavailable")
+
+    def request(path, body=None, timeout=10):
+        data = json.dumps(body).encode() if body is not None else None
+        headers = {"Authorization": "Bearer " + credential_value, "Content-Type": "application/json"}
+        try:
+            with urlopen(Request(PARTICIPANT_BASE + path, data=data, headers=headers),
+                         timeout=timeout) as response:
+                value = json.load(response)
+        except HTTPError as error:
+            raise RuntimeError("participant_http_" + str(error.code)) from None
+        require(isinstance(value, dict) and value.get("ok") is True, "participant_api_not_ok")
+        return value
+    return request
+
+
+def participant_reply(receipt, message_id):
+    """Accept only a completed canonical reply to this attributed durable turn."""
+    require(receipt.get("ok") is True, "participant_receipt_not_ok")
+    message = receipt.get("message") or {}
+    require(message.get("message_id") == message_id
+            and message.get("sender_id") == "dave"
+            and message.get("role") == "operator"
+            and message.get("conversation_id") == PARTICIPANT_CONVERSATION,
+            "participant_receipt_identity_mismatch")
+    state = message.get("state")
+    require(state not in {"failed", "cancelled", "aborted"}, "participant_turn_failed")
+    if state != "completed":
+        return None
+    require(isinstance(message.get("turn_id"), str) and bool(message["turn_id"]),
+            "participant_receipt_turn_missing")
+    replies = [reply for reply in receipt.get("replies", [])
+               if isinstance(reply, dict)
+               and reply.get("parent_message_id") == message_id
+               and reply.get("conversation_id") == PARTICIPANT_CONVERSATION
+               and reply.get("turn_id") == message["turn_id"]
+               and reply.get("role") == "assistant"
+               and reply.get("sender_id") == "andrew"]
+    require(len(replies) == 1, "participant_canonical_reply_missing_or_ambiguous")
+    reply = replies[0]
+    require(reply.get("state") == "completed" and not reply.get("error_category")
+            and (reply.get("metadata") or {}).get("canonical") is True
+            and (reply.get("routing") or {}).get("canonical") is True,
+            "participant_reply_not_canonical_completed")
+    require(isinstance(reply.get("body"), str) and bool(reply["body"].strip()),
+            "participant_reply_empty")
+    return reply
+
+
+def normalized_reply(value):
+    return value.casefold().strip().strip(chr(34) + chr(39) + ".").strip()
+
+
+async def participant_smoke(report, timeout=240):
+    # conversation.probe is deliberately disposable. Its legacy unbound context
+    # is rejected by working-boundary and participant-disclosure protections.
+    # Exercise actual canonical history by submitting attributed participant turns.
+    request = participant_client()
+    deadline = time.monotonic() + timeout
+
+    async def call(path, body=None):
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, "participant_smoke_deadline_exceeded")
+        return await asyncio.to_thread(request, path, body, min(10, max(0.1, remaining)))
+
+    report["stage"] = "participant_identity"
+    identity = await call("/api/participants/whoami")
+    require((identity.get("speaker") or {}).get("participant_id") == "dave",
+            "participant_identity_not_dave")
+    await call("/api/participants/conversations", {
+        "conversation_id": PARTICIPANT_CONVERSATION,
+        "title": "Dave engineering latency verification; not owner conversation",
+    })
+    nonce = uuid.uuid4().hex
+    words = ("amber", "birch", "cedar", "cobalt", "coral", "dawn", "elm", "fern",
+             "jade", "maple", "moss", "oak", "orchid", "pine", "river", "willow")
+    phrase = " ".join(words[int(char, 16)] for char in nonce[:4])
+    cases = (
+        ("Reply with exactly: " + phrase, phrase),
+        ("Repeat the four-word phrase you just replied with. Reply with only that phrase.", phrase),
+        ("What is 19 plus 23? Reply with only the number.", "42"),
+    )
+    rows = report["participant_smoke"] = []
+    report["participant_conversation"] = PARTICIPANT_CONVERSATION
+    report["participant_id"] = "dave"
+    for index, (text, expected) in enumerate(cases):
+        report["stage"] = "participant_smoke_" + str(index + 1)
+        started = time.monotonic()
+        row = {"case": index + 1, "expected": expected, "matched": False}
+        rows.append(row)
+        submission = await call("/api/participants/message", {
+            "conversation_id": PARTICIPANT_CONVERSATION, "body": text,
+            "idempotency_key": "combined-cutover-" + nonce + "-" + str(index),
+        })
+        submitted = submission.get("message") or {}
+        require((submission.get("speaker") or {}).get("participant_id") == "dave"
+                and submitted.get("sender_id") == "dave"
+                and submitted.get("conversation_id") == PARTICIPANT_CONVERSATION,
+                "participant_submission_identity_mismatch")
+        message_id = submitted.get("message_id")
+        require(isinstance(message_id, str) and re.fullmatch(r"msg-[a-f0-9]+", message_id),
+                "participant_submission_message_missing")
+        row["message_id"] = message_id
+        row["accepted_at"] = submitted.get("created_at")
+        while True:
+            receipt = await call("/api/participants/messages/" + message_id)
+            row["message_state"] = (receipt.get("message") or {}).get("state")
+            reply = participant_reply(receipt, message_id)
+            if reply is not None:
+                break
+            require(time.monotonic() < deadline, "participant_smoke_deadline_exceeded")
+            await asyncio.sleep(min(1, max(0, deadline - time.monotonic())))
+        actual = reply["body"].strip()
+        row.update(
+            reply_message_id=reply.get("message_id"), turn_id=reply.get("turn_id"),
+            completed_at=reply.get("created_at"), canonical=True,
+            matched=normalized_reply(actual) == normalized_reply(expected),
+            reply_sha256=hashlib.sha256(actual.encode()).hexdigest(),
+            reply_characters=len(actual), seconds=round(time.monotonic() - started, 3),
+        )
+        usage = (reply.get("metadata") or {}).get("inference_usage") or {}
+        row["inference_usage"] = {name: usage.get(name) for name in
+                                 ("cached_input", "fresh_input", "output", "source", "unit")}
+        require(row["matched"], "participant_conversation_smoke_failed")
+    report["smoke_passed"] = True
+
+
 async def main_async(args: argparse.Namespace, report: dict) -> dict:
     deadline = time.monotonic() + args.wait_seconds
     attempts = 0
@@ -116,32 +258,7 @@ async def main_async(args: argparse.Namespace, report: dict) -> dict:
     report["readiness_attempts"] = attempts
     report["ready_at"] = time.time()
     if args.smoke:
-        cases = [
-            ("Reply with exactly: cedar lantern", [], "cedar lantern"),
-            ("What was the temporary phrase? Reply with only that phrase.",
-             [{"role": "operator", "body": "The temporary phrase is cedar lantern."},
-              {"role": "assistant", "body": "cedar lantern"}], "cedar lantern"),
-            ("What is 19 plus 23? Reply with only the number.", [], "42"),
-        ]
-        report["disposable_smoke"] = []
-        for index, (text, context, expected) in enumerate(cases):
-            report["stage"] = "smoke_" + str(index + 1)
-            started = time.monotonic()
-            result = await command("conversation.probe", {"text": text, "context": context}, timeout=60)
-            payload = response_payload(result)
-            actual = str(payload.get("reply", "")).strip()
-            matched = actual.casefold().strip("\"'. \n") == expected.casefold()
-            row = {
-                "expected": expected, "matched": matched,
-                "transport_ok": result.get("ok") is True,
-                "conversation_ok": payload.get("conversation_ok") is True,
-                "seconds": round(time.monotonic() - started, 3),
-                "status": payload.get("status"),
-            }
-            report["disposable_smoke"].append(row)
-            if not (row["transport_ok"] and row["conversation_ok"] and matched):
-                raise RuntimeError("disposable_conversation_smoke_failed")
-        report["smoke_passed"] = True
+        await participant_smoke(report)
     report["stage"] = "verified"
     report["completed_at"] = time.time()
     return report

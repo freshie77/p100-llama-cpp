@@ -461,7 +461,7 @@ def run_cutover(args):
                 "completed_at": time.time(), "services": final_services,
                 "native": final_native, "protected": protected,
                 "conversation_smoke": proof,
-                "integration_remaining": "canonical consecutive-turn/cache and compaction qualification",
+                "integration_remaining": "native consecutive-turn cache, sister-slot and compaction qualification",
             })
             event(run, "combined_cutover_smoke_verified")
             disarm_watchdog(run)
@@ -519,13 +519,72 @@ def recovery(args, watchdog):
         return 1
 
 
+
+def verify_restoration(args):
+    """Complete already-applied restoration using a corrected, separately frozen checker."""
+    run = args.run_dir.resolve(strict=True)
+    before = json.loads((run / "before.json").read_text())
+    require((run / "RESTORATION_APPLIED.json").exists(), "restoration_not_already_applied")
+    require(not (run / "COMMITTED.json").exists(), "cannot_verify_restoration_of_committed_run")
+    require(not same_process(before["controller"]), "controller_still_running_use_supervised_stop")
+    # A frozen watchdog may currently be performing its non-mutating check.
+    # Hold both locks throughout this supplemental verification; it can neither
+    # restart services nor issue concurrent probes while these locks are held.
+    with native_lock(wait=180), native_lock(wait=180, path=RELEASE_LOCK):
+        require(not same_process(before["controller"]), "controller_became_live")
+        if (run / "ROLLED_BACK.json").exists():
+            disarm_watchdog(run)
+            return 0
+        require(not (run / "COMMITTED.json").exists(), "cannot_verify_restoration_of_committed_run")
+        for name, expected in before["frozen_file_sha256"].items():
+            require(name in {"guarded_cutover.py", "live_readiness.py", "combined.conf", "broker.conf"},
+                    "unexpected_frozen_guard_file")
+            require(sha(run / name) == expected, "frozen_guard_evidence_changed")
+        verify_original_running(before)
+        protect(before)
+        os.umask(0o077)
+        evidence = run / ("supplemental-restoration-" + uuid.uuid4().hex[:12])
+        evidence.mkdir(mode=0o700)
+        shutil.copy2(HERE / "live_readiness.py", evidence / "live_readiness.py")
+        os.chmod(evidence / "live_readiness.py", 0o400)
+        exclusive_json(evidence / "provenance.json", {
+            "schema": "andrew.combined-restoration-supplement.v1",
+            "created_at": time.time(), "original_run": str(run),
+            "original_before_sha256": sha(run / "before.json"),
+            "corrected_guard_sha256": sha(Path(__file__)),
+            "corrected_helper_sha256": sha(evidence / "live_readiness.py"),
+            "reason": "disposable_probe_has_no_authoritative_typed_antecedents",
+            "scope": "verify_applied_restoration_without_service_restarts",
+        })
+        event(run, "supplemental_restoration_verification_started", evidence=str(evidence))
+        try:
+            result = readiness(evidence, "readiness", smoke=True, wait=120)
+            restored, restored_services = verify_original_running(before)
+            protected = protect(before)
+            exclusive_json(run / "ROLLED_BACK.json", {
+                "completed_at": time.time(), "services": restored_services,
+                "native": restored, "protected": protected,
+                "protected_preservation_verified": True,
+                "conversation_smoke": result, "supplemental_evidence": str(evidence),
+                "original_guard_evidence_preserved": True,
+            })
+            event(run, "rollback_verified_with_canonical_participant", evidence=str(evidence))
+            disarm_watchdog(run)
+            return 0
+        except BaseException as error:
+            event(run, "supplemental_restoration_verification_incomplete",
+                  evidence=str(evidence), error_type=type(error).__name__,
+                  error_code=safe_error(error), watchdog_retained=True)
+            return 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
     start = commands.add_parser("run", help="Perform one guarded cutover")
     start.add_argument("--run-id", required=True)
     start.add_argument("--watchdog-seconds", type=int, default=1800)
-    for name in ("watchdog", "rollback"):
+    for name in ("watchdog", "rollback", "verify-restoration"):
         recovery_parser = commands.add_parser(name)
         recovery_parser.add_argument("--run-dir", type=Path, required=True)
     args = parser.parse_args()
@@ -535,6 +594,8 @@ def main():
         signal.signal(signal.SIGTERM, interrupted)
         signal.signal(signal.SIGINT, interrupted)
         return run_cutover(args)
+    if args.operation == "verify-restoration":
+        return verify_restoration(args)
     return recovery(args, watchdog=args.operation == "watchdog")
 
 
