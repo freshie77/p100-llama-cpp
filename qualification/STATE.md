@@ -22,3 +22,5 @@ See REPORT.md and run directories listed there.
 - Proposed experimental default: 2000 ms. No production deployment. Primary 9B and secondary 2B services restored and healthy after supervised runs.
 
 Owner decision: use 1000 ms for integrated qualification, prioritizing foreground latency; revisit only if actual sister compaction backlog warrants it. Supersedes the 2000 ms experimental selection. Production unchanged pending integrated qualification.
+
+Cutover attempts: broker manifest mismatch corrected with matching source hash and immutable release manifest; second and third attempts broker started successfully but Runtime DMP port not ready within probe deadline (60s). Automatic rollback invoked. Need verify original Runtime DMP readiness before retry; health port 8766 belongs to separate andrew.service, not DMP.
