@@ -13,7 +13,7 @@ async def call(text,context):
  t=time.monotonic()
  for attempt in range(180):
   result=await dispatcher._dispatch_async(cmd,expected_name="conversation.probe.result")
-  if result.get("status")!="dmp_unavailable":break
+  if result.get("status") not in {"dmp_unavailable","unknown_department","probe_unavailable"}:break
   await asyncio.sleep(2)
  print(json.dumps({"elapsed":time.monotonic()-t,"result":result}),flush=True)
  assert result.get("ok"),result
